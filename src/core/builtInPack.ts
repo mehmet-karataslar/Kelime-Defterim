@@ -2,10 +2,12 @@ import { useStore, BackupFile } from './store';
 
 export const SHK_PACK_ID = 'shk-2000-v1';
 export const B12_VERBS_PACK_ID = 'b12-verbs-500-v1';
+export const U9_PACK_ID = 'u9-untersuchung-v1';
 
 const BUILT_IN_PACKS = [
   { id: SHK_PACK_ID, url: './datasets/shk-2000-v1.json' },
   { id: B12_VERBS_PACK_ID, url: './datasets/b12-verbs-500-v1.json' },
+  { id: U9_PACK_ID, url: './datasets/u9-untersuchung-v1.json' },
 ];
 
 let inFlight: Promise<number> | null = null;

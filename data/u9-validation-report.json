@@ -1,0 +1,65 @@
+{
+  "generatedAt": "2026-12-13T16:07:46.089Z",
+  "rawCount": 216,
+  "uniqueU9Words": 216,
+  "collections": [
+    {
+      "id": "col-u9-all",
+      "count": 216
+    },
+    {
+      "id": "col-u9-child",
+      "count": 121
+    },
+    {
+      "id": "col-u9-medical",
+      "count": 95
+    }
+  ],
+  "overlapsWithExistingCount": 37,
+  "overlapsWithExisting": [
+    "abhören (verb)",
+    "abtasten (verb)",
+    "messen (verb)",
+    "Treppe (noun)",
+    "Adresse (noun)",
+    "kleben (verb)",
+    "zuordnen (verb)",
+    "erklären (verb)",
+    "teilen (verb)",
+    "vollständig (adjective)",
+    "Toilette (noun)",
+    "ausfüllen (verb)",
+    "eintragen (verb)",
+    "beobachten (verb)",
+    "loben (verb)",
+    "beruhigen (verb)",
+    "ausziehen (verb)",
+    "vergleichen (verb)",
+    "zeigen (verb)",
+    "Krankenkasse (noun)",
+    "Waage (noun)",
+    "Überweisung (noun)",
+    "Name (noun)",
+    "schneiden (verb)",
+    "bauen (verb)",
+    "verstehen (verb)",
+    "halten (verb)",
+    "impfen (verb)",
+    "untersuchen (verb)",
+    "empfehlen (verb)",
+    "Termin (noun)",
+    "leise (adjective)",
+    "laut (adjective)",
+    "ordentlich (adjective)",
+    "sicher (adjective)",
+    "vorsichtig (adjective)",
+    "mitarbeiten (verb)"
+  ],
+  "warningsCount": 0,
+  "warnings": [],
+  "errorsCount": 0,
+  "errors": [],
+  "packBytes": 231463,
+  "packKB": 226
+}

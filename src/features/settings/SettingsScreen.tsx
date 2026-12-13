@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { Capacitor } from '@capacitor/core';
 import { useStore, BackupFile } from '../../core/store';
+import { useNav } from '../../app/navigation';
 import { useI18n } from '../../localization';
 import { Settings, UiLang, WidgetConfig, uid } from '../../core/types';
 import { TopBar, Switch, Stepper, Modal, ConfirmModal } from '../../shared/ui';
@@ -34,6 +35,7 @@ const PALETTES: { id: string; color: string; label: string }[] = [
 
 export default function SettingsScreen() {
   const { t } = useI18n();
+  const { setTab, prevTab } = useNav();
   const settings = useStore((s) => s.settings);
   const words = useStore((s) => s.words);
   const collections = useStore((s) => s.collections);
@@ -147,7 +149,12 @@ export default function SettingsScreen() {
 
   return (
     <div className="screen">
-      <TopBar title={t('settings.title')} icon={<SettingsIcon size={18} />} solidProfile />
+      <TopBar
+        title={t('settings.title')}
+        icon={<SettingsIcon size={18} />}
+        onBack={() => setTab(prevTab)}
+        right={<span style={{ width: '2.35rem' }} />}
+      />
       <div className="screen-body">
         <p className="muted anim-in" style={{ fontSize: '0.85rem', margin: '0.9rem 0 0' }}>{t('settings.subtitle')}</p>
 

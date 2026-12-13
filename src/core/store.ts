@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
 import {
-  Collection, Rating, ReviewLog, SessionRecord, Settings, StudyMode, Word, uid,
+  Collection, ConfusionRecord, JournalEntry, PersonalBests, Rating, ReviewLog,
+  SessionRecord, Settings, StudyMode, Word, uid,
 } from './types';
 import { freshSrs, scheduleNext } from './srs';
 import { buildSeed } from './seed';
@@ -45,6 +46,15 @@ export const defaultSettings: Settings = {
   learnLevels: [],
 };
 
+export const defaultPersonalBests: PersonalBests = {
+  articleSwipe60: 0,
+  articleMaxStreak: 0,
+  verbDuelBest: 0,
+  sprintBest: 0,
+  prepBest: 0,
+  satzbauBest: 0,
+};
+
 interface UndoBuffer {
   words: Word[];
   logs: ReviewLog[];
@@ -60,6 +70,9 @@ export interface BackupFile {
   reviewLogs: ReviewLog[];
   sessions: SessionRecord[];
   settings: Settings;
+  personalBests?: PersonalBests;
+  journalEntries?: JournalEntry[];
+  confusions?: ConfusionRecord[];
 }
 
 interface AppState {
@@ -71,6 +84,9 @@ interface AppState {
   sampleData: boolean;
   installedPacks: string[];
   undoBuffer: UndoBuffer | null;
+  personalBests: PersonalBests;
+  journalEntries: JournalEntry[];
+  confusions: ConfusionRecord[];
 
   addWord: (w: Word) => void;
   updateWord: (w: Word) => void;
@@ -83,6 +99,11 @@ interface AppState {
   review: (wordId: string, rating: Rating, mode: StudyMode, correct: boolean) => void;
   addToReviewList: (ids: string[]) => void;
   addSession: (s: SessionRecord) => void;
+  updateMnemonic: (wordId: string, mnemonic?: string, mnemonicAudio?: string) => void;
+  recordPersonalBest: (key: keyof PersonalBests, value: number) => boolean;
+  saveJournalEntry: (entry: JournalEntry) => void;
+  deleteJournalEntry: (id: string) => void;
+  recordConfusion: (wordA: string, wordB: string) => void;
 
   saveCollection: (c: Collection) => void;
   deleteCollection: (id: string) => void;
@@ -109,6 +130,9 @@ export const useStore = create<AppState>()(
       sampleData: false,
       installedPacks: [],
       undoBuffer: null,
+      personalBests: defaultPersonalBests,
+      journalEntries: [],
+      confusions: [],
 
       addWord: (w) => set((s) => ({ words: [w, ...s.words] })),
       updateWord: (w) => set((s) => ({ words: s.words.map((x) => (x.id === w.id ? w : x)) })),
@@ -179,6 +203,55 @@ export const useStore = create<AppState>()(
         }));
       },
       addSession: (sess) => set((s) => ({ sessions: [sess, ...s.sessions] })),
+
+      updateMnemonic: (wordId, mnemonic, mnemonicAudio) =>
+        set((s) => ({
+          words: s.words.map((w) =>
+            w.id === wordId
+              ? {
+                  ...w,
+                  mnemonic: mnemonic?.trim() ? mnemonic.trim() : undefined,
+                  mnemonicAudio: mnemonicAudio || undefined,
+                }
+              : w,
+          ),
+        })),
+
+      recordPersonalBest: (key, value) => {
+        const cur = get().personalBests[key] ?? 0;
+        if (value <= cur) return false;
+        set((s) => ({ personalBests: { ...s.personalBests, [key]: value } }));
+        return true;
+      },
+
+      saveJournalEntry: (entry) =>
+        set((s) => {
+          const exists = s.journalEntries.some((e) => e.id === entry.id);
+          return {
+            journalEntries: exists
+              ? s.journalEntries.map((e) => (e.id === entry.id ? entry : e))
+              : [entry, ...s.journalEntries],
+          };
+        }),
+
+      deleteJournalEntry: (id) =>
+        set((s) => ({ journalEntries: s.journalEntries.filter((e) => e.id !== id) })),
+
+      recordConfusion: (wordA, wordB) => {
+        if (!wordA || !wordB || wordA === wordB) return;
+        const [a, b] = [wordA, wordB].sort();
+        const pairKey = `${a}|${b}`;
+        const now = Date.now();
+        set((s) => {
+          const idx = s.confusions.findIndex((c) => c.pairKey === pairKey);
+          if (idx >= 0) {
+            const next = [...s.confusions];
+            next[idx] = { ...next[idx], count: next[idx].count + 1, lastTs: now };
+            return { confusions: next };
+          }
+          return { confusions: [{ pairKey, wordA: a, wordB: b, count: 1, lastTs: now }, ...s.confusions] };
+        });
+      },
 
       saveCollection: (c) =>
         set((s) => {
@@ -270,6 +343,7 @@ export const useStore = create<AppState>()(
         set({
           words: [], collections: [], reviewLogs: [], sessions: [],
           sampleData: false, installedPacks: [], undoBuffer: null,
+          personalBests: defaultPersonalBests, journalEntries: [], confusions: [],
           settings: { ...get().settings, onboarded: true },
         }),
 
@@ -279,6 +353,7 @@ export const useStore = create<AppState>()(
           app: 'kelime-defterim', version: 1, exportedAt: Date.now(),
           words: s.words, collections: s.collections,
           reviewLogs: s.reviewLogs, sessions: s.sessions, settings: s.settings,
+          personalBests: s.personalBests, journalEntries: s.journalEntries, confusions: s.confusions,
         };
       },
       importBackup: (b, mode) => {
@@ -286,6 +361,9 @@ export const useStore = create<AppState>()(
           set({
             words: b.words, collections: b.collections,
             reviewLogs: b.reviewLogs ?? [], sessions: b.sessions ?? [],
+            personalBests: { ...defaultPersonalBests, ...(b.personalBests ?? {}) },
+            journalEntries: b.journalEntries ?? [],
+            confusions: b.confusions ?? [],
             sampleData: false,
           });
           return b.words.length;
@@ -323,13 +401,17 @@ export const useStore = create<AppState>()(
           ...current,
           ...p,
           installedPacks: Array.isArray(p.installedPacks) ? p.installedPacks : [],
+          personalBests: { ...defaultPersonalBests, ...(p.personalBests ?? {}) },
+          journalEntries: Array.isArray(p.journalEntries) ? p.journalEntries : [],
+          confusions: Array.isArray(p.confusions) ? p.confusions : [],
           settings: { ...defaultSettings, ...(p.settings ?? {}) },
         };
       },
       partialize: (s) => ({
         words: s.words, collections: s.collections, reviewLogs: s.reviewLogs,
         sessions: s.sessions, settings: s.settings, sampleData: s.sampleData,
-        installedPacks: s.installedPacks,
+        installedPacks: s.installedPacks, personalBests: s.personalBests,
+        journalEntries: s.journalEntries, confusions: s.confusions,
       }),
     },
   ),

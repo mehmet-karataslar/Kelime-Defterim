@@ -1,6 +1,6 @@
 import { ReactNode, useEffect } from 'react';
 import {
-  ArrowLeft, Check, CheckCircle2, AlertCircle, Info, X, Minus, Plus,
+  ArrowLeft, Check, CheckCircle2, AlertCircle, Info, X, Minus, Plus, Settings,
 } from 'lucide-react';
 import { Article, SrsState, Word } from '../core/types';
 import { isStruggling } from '../core/srs';
@@ -72,10 +72,7 @@ export function TopBar({
           onClick={() => setTab('settings')}
           aria-label={t('tabs.settings')}
         >
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-            <circle cx="12" cy="8" r="4" />
-            <path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" />
-          </svg>
+          <Settings size={17} />
         </button>
       )}
     </header>

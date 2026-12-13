@@ -1,12 +1,14 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   BookOpen, Volume2, Heart, Pencil, Trash2, Share2, Clock, Bookmark,
-  ChevronRight, CheckCircle2,
+  ChevronRight, CheckCircle2, Lightbulb, Mic, Square, Play, Network,
 } from 'lucide-react';
 import { useStore } from '../../core/store';
 import { useNav } from '../../app/navigation';
 import { useI18n, useMeaning } from '../../localization';
 import { DAY, startOfDay } from '../../core/types';
+import { computeRetention } from '../../core/smartMemory';
+import { foldTurkishGerman } from '../../core/searchEngine';
 import { ArticleBadge, TopBar, ConfirmModal, Modal, statusOf } from '../../shared/ui';
 import { speakGerman } from '../../core/audio';
 import { toast } from '../../shared/toastStore';
@@ -22,11 +24,21 @@ export default function WordDetailScreen({ id }: { id: string }) {
   const undoDelete = useStore((s) => s.undoDelete);
   const addToReviewList = useStore((s) => s.addToReviewList);
   const assignToCollection = useStore((s) => s.assignToCollection);
+  const updateMnemonic = useStore((s) => s.updateMnemonic);
   const { push, back } = useNav();
   const [confirmDel, setConfirmDel] = useState(false);
   const [colPicker, setColPicker] = useState(false);
 
   const w = words.find((x) => x.id === id);
+  const [mnemonicDraft, setMnemonicDraft] = useState(w?.mnemonic ?? '');
+  const [recording, setRecording] = useState(false);
+  const recorderRef = useRef<MediaRecorder | null>(null);
+  const recTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    setMnemonicDraft(w?.mnemonic ?? '');
+  }, [w?.id, w?.mnemonic]);
+
   if (!w) {
     return (
       <div className="screen">
@@ -39,7 +51,62 @@ export default function WordDetailScreen({ id }: { id: string }) {
   const accent = w.article ? settings.articleColors[w.article] : 'var(--primary)';
   const speak = (text: string) => speakGerman(text, settings.ttsRate, () => toast(t('learn.ttsMissing'), 'err'));
   const state = statusOf(w);
+  const retention = computeRetention(w, Date.now());
   const accuracy = w.stats.reviews > 0 ? Math.round((w.stats.correct / w.stats.reviews) * 100) : 0;
+  const canRecord = typeof navigator !== 'undefined' && Boolean(navigator.mediaDevices?.getUserMedia) && typeof MediaRecorder !== 'undefined';
+
+  const findWordByGerman = (term: string) => {
+    const f = foldTurkishGerman(term);
+    return words.find((x) => x.id !== w.id && foldTurkishGerman(x.german) === f);
+  };
+
+  const toggleVoiceMemo = async () => {
+    if (recording && recorderRef.current) {
+      recorderRef.current.stop();
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const rec = new MediaRecorder(stream);
+      const chunks: BlobPart[] = [];
+      rec.ondataavailable = (ev) => {
+        if (ev.data.size > 0) chunks.push(ev.data);
+      };
+      rec.onstop = () => {
+        if (recTimerRef.current) clearTimeout(recTimerRef.current);
+        stream.getTracks().forEach((tr) => tr.stop());
+        setRecording(false);
+        const blob = new Blob(chunks, { type: rec.mimeType || 'audio/webm' });
+        const reader = new FileReader();
+        reader.onloadend = () => {
+          if (typeof reader.result === 'string') {
+            updateMnemonic(w.id, mnemonicDraft, reader.result);
+            toast('Sesli hafıza notu kaydedildi.', 'ok');
+          }
+        };
+        reader.readAsDataURL(blob);
+      };
+      recorderRef.current = rec;
+      rec.start();
+      setRecording(true);
+      recTimerRef.current = setTimeout(() => {
+        if (rec.state === 'recording') rec.stop();
+      }, 5000);
+    } catch {
+      setRecording(false);
+      toast('Mikrofon erişimi alınamadı.', 'err');
+    }
+  };
+
+  const playVoiceMemo = () => {
+    if (!w.mnemonicAudio) return;
+    try {
+      const a = new Audio(w.mnemonicAudio);
+      void a.play();
+    } catch {
+      toast('Ses kaydı oynatılamadı.', 'err');
+    }
+  };
   const wordCols = collections.filter((c) => c.wordIds.includes(w.id));
   const locales = { tr: 'tr-TR', de: 'de-DE', en: 'en-US' };
   const fmtDate = (ts: number) => new Date(ts).toLocaleDateString(locales[lang], { day: 'numeric', month: 'short' });
@@ -167,14 +234,92 @@ export default function WordDetailScreen({ id }: { id: string }) {
 
         {(w.synonyms.length > 0 || w.antonyms.length > 0 || w.related.length > 0) ? (
           <div className="card detail-section">
-            <div className="detail-section-title">{t('detail.relations')}</div>
+            <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.7rem' }}>
+              <div className="detail-section-title" style={{ marginBottom: 0 }}>{t('detail.relations')}</div>
+              <button className="link-btn" style={{ display: 'inline-flex', alignItems: 'center', gap: '0.25rem' }} onClick={() => push({ name: 'wordFamily', wordId: w.id })}>
+                <Network size={13} /> Aile Haritasını Aç
+              </button>
+            </div>
             <div className="tag-wrap">
-              {w.synonyms.map((s) => <span key={'s' + s} className="relation-chip syn">≈ {s}</span>)}
-              {w.antonyms.map((s) => <span key={'a' + s} className="relation-chip ant">↔ {s}</span>)}
-              {w.related.map((s) => <span key={'r' + s} className="relation-chip">{s}</span>)}
+              {w.synonyms.map((s) => {
+                const target = findWordByGerman(s);
+                return target ? (
+                  <button key={'s' + s} className="relation-chip syn" onClick={() => push({ name: 'wordDetail', id: target.id })}>≈ {s}</button>
+                ) : (
+                  <span key={'s' + s} className="relation-chip syn">≈ {s}</span>
+                );
+              })}
+              {w.antonyms.map((s) => {
+                const target = findWordByGerman(s);
+                return target ? (
+                  <button key={'a' + s} className="relation-chip ant" onClick={() => push({ name: 'wordDetail', id: target.id })}>↔ {s}</button>
+                ) : (
+                  <span key={'a' + s} className="relation-chip ant">↔ {s}</span>
+                );
+              })}
+              {w.related.map((s) => {
+                const target = findWordByGerman(s);
+                return target ? (
+                  <button key={'r' + s} className="relation-chip" onClick={() => push({ name: 'wordDetail', id: target.id })}>{s}</button>
+                ) : (
+                  <span key={'r' + s} className="relation-chip">{s}</span>
+                );
+              })}
             </div>
           </div>
         ) : null}
+
+        <div className="card detail-section">
+          <div className="detail-section-title" style={{ display: 'flex', alignItems: 'center', gap: '0.35rem' }}>
+            <Lightbulb size={13} style={{ color: 'var(--amber)' }} /> Hafıza Çivisi (Çağrışım Notu)
+          </div>
+          <div className="mnemonic-box">
+            <input
+              className="field-input"
+              value={mnemonicDraft}
+              onChange={(e) => setMnemonicDraft(e.target.value)}
+              placeholder="örn. entlüften = Luft çıkarmak = hava almak…"
+            />
+            <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.55rem', flexWrap: 'wrap', alignItems: 'center' }}>
+              <button
+                className="btn primary"
+                style={{ padding: '0.45rem 0.85rem', fontSize: '0.78rem' }}
+                onClick={() => {
+                  updateMnemonic(w.id, mnemonicDraft, w.mnemonicAudio);
+                  toast('Hafıza çivisi kaydedildi.', 'ok');
+                }}
+              >
+                Kaydet
+              </button>
+              {canRecord ? (
+                <button
+                  className={`btn outline ${recording ? 'danger-outline' : ''}`}
+                  style={{ padding: '0.45rem 0.75rem', fontSize: '0.76rem' }}
+                  onClick={toggleVoiceMemo}
+                >
+                  {recording ? <><Square size={13} /> Durdur (5sn)</> : <><Mic size={13} /> Sesli Not</>}
+                </button>
+              ) : null}
+              {w.mnemonicAudio ? (
+                <>
+                  <button className="btn outline" style={{ padding: '0.45rem 0.75rem', fontSize: '0.76rem' }} onClick={playVoiceMemo}>
+                    <Play size={13} /> Dinle
+                  </button>
+                  <button
+                    className="link-btn"
+                    style={{ color: 'var(--rose)', fontSize: '0.74rem' }}
+                    onClick={() => {
+                      updateMnemonic(w.id, mnemonicDraft, undefined);
+                      toast('Ses notu silindi.', 'info');
+                    }}
+                  >
+                    Sesi Sil
+                  </button>
+                </>
+              ) : null}
+            </div>
+          </div>
+        </div>
 
         {(w.tags.length > 0 || wordCols.length > 0) ? (
           <div className="card detail-section">
@@ -217,7 +362,23 @@ export default function WordDetailScreen({ id }: { id: string }) {
             </tbody>
           </table>
           {w.stats.reviews > 0 ? (
-            <div className="perf-bar"><div className="perf-fill" style={{ width: `${accuracy}%` }} /></div>
+            <>
+              <div className="perf-bar"><div className="perf-fill" style={{ width: `${accuracy}%` }} /></div>
+              <div className="retention-row">
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.76rem', fontWeight: 700, marginBottom: '0.3rem' }}>
+                  <span>Hafıza Gücü (Unutma Eşiği)</span>
+                  <span style={{ color: retention.risk === 'critical' ? 'var(--rose)' : retention.risk === 'fading' ? 'var(--amber)' : 'var(--green)' }}>
+                    %{retention.pct} · {retention.risk === 'safe' && retention.daysToThreshold !== null ? `~${retention.daysToThreshold} gün güvende` : 'Kurtarma tekrarı önerilir'}
+                  </span>
+                </div>
+                <div className="retention-bar">
+                  <div
+                    className={`retention-fill ${retention.risk}`}
+                    style={{ width: `${retention.pct}%` }}
+                  />
+                </div>
+              </div>
+            </>
           ) : null}
           <button className="btn gradient block" style={{ marginTop: '0.9rem' }} onClick={() => push({ name: 'session', mode: 'flashcard', wordIds: [w.id] })}>
             <CheckCircle2 size={16} /> {t('home.startReview')}

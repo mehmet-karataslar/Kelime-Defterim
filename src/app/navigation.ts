@@ -1,7 +1,8 @@
 import { create } from 'zustand';
 import { StudyMode, Level } from '../core/types';
 
-export type Tab = 'home' | 'words' | 'learn' | 'stats' | 'settings';
+export type Tab = 'home' | 'words' | 'search' | 'learn' | 'stats' | 'settings';
+export type NavTab = Exclude<Tab, 'settings'>;
 
 export type Route =
   | { name: 'collections' }
@@ -12,10 +13,22 @@ export type Route =
   | { name: 'session'; mode: StudyMode; wordIds: string[]; collectionId?: string; level?: Level | null }
   | { name: 'doctorDialogues' }
   | { name: 'officialComms' }
-  | { name: 'writingReview'; promptTitle?: string; promptDesc?: string; targetLevel?: Level; formal?: boolean };
+  | { name: 'u9Prep' }
+  | { name: 'writingReview'; promptTitle?: string; promptDesc?: string; targetLevel?: Level; formal?: boolean }
+  | { name: 'microSprint' }
+  | { name: 'confusionPairs' }
+  | { name: 'articleSwipe' }
+  | { name: 'satzbau' }
+  | { name: 'verbDuel' }
+  | { name: 'prepTrainer' }
+  | { name: 'shadowing' }
+  | { name: 'roleplay' }
+  | { name: 'wordFamily'; wordId?: string }
+  | { name: 'microJournal' };
 
 interface NavState {
   tab: Tab;
+  prevTab: NavTab;
   stack: Route[];
   setTab: (t: Tab) => void;
   push: (r: Route) => void;
@@ -25,8 +38,14 @@ interface NavState {
 
 export const useNav = create<NavState>((set) => ({
   tab: 'home',
+  prevTab: 'home',
   stack: [],
-  setTab: (t) => set({ tab: t, stack: [] }),
+  setTab: (t) =>
+    set((s) => ({
+      tab: t,
+      prevTab: t === 'settings' ? (s.tab === 'settings' ? s.prevTab : s.tab) : t,
+      stack: [],
+    })),
   push: (r) => set((s) => ({ stack: [...s.stack, r] })),
   back: () => set((s) => ({ stack: s.stack.slice(0, -1) })),
   reset: () => set({ stack: [] }),

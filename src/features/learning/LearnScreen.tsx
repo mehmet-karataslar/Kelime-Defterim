@@ -1,7 +1,8 @@
 import {
   BookOpen, ArrowLeft, Flame, Play, ArrowRight, ChevronRight, SlidersHorizontal,
   Copy, Tag, ClipboardList, PenLine, Headphones, CircleDot, AlignLeft, Zap,
-  Stethoscope, Building2, FileCheck2, Check,
+  Stethoscope, Building2, FileCheck2, Check, Baby, Settings,
+  Coffee, Layers, Shuffle, Swords, Compass, GitBranch, Mic, MessageSquare, BookMarked, Network, ShieldAlert,
 } from 'lucide-react';
 import { useStore } from '../../core/store';
 import { useNav } from '../../app/navigation';
@@ -11,6 +12,7 @@ import {
 } from '../../core/types';
 import { dueWords, isStruggling } from '../../core/srs';
 import { todayProgress, computeStreak } from '../../core/selectors';
+import { rescueQueue } from '../../core/smartMemory';
 import { ProgressRing } from '../../shared/ui';
 import { toast } from '../../shared/toastStore';
 
@@ -31,6 +33,7 @@ export default function LearnScreen() {
   const logs = useStore((s) => s.reviewLogs);
   const sessions = useStore((s) => s.sessions);
   const settings = useStore((s) => s.settings);
+  const personalBests = useStore((s) => s.personalBests);
   const updateSettings = useStore((s) => s.updateSettings);
   const { push, back, stack } = useNav();
 
@@ -51,6 +54,7 @@ export default function LearnScreen() {
   const done = todayProgress(logs, now);
   const goalPct = settings.dailyGoal > 0 ? Math.min(100, Math.round((done / settings.dailyGoal) * 100)) : 0;
   const streak = computeStreak(logs, now);
+  const rescue = rescueQueue(scopedWords, now, 15);
 
   const smartStart = () => {
     const pool = [...due, ...newWords].slice(0, 20);
@@ -78,7 +82,7 @@ export default function LearnScreen() {
         ) : null}
         <div className="topbar-title"><span className="topbar-tile"><BookOpen size={19} /></span>{t('learn.title')}</div>
         <button className="topbar-btn solid" onClick={() => useNav.getState().setTab('settings')} aria-label={t('tabs.settings')}>
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" /></svg>
+          <Settings size={17} />
         </button>
       </header>
       <div className="screen-body">
@@ -138,13 +142,116 @@ export default function LearnScreen() {
             <Play size={17} fill="currentColor" /> {t('learn.smartReview')}
             {selectedLevels.length > 0 ? ` (${selectedLevels.join(', ')})` : ''}
           </button>
+          {rescue.length > 0 ? (
+            <button
+              className="btn outline block"
+              style={{ marginTop: '0.55rem', borderColor: 'var(--amber-border)', color: 'var(--amber)' }}
+              onClick={() => push({ name: 'session', mode: 'flashcard', wordIds: rescue.map((w) => w.id) })}
+            >
+              <ShieldAlert size={16} /> Unutulmak Üzere Olanlar: Kurtarma Tekrarı ({rescue.length})
+            </button>
+          ) : null}
+        </div>
+
+        <div className="section-head">
+          <span className="section-title">Etkileşimli Antrenman & Rekorlar</span>
+          <span className="chip">Hızlı</span>
+        </div>
+        <div className="challenge-grid anim-in-1">
+          <button className="card challenge-card" onClick={() => push({ name: 'microSprint' })}>
+            <div className="challenge-top">
+              <span className="mode-icon indigo"><Coffee size={18} /></span>
+              {personalBests.sprintBest > 0 ? <span className="chip">Rekor {personalBests.sprintBest}</span> : null}
+            </div>
+            <div className="mode-title">Kahve Molası</div>
+            <div className="mode-desc">90 sn karma refleks tekrarı</div>
+          </button>
+          <button className="card challenge-card" onClick={() => push({ name: 'articleSwipe' })}>
+            <div className="challenge-top">
+              <span className="mode-icon rose"><Layers size={18} /></span>
+              {personalBests.articleSwipe60 > 0 ? <span className="chip">Rekor {personalBests.articleSwipe60}</span> : null}
+            </div>
+            <div className="mode-title">Artikel Refleksi</div>
+            <div className="mode-desc">Tek el kaydır: der / die / das</div>
+          </button>
+          <button className="card challenge-card" onClick={() => push({ name: 'verbDuel' })}>
+            <div className="challenge-top">
+              <span className="mode-icon violet"><Swords size={18} /></span>
+              {personalBests.verbDuelBest > 0 ? <span className="chip">Rekor {personalBests.verbDuelBest}</span> : null}
+            </div>
+            <div className="mode-title">Fiil Düellosu</div>
+            <div className="mode-desc">Perfekt (haben/sein) & Präteritum</div>
+          </button>
+          <button className="card challenge-card" onClick={() => push({ name: 'satzbau' })}>
+            <div className="challenge-top">
+              <span className="mode-icon blue"><Shuffle size={18} /></span>
+              {personalBests.satzbauBest > 0 ? <span className="chip">Rekor {personalBests.satzbauBest}</span> : null}
+            </div>
+            <div className="mode-title">Cümle İnşa (Satzbau)</div>
+            <div className="mode-desc">Kelimeleri doğru sıraya diz</div>
+          </button>
+          <button className="card challenge-card" onClick={() => push({ name: 'prepTrainer' })}>
+            <div className="challenge-top">
+              <span className="mode-icon green"><Compass size={18} /></span>
+              {personalBests.prepBest > 0 ? <span className="chip">Rekor {personalBests.prepBest}</span> : null}
+            </div>
+            <div className="mode-title">Edat + Hâl</div>
+            <div className="mode-desc">Verben mit Präpositionen</div>
+          </button>
+          <button className="card challenge-card" onClick={() => push({ name: 'confusionPairs' })}>
+            <div className="challenge-top">
+              <span className="mode-icon magenta"><GitBranch size={18} /></span>
+            </div>
+            <div className="mode-title">Karıştırılan Çiftler</div>
+            <div className="mode-desc">Benzer/zıt ön ekleri kıyasla</div>
+          </button>
         </div>
 
         <div className="section-head">
           <span className="section-title">Pratik & İletişim</span>
-          <span className="chip">B1.2 – B2</span>
+          <span className="chip">A1 – B2</span>
         </div>
         <div className="practice-hub anim-in-1">
+          <button className="card practice-card" onClick={() => push({ name: 'shadowing' })}>
+            <span className="mode-icon magenta"><Mic size={20} /></span>
+            <div className="practice-card-body">
+              <div className="practice-card-title">Sesli Telaffuz & Gölgeleme <span className="level-chip">Konuşma</span></div>
+              <div className="practice-card-desc">Dinle, Almanca söyle ve konuşma tanıma ile telaffuzunu anında ölç</div>
+            </div>
+            <ChevronRight size={18} className="muted-3" />
+          </button>
+          <button className="card practice-card" onClick={() => push({ name: 'roleplay' })}>
+            <span className="mode-icon indigo"><MessageSquare size={20} /></span>
+            <div className="practice-card-body">
+              <div className="practice-card-title">İnteraktif Rol Yapma <span className="level-chip">B1.2–B2</span></div>
+              <div className="practice-card-desc">Müşteri, usta, Bürgeramt ve doktor senaryolarında yanıt seçerek ilerle</div>
+            </div>
+            <ChevronRight size={18} className="muted-3" />
+          </button>
+          <button className="card practice-card" onClick={() => push({ name: 'microJournal' })}>
+            <span className="mode-icon blue"><BookMarked size={20} /></span>
+            <div className="practice-card-body">
+              <div className="practice-card-title">Tek Cümlelik Günlük <span className="level-chip">Aktif Yazım</span></div>
+              <div className="practice-card-desc">Günün hedef kelimeleriyle 1–3 cümle yaz, anında gramer puanı al</div>
+            </div>
+            <ChevronRight size={18} className="muted-3" />
+          </button>
+          <button className="card practice-card" onClick={() => push({ name: 'wordFamily' })}>
+            <span className="mode-icon violet"><Network size={20} /></span>
+            <div className="practice-card-body">
+              <div className="practice-card-title">Kelime Ailesi Haritası</div>
+              <div className="practice-card-desc">Akraba, eş/zıt anlamlı ve kök bağlantılı kelimeleri ağ haritasıyla öğren</div>
+            </div>
+            <ChevronRight size={18} className="muted-3" />
+          </button>
+          <button className="card practice-card" onClick={() => push({ name: 'u9Prep' })}>
+            <span className="mode-icon green"><Baby size={20} /></span>
+            <div className="practice-card-body">
+              <div className="practice-card-title">U9 Muayenesi Hazırlık <span className="level-chip">A1–B2</span></div>
+              <div className="practice-card-desc">Almanya 5 yaş gelişim kontrolü: doktor soruları, çocuk–doktor diyalogları ve kelimeler</div>
+            </div>
+            <ChevronRight size={18} className="muted-3" />
+          </button>
           <button className="card practice-card" onClick={() => push({ name: 'doctorDialogues' })}>
             <span className="mode-icon rose"><Stethoscope size={20} /></span>
             <div className="practice-card-body">

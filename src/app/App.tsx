@@ -1,12 +1,13 @@
 import { useEffect } from 'react';
 import { Capacitor } from '@capacitor/core';
-import { Home, BookOpen, GraduationCap, BarChart3, Settings as SettingsIcon } from 'lucide-react';
+import { Home, BookOpen, Search, GraduationCap, BarChart3 } from 'lucide-react';
 import { useStore } from '../core/store';
-import { useNav, Tab, Route } from './navigation';
+import { useNav, NavTab, Route } from './navigation';
 import { useI18n } from '../localization';
 import { ToastHost } from '../shared/ui';
 import HomeScreen from '../features/home/HomeScreen';
 import VocabularyScreen from '../features/vocabulary/VocabularyScreen';
+import SearchScreen from '../features/search/SearchScreen';
 import WordEditorScreen from '../features/vocabulary/WordEditorScreen';
 import WordDetailScreen from '../features/vocabulary/WordDetailScreen';
 import LearnScreen from '../features/learning/LearnScreen';
@@ -17,7 +18,18 @@ import SettingsScreen from '../features/settings/SettingsScreen';
 import { CollectionsScreen, CollectionDetailScreen } from '../features/collections/CollectionsScreen';
 import DoctorDialoguesScreen from '../features/practice/DoctorDialoguesScreen';
 import OfficialCommsScreen from '../features/practice/OfficialCommsScreen';
+import U9PrepScreen from '../features/practice/U9PrepScreen';
 import WritingReviewScreen from '../features/practice/WritingReviewScreen';
+import MicroSprintScreen from '../features/learning/MicroSprintScreen';
+import ConfusionPairsScreen from '../features/learning/ConfusionPairsScreen';
+import ArticleSwipeScreen from '../features/learning/ArticleSwipeScreen';
+import SatzbauScreen from '../features/learning/SatzbauScreen';
+import VerbDuelScreen from '../features/learning/VerbDuelScreen';
+import PrepTrainerScreen from '../features/learning/PrepTrainerScreen';
+import ShadowingScreen from '../features/practice/ShadowingScreen';
+import RoleplayScreen from '../features/practice/RoleplayScreen';
+import WordFamilyScreen from '../features/vocabulary/WordFamilyScreen';
+import MicroJournalScreen from '../features/practice/MicroJournalScreen';
 import Onboarding from '../features/onboarding/Onboarding';
 import { syncNotificationSchedule, notifyOnOpen } from '../features/notifications/service';
 import { syncWidgetSnapshot } from '../features/widgets/service';
@@ -33,12 +45,29 @@ function RouteView({ route }: { route: Route }) {
     case 'session': return <SessionScreen mode={route.mode} wordIds={route.wordIds} collectionId={route.collectionId} level={route.level} />;
     case 'doctorDialogues': return <DoctorDialoguesScreen />;
     case 'officialComms': return <OfficialCommsScreen />;
+    case 'u9Prep': return <U9PrepScreen />;
     case 'writingReview': return <WritingReviewScreen promptTitle={route.promptTitle} promptDesc={route.promptDesc} targetLevel={route.targetLevel} formal={route.formal} />;
+    case 'microSprint': return <MicroSprintScreen />;
+    case 'confusionPairs': return <ConfusionPairsScreen />;
+    case 'articleSwipe': return <ArticleSwipeScreen />;
+    case 'satzbau': return <SatzbauScreen />;
+    case 'verbDuel': return <VerbDuelScreen />;
+    case 'prepTrainer': return <PrepTrainerScreen />;
+    case 'shadowing': return <ShadowingScreen />;
+    case 'roleplay': return <RoleplayScreen />;
+    case 'wordFamily': return <WordFamilyScreen wordId={route.wordId} />;
+    case 'microJournal': return <MicroJournalScreen />;
   }
 }
 
-const TAB_ICONS: Record<Tab, typeof Home> = {
-  home: Home, words: BookOpen, learn: GraduationCap, stats: BarChart3, settings: SettingsIcon,
+const NAV_TABS: NavTab[] = ['home', 'words', 'search', 'learn', 'stats'];
+
+const TAB_ICONS: Record<NavTab, typeof Home> = {
+  home: Home,
+  words: BookOpen,
+  search: Search,
+  learn: GraduationCap,
+  stats: BarChart3,
 };
 
 let openNotified = false;
@@ -139,11 +168,19 @@ export default function App() {
   }
 
   const top = stack[stack.length - 1];
-  const fullscreen = top?.name === 'session' || top?.name === 'wordEditor';
+  const fullscreen =
+    top?.name === 'session'
+    || top?.name === 'wordEditor'
+    || top?.name === 'microSprint'
+    || top?.name === 'articleSwipe'
+    || top?.name === 'satzbau'
+    || top?.name === 'verbDuel'
+    || top?.name === 'prepTrainer';
 
   const tabScreen =
     tab === 'home' ? <HomeScreen /> :
     tab === 'words' ? <VocabularyScreen /> :
+    tab === 'search' ? <SearchScreen /> :
     tab === 'learn' ? <LearnScreen /> :
     tab === 'stats' ? <StatsScreen /> :
     <SettingsScreen />;
@@ -153,12 +190,24 @@ export default function App() {
       {top ? <RouteView route={top} key={`${top.name}-${stack.length}`} /> : tabScreen}
       {!fullscreen ? (
         <nav className="bottomnav">
-          {(Object.keys(TAB_ICONS) as Tab[]).map((tb) => {
+          {NAV_TABS.map((tb) => {
             const Icon = TAB_ICONS[tb];
             const active = tab === tb && !top;
+            const isCenter = tb === 'search';
             return (
-              <button key={tb} className={`nav-item ${active ? 'active' : ''}`} onClick={() => setTab(tb)}>
-                <Icon size={21} strokeWidth={active ? 2.4 : 2} />
+              <button
+                key={tb}
+                className={`nav-item ${isCenter ? 'nav-center' : ''} ${active ? 'active' : ''}`}
+                onClick={() => setTab(tb)}
+                aria-label={t(`tabs.${tb}`)}
+              >
+                {isCenter ? (
+                  <span className="nav-center-fab">
+                    <Icon size={21} strokeWidth={active ? 2.5 : 2.2} />
+                  </span>
+                ) : (
+                  <Icon size={21} strokeWidth={active ? 2.4 : 2} />
+                )}
                 <span>{t(`tabs.${tb}`)}</span>
               </button>
             );

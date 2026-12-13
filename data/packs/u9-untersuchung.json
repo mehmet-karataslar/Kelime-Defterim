@@ -1,0 +1,4312 @@
+[
+  {
+    "german": "Vorsorgeuntersuchung",
+    "article": "die",
+    "type": "noun",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Önleyici sağlık taraması, erken tanı muayenesi", "en": "preventive medical check-up", "context": "U9 / Sağlık" }
+    ],
+    "noun": { "plural": "die Vorsorgeuntersuchungen", "genitiv": "der Vorsorgeuntersuchung" },
+    "examples": [
+      { "de": "Die U9 ist die letzte große Vorsorgeuntersuchung vor der Einschulung.", "tr": "U9, okula başlamadan önceki son büyük önleyici sağlık muayenesidir." },
+      { "de": "Viele Eltern nehmen alle Vorsorgeuntersuchungen beim Kinderarzt wahr.", "tr": "Birçok ebeveyn çocuk doktorundaki tüm önleyici muayenelere katılır." }
+    ],
+    "synonyms": ["Früherkennungsuntersuchung", "U-Untersuchung"],
+    "antonyms": [],
+    "related": ["Vorsorge", "Untersuchungsheft", "Kinderarzt"],
+    "tags": ["u9", "kinderarzt", "gesundheit"],
+    "notes": "Almanya'da U1'den U9'a kadar süren çocuk gelişim ve sağlık taramalarının genel adıdır."
+  },
+  {
+    "german": "Kinderarzt",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Çocuk doktoru (erkek)", "en": "pediatrician (male)", "context": "U9 / Sağlık" }
+    ],
+    "noun": { "plural": "die Kinderärzte", "genitiv": "des Kinderarztes" },
+    "examples": [
+      { "de": "Der Kinderarzt prüft bei der U9 das Gleichgewicht und die Sprache.", "tr": "Çocuk doktoru U9 muayenesinde dengeyi ve konuşmayı kontrol eder." },
+      { "de": "Wir haben nächste Woche einen Termin beim Kinderarzt.", "tr": "Gelecek hafta çocuk doktorunda randevumuz var." }
+    ],
+    "synonyms": ["Pädiater"],
+    "antonyms": [],
+    "related": ["Kinderärztin", "Kinderarztpraxis", "Untersuchung"],
+    "tags": ["u9", "kinderarzt", "beruf"],
+    "notes": "Çoğulda Umlaut alır: die Kinderärzte. Kadın çocuk doktoru için 'die Kinderärztin' kullanılır."
+  },
+  {
+    "german": "Kinderärztin",
+    "article": "die",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Çocuk doktoru (kadın)", "en": "pediatrician (female)", "context": "U9 / Sağlık" }
+    ],
+    "noun": { "plural": "die Kinderärztinnen", "genitiv": "der Kinderärztin" },
+    "examples": [
+      { "de": "Die Kinderärztin erklärt dem Kind jede Aufgabe sehr geduldig.", "tr": "Kadın çocuk doktoru çocuğa her görevi çok sabırlı bir şekilde anlatıyor." },
+      { "de": "Unsere Kinderärztin war mit dem Sehtest sehr zufrieden.", "tr": "Çocuk doktorumuz görme testinden çok memnundu." }
+    ],
+    "synonyms": ["Pädiaterin"],
+    "antonyms": [],
+    "related": ["Kinderarzt", "Praxis", "Vorsorge"],
+    "tags": ["u9", "kinderarzt", "beruf"],
+    "notes": "-in eki alan dişil meslek isimlerinin çoğulu '-innen' ile yapılır."
+  },
+  {
+    "german": "Untersuchungsheft",
+    "article": "das",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Çocuk sağlık ve muayene defteri (Gelbes Heft)", "en": "child health check-up booklet", "context": "U9 / Belge" }
+    ],
+    "noun": { "plural": "die Untersuchungshefte", "genitiv": "des Untersuchungsheftes" },
+    "examples": [
+      { "de": "Bitte bringen Sie das gelbe Untersuchungsheft zur U9 unbedingt mit.", "tr": "Lütfen U9 muayenesine sarı muayene defterini mutlaka yanınızda getirin." },
+      { "de": "Alle Messwerte werden sorgfältig in das Untersuchungsheft eingetragen.", "tr": "Tüm ölçüm değerleri muayene defterine özenle işlenir." }
+    ],
+    "synonyms": ["Gelbes Heft", "U-Heft"],
+    "antonyms": [],
+    "related": ["Impfpass", "Vorsorgeuntersuchung", "eintragen"],
+    "tags": ["u9", "kinderarzt", "dokumente"],
+    "notes": "Almanya'da doğumda verilen ve halk arasında 'Gelbes Heft' veya 'U-Heft' olarak bilinen resmî sarı defterdir."
+  },
+  {
+    "german": "Impfpass",
+    "article": "der",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Aşı karnesi, aşı pasaportu", "en": "vaccination record booklet", "context": "U9 / Belge" }
+    ],
+    "noun": { "plural": "die Impfpässe", "genitiv": "des Impfpasses" },
+    "examples": [
+      { "de": "Bei der U9 kontrolliert die Ärztin den Impfpass auf fehlende Impfungen.", "tr": "U9'da doktor eksik aşılar için aşı karnesini kontrol eder." },
+      { "de": "Für die Schule muss der Impfpass eine Masernimpfung nachweisen.", "tr": "Okul için aşı karnesinin kızamık aşısını belgelemesi gerekir." }
+    ],
+    "synonyms": ["Impfausweis"],
+    "antonyms": [],
+    "related": ["Impfung", "Impfstatus", "Masernimpfung"],
+    "tags": ["u9", "kinderarzt", "dokumente"],
+    "notes": "Almanya'da resmî adı 'Impfausweis' veya 'Impfpass'tır. Çoğulu: die Impfpässe."
+  },
+  {
+    "german": "Urinprobe",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "İdrar örneği, idrar numunesi", "en": "urine sample", "context": "U9 / Muayene" }
+    ],
+    "noun": { "plural": "die Urinproben", "genitiv": "der Urinprobe" },
+    "examples": [
+      { "de": "Zu Beginn der Untersuchung geben wir in der Praxis eine Urinprobe ab.", "tr": "Muayenenin başında muayenehanede bir idrar örneği veriyoruz." },
+      { "de": "Die Urinprobe war vollkommen unauffällig.", "tr": "İdrar örneği tamamen normal (sorunsuz) çıktı." }
+    ],
+    "synonyms": ["Harnprobe"],
+    "antonyms": [],
+    "related": ["Labor", "abgeben", "unauffällig"],
+    "tags": ["u9", "kinderarzt", "untersuchung"],
+    "notes": "U9 muayenesinde böbrek ve idrar yolu kontrolü için rutin olarak istenir."
+  },
+  {
+    "german": "Körpergröße",
+    "article": "die",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Boy uzunluğu", "en": "body height", "context": "U9 / Ölçüm" }
+    ],
+    "noun": { "plural": "die Körpergrößen", "genitiv": "der Körpergröße" },
+    "examples": [
+      { "de": "Die medizinische Fachangestellte misst zuerst die Körpergröße des Kindes.", "tr": "Tıbbi asistan önce çocuğun boyunu ölçüyor." },
+      { "de": "Die Körpergröße meines Sohnes liegt genau im Normalbereich.", "tr": "Oğlumun boyu tam normal aralıkta." }
+    ],
+    "synonyms": ["Größe"],
+    "antonyms": [],
+    "related": ["messen", "Gewicht", "Kopfumfang"],
+    "tags": ["u9", "kinderarzt", "messung"],
+    "notes": "Günlük dilde sadece 'Größe' denir; tıbbi kayıtlarda 'Körpergröße' yazılır."
+  },
+  {
+    "german": "Gewicht",
+    "article": "das",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Ağırlık, kilo", "en": "weight", "context": "U9 / Ölçüm" }
+    ],
+    "noun": { "plural": "die Gewichte", "genitiv": "des Gewichts" },
+    "examples": [
+      { "de": "Das Gewicht wird bei jedem Besuch auf der Waage kontrolliert.", "tr": "Kilo her ziyarette tartıda kontrol edilir." },
+      { "de": "Größe und Gewicht entwickeln sich gleichmäßig.", "tr": "Boy ve kilo dengeli bir şekilde gelişiyor." }
+    ],
+    "synonyms": ["Körpergewicht"],
+    "antonyms": [],
+    "related": ["wiegen", "Waage", "Körpergröße"],
+    "tags": ["u9", "kinderarzt", "messung"],
+    "notes": "Çocuğun kilosunu sormak için 'Wie viel wiegt das Kind?' veya 'Wie ist das Gewicht?' kullanılır."
+  },
+  {
+    "german": "Kopfumfang",
+    "article": "der",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Baş çevresi", "en": "head circumference", "context": "U9 / Ölçüm" }
+    ],
+    "noun": { "plural": "die Kopfumfänge", "genitiv": "des Kopfumfangs" },
+    "examples": [
+      { "de": "Mit einem Maßband misst der Arzt den Kopfumfang.", "tr": "Doktor bir mezura ile baş çevresini ölçüyor." },
+      { "de": "Der Kopfumfang wird in Zentimetern im Heft notiert.", "tr": "Baş çevresi santimetre cinsinden deftere not edilir." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["messen", "Körpergröße", "Untersuchungsheft"],
+    "tags": ["u9", "kinderarzt", "messung"],
+    "notes": "Çoğulda Umlaut alır: die Kopfumfänge."
+  },
+  {
+    "german": "Körperhaltung",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Vücut duruşu, postür", "en": "body posture", "context": "U9 / Fiziksel Muayene" }
+    ],
+    "noun": { "plural": "die Körperhaltungen", "genitiv": "der Körperhaltung" },
+    "examples": [
+      { "de": "Der Kinderarzt achtet besonders auf eine gerade Körperhaltung.", "tr": "Çocuk doktoru özellikle dik bir vücut duruşuna dikkat eder." },
+      { "de": "Durch viel Bewegung wird die Körperhaltung gestärkt.", "tr": "Bol hareketle vücut duruşu güçlenir." }
+    ],
+    "synonyms": ["Haltung"],
+    "antonyms": [],
+    "related": ["Wirbelsäule", "Gelenk", "Bewegung"],
+    "tags": ["u9", "kinderarzt", "untersuchung"],
+    "notes": "Okul öncesi dönemde omurga eğriliği (skolyoz vb.) riskine karşı kontrol edilir."
+  },
+  {
+    "german": "Wirbelsäule",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Omurga", "en": "spine, vertebral column", "context": "U9 / Anatomi" }
+    ],
+    "noun": { "plural": "die Wirbelsäulen", "genitiv": "der Wirbelsäule" },
+    "examples": [
+      { "de": "Bitte beuge dich nach vorne, damit ich deine Wirbelsäule ansehen kann.", "tr": "Lütfen öne doğru eğil ki omurgana bakabileyim." },
+      { "de": "Die Wirbelsäule des Kindes ist gerade und beweglich.", "tr": "Çocuğun omurgası düz ve esnek." }
+    ],
+    "synonyms": ["Rückgrat"],
+    "antonyms": [],
+    "related": ["Körperhaltung", "Rücken", "abtasten"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Muayenede çocuktan öne eğilmesi istenerek omurga simetrisi incelenir."
+  },
+  {
+    "german": "Gelenk",
+    "article": "das",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Eklem", "en": "joint", "context": "U9 / Anatomi" }
+    ],
+    "noun": { "plural": "die Gelenke", "genitiv": "des Gelenks" },
+    "examples": [
+      { "de": "Bei der körperlichen Untersuchung prüft der Arzt alle großen Gelenke.", "tr": "Fiziksel muayenede doktor tüm büyük eklemleri kontrol eder." },
+      { "de": "Die Gelenke lassen sich schmerzfrei und frei bewegen.", "tr": "Eklemler ağrısız ve rahatça hareket ettirilebiliyor." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Knochen", "Knie", "beweglich"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Kniegelenk (diz eklemi), Sprunggelenk (ayak bileği) gibi bileşik isimler oluşturur."
+  },
+  {
+    "german": "Zahnkontrolle",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Diş kontrolü", "en": "dental check", "context": "U9 / Muayene" }
+    ],
+    "noun": { "plural": "die Zahnkontrollen", "genitiv": "der Zahnkontrolle" },
+    "examples": [
+      { "de": "Nach der Zahnkontrolle empfiehlt der Arzt einen Besuch beim Zahnarzt.", "tr": "Diş kontrolünden sonra doktor bir diş hekimi ziyareti öneriyor." },
+      { "de": "Regelmäßige Zahnkontrollen schützen die Milchzähne vor Karies.", "tr": "Düzenli diş kontrolleri süt dişlerini çürükten korur." }
+    ],
+    "synonyms": ["Zahnuntersuchung"],
+    "antonyms": [],
+    "related": ["Zahnarzt", "Milchzahn", "Karies"],
+    "tags": ["u9", "kinderarzt", "untersuchung"],
+    "notes": "U9'da çocuk doktoru dişlere bakar ve 5 yaş civarı Z6 diş taramasını hatırlatır."
+  },
+  {
+    "german": "Stethoskop",
+    "article": "das",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Stetoskop, dinleme cihazı", "en": "stethoscope", "context": "U9 / Tıbbi Cihaz" }
+    ],
+    "noun": { "plural": "die Stethoskope", "genitiv": "des Stethoskops" },
+    "examples": [
+      { "de": "Darf ich mit dem Stethoskop kurz dein Herz abhören?", "tr": "Stetoskopla kısaca kalbini dinleyebilir miyim?" },
+      { "de": "Das Stethoskop ist manchmal ein bisschen kalt auf dem Rücken.", "tr": "Stetoskop bazen sırtta biraz soğuk hissedilir." }
+    ],
+    "synonyms": ["Hörrohr"],
+    "antonyms": [],
+    "related": ["abhören", "Herz", "Lunge"],
+    "tags": ["u9", "kinderarzt", "medizin"],
+    "notes": "Çocukların korkmaması için doktorlar önce stetoskopu çocuğun eline dokundurarak gösterir."
+  },
+  {
+    "german": "Sehtest",
+    "article": "der",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Görme testi, göz muayenesi", "en": "vision test, eye test", "context": "U9 / Duyu Testi" }
+    ],
+    "noun": { "plural": "die Sehtests", "genitiv": "des Sehtests" },
+    "examples": [
+      { "de": "Beim Sehtest hält das Kind zuerst ein Auge zu und nennt die Symbole.", "tr": "Görme testinde çocuk önce bir gözünü kapatır ve sembolleri söyler." },
+      { "de": "Der Sehtest bei der U9 überprüft auch das räumliche Sehen.", "tr": "U9'daki görme testi üç boyutlu görmeyi de kontrol eder." }
+    ],
+    "synonyms": ["Augentest"],
+    "antonyms": [],
+    "related": ["Hörtest", "Brille", "Auge"],
+    "tags": ["u9", "kinderarzt", "sinne"],
+    "notes": "5 yaşındaki çocuklar için harfler yerine genellikle şekil (E-Haken veya Lea-Symbole) kartları kullanılır."
+  },
+  {
+    "german": "Hörtest",
+    "article": "der",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "İşitme testi", "en": "hearing test", "context": "U9 / Duyu Testi" }
+    ],
+    "noun": { "plural": "die Hörtests", "genitiv": "des Hörtests" },
+    "examples": [
+      { "de": "Für den Hörtest setzt das Kind kleine Kopfhörer auf.", "tr": "İşitme testi için çocuk küçük kulaklıklar takar." },
+      { "de": "Wenn du einen leisen Ton hörst, heb bitte die Hand.", "tr": "Hafif bir ses duyduğunda lütfen elini kaldır." }
+    ],
+    "synonyms": ["Audiometrie"],
+    "antonyms": [],
+    "related": ["Kopfhörer", "Flüstertest", "Sehtest"],
+    "tags": ["u9", "kinderarzt", "sinne"],
+    "notes": "Sağ ve sol kulak ayrı ayrı farklı frekanslardaki seslerle test edilir."
+  },
+  {
+    "german": "Kopfhörer",
+    "article": "der",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Kulaklık", "en": "headphones", "context": "U9 / İşitme Testi" }
+    ],
+    "noun": { "plural": "die Kopfhörer", "genitiv": "des Kopfhörers" },
+    "examples": [
+      { "de": "Setz bitte den Kopfhörer auf und hör genau hin.", "tr": "Lütfen kulaklığı tak ve dikkatlice dinle." },
+      { "de": "Über den Kopfhörer werden verschiedene Pieptöne abgespielt.", "tr": "Kulaklık üzerinden çeşitli bip sesleri çalınır." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Hörtest", "Ohr", "hören"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Tekil ve çoğul formu aynıdır: der Kopfhörer / die Kopfhörer."
+  },
+  {
+    "german": "Flüstertest",
+    "article": "der",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Fısıltı testi (işitme kontrolü)", "en": "whispered voice hearing test", "context": "U9 / Duyu Testi" }
+    ],
+    "noun": { "plural": "die Flüstertests", "genitiv": "des Flüstertests" },
+    "examples": [
+      { "de": "Beim Flüstertest spricht die Ärztin leise Wörter aus einiger Entfernung.", "tr": "Fısıltı testinde doktor belirli bir mesafeden alçak sesle kelimeler söyler." },
+      { "de": "Das Kind wiederholt beim Flüstertest alle verstandenen Wörter.", "tr": "Çocuk fısıltı testinde anladığı tüm kelimeleri tekrarlar." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["flüstern", "Hörtest", "Ohr"],
+    "tags": ["u9", "kinderarzt", "sinne"],
+    "notes": "Çocuğun kulaklarının fısıltı düzeyindeki konuşmayı anlayıp anlamadığını hızlıca kontrol eder."
+  },
+  {
+    "german": "Masernimpfung",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Kızamık aşısı", "en": "measles vaccination", "context": "U9 / Aşı" }
+    ],
+    "noun": { "plural": "die Masernimpfungen", "genitiv": "der Masernimpfung" },
+    "examples": [
+      { "de": "In Deutschland ist die Masernimpfung für den Besuch von Kita und Schule Pflicht.", "tr": "Almanya'da kreş ve okula devam etmek için kızamık aşısı zorunludur." },
+      { "de": "Hat Ihr Kind bereits die zweite Masernimpfung erhalten?", "tr": "Çocuğunuz ikinci kızamık aşısını oldu mu?" }
+    ],
+    "synonyms": ["MMR-Impfung"],
+    "antonyms": [],
+    "related": ["Impfpass", "Impfstatus", "Auffrischimpfung"],
+    "tags": ["u9", "kinderarzt", "impfung"],
+    "notes": "Masernschutzgesetz gereği okul kaydında iki doz kızamık aşısı kanıtı zorunludur."
+  },
+  {
+    "german": "Auffrischimpfung",
+    "article": "die",
+    "type": "noun",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Hatırlatma (rapel) aşısı", "en": "booster vaccination", "context": "U9 / Aşı" }
+    ],
+    "noun": { "plural": "die Auffrischimpfungen", "genitiv": "der Auffrischimpfung" },
+    "examples": [
+      { "de": "Zwischen dem fünften und sechsten Lebensjahr steht eine Auffrischimpfung gegen Tetanus an.", "tr": "Beş ile altı yaş arasında tetanoza karşı bir hatırlatma aşısı yapılır." },
+      { "de": "Die Auffrischimpfung schützt das Kind zuverlässig bis ins Jugendalter.", "tr": "Hatırlatma aşısı çocuğu ergenlik çağına kadar güvenle korur." }
+    ],
+    "synonyms": ["Boosterimpfung"],
+    "antonyms": [],
+    "related": ["Impfpass", "Impfstatus", "auffrischen"],
+    "tags": ["u9", "kinderarzt", "impfung"],
+    "notes": "Özellikle tetanoz, difteri ve boğmaca (Tdap) rapel dozları 5-6 yaşta kontrol edilir."
+  },
+  {
+    "german": "Impfstatus",
+    "article": "der",
+    "type": "noun",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Aşılama durumu", "en": "vaccination status", "context": "U9 / Aşı" }
+    ],
+    "noun": { "genitiv": "des Impfstatus", "noPlural": true },
+    "examples": [
+      { "de": "Im Elterngespräch überprüfen wir gemeinsam den aktuellen Impfstatus.", "tr": "Ebeveyn görüşmesinde güncel aşılama durumunu birlikte kontrol ediyoruz." },
+      { "de": "Ein vollständiger Impfstatus ist vor dem Schulstart sehr wichtig.", "tr": "Okul başlangıcından önce eksiksiz bir aşı durumu çok önemlidir." }
+    ],
+    "synonyms": ["Impfschutz"],
+    "antonyms": [],
+    "related": ["Impfpass", "Masernimpfung", "Auffrischimpfung"],
+    "tags": ["u9", "kinderarzt", "impfung"],
+    "notes": "Tekil ve çoğulda biçim değişmez; Genitiv 'des Impfstatus' şeklindedir."
+  },
+  {
+    "german": "abhören",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Stetoskopla dinlemek (kalp, akciğer)", "en": "to listen with a stethoscope, to auscultate", "context": "U9 / Muayene" }
+    ],
+    "verb": { "praesens3": "hört ab", "praeteritum": "hörte ab", "partizip2": "abgehört", "auxiliary": "haben", "separable": true },
+    "examples": [
+      { "de": "Der Arzt hört zuerst das Herz und danach die Lunge ab.", "tr": "Doktor önce kalbi ve ardından akciğeri dinliyor." },
+      { "de": "Beim Abhören soll das Kind ruhig sitzen bleiben.", "tr": "Dinleme sırasında çocuğun sakin oturması gerekir." }
+    ],
+    "synonyms": ["untersuchen"],
+    "antonyms": [],
+    "related": ["Stethoskop", "Herz", "Lunge"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir düzenli fiil: 'Ich höre dich kurz ab.'"
+  },
+  {
+    "german": "abtasten",
+    "article": null,
+    "type": "verb",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Elle muayene etmek (karın, lenf bezleri)", "en": "to palpate, to examine by touch", "context": "U9 / Muayene" }
+    ],
+    "verb": { "praesens3": "tastet ab", "praeteritum": "tastete ab", "partizip2": "abgetastet", "auxiliary": "haben", "separable": true },
+    "examples": [
+      { "de": "Die Kinderärztin tastet vorsichtig den weichen Bauch ab.", "tr": "Çocuk doktoru yumuşak karnı dikkatlice elle muayene ediyor." },
+      { "de": "Tut es weh, wenn ich hier am Bauch abtaste?", "tr": "Karnında buraya dokunup muayene ettiğimde acıyor mu?" }
+    ],
+    "synonyms": ["abfühlen"],
+    "antonyms": [],
+    "related": ["Bauch", "Wirbelsäule", "unauffällig"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir düzenli fiil. Karın ve boyun lenf bezleri muayenesinde kullanılır."
+  },
+  {
+    "german": "wiegen",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Tartmak, tartılmak", "en": "to weigh", "context": "U9 / Ölçüm" }
+    ],
+    "verb": { "praesens3": "wiegt", "praeteritum": "wog", "partizip2": "gewogen", "auxiliary": "haben", "irregular": true },
+    "examples": [
+      { "de": "Stell dich bitte ohne Schuhe auf die Waage, damit wir dich wiegen können.", "tr": "Seni tartabilmemiz için lütfen ayakkabısız tartıya çık." },
+      { "de": "Mit fünf Jahren wiegt das Kind ungefähr achtzehn Kilogramm.", "tr": "Beş yaşında çocuk yaklaşık on sekiz kilogram geliyor." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Gewicht", "Waage", "messen"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzensiz fiil: wiegt – wog – hat gewogen."
+  },
+  {
+    "german": "messen",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Ölçmek (boy, ateş, çevre)", "en": "to measure", "context": "U9 / Ölçüm" }
+    ],
+    "verb": { "praesens3": "misst", "praeteritum": "maß", "partizip2": "gemessen", "auxiliary": "haben", "irregular": true },
+    "examples": [
+      { "de": "Wir messen jetzt, wie groß du schon geworden bist.", "tr": "Şimdi ne kadar büyüdüğünü ölçüyoruz." },
+      { "de": "Bei Verdacht auf Fieber misst man sofort die Temperatur.", "tr": "Ateş şüphesinde hemen vücut ısısı ölçülür." }
+    ],
+    "synonyms": ["abmessen"],
+    "antonyms": [],
+    "related": ["Körpergröße", "Kopfumfang", "wiegen"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzensiz fiil (e -> i): du misst, er misst, maß, hat gemessen."
+  },
+  {
+    "german": "flüstern",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Fısıldamak", "en": "to whisper", "context": "U9 / İşitme Testi" }
+    ],
+    "verb": { "praesens3": "flüstert", "praeteritum": "flüsterte", "partizip2": "geflüstert", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Ich flüstere dir gleich ein Tierwort zu, und du sagst es laut nach.", "tr": "Birazdan sana bir hayvan adı fısıldayacağım ve sen onu yüksek sesle tekrar edeceksin." },
+      { "de": "Beim Hörspiel darf man ganz leise flüstern.", "tr": "Dinleme oyununda çok alçak sesle fısıldanabilir." }
+    ],
+    "synonyms": ["tuscheln"],
+    "antonyms": ["schreien", "rufen"],
+    "related": ["Flüstertest", "leise", "Hörtest"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzenli fiil. 1. tekil şahıs 'ich flüstere' veya 'ich flüstre'."
+  },
+  {
+    "german": "tief einatmen",
+    "article": null,
+    "type": "phrase",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Derin nefes almak", "en": "to breathe in deeply", "context": "U9 / Muayene Yönergesi" }
+    ],
+    "examples": [
+      { "de": "Bitte tief einatmen und den Mund dabei leicht öffnen.", "tr": "Lütfen derin nefes al ve bu sırada ağzını hafifçe aç." },
+      { "de": "Wenn du tief einatmest, höre ich deine Lunge besser.", "tr": "Derin nefes aldığında akciğerini daha iyi duyuyorum." }
+    ],
+    "synonyms": [],
+    "antonyms": ["ausatmen"],
+    "related": ["abhören", "Lunge", "ausatmen"],
+    "tags": ["u9", "kinderarzt", "phrase"],
+    "notes": "Doktorun stetoskop ile dinlerken çocuğa söylediği en temel komuttur: 'Einatmen... und ausatmen.'"
+  },
+  {
+    "german": "unauffällig",
+    "article": null,
+    "type": "adjective",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Normal, sorunsuz, dikkat çekici bir bulgu olmayan", "en": "unremarkable, normal (medically)", "context": "U9 / Tıbbi Sonuç" }
+    ],
+    "adjective": { "komparativ": "unauffälliger", "superlativ": "am unauffälligsten" },
+    "examples": [
+      { "de": "Herz, Lunge und Bauch sind bei der Untersuchung völlig unauffällig.", "tr": "Muayenede kalp, akciğer ve karın tamamen normal (sorunsuz)." },
+      { "de": "Ein unauffälliger Befund bedeutet, dass alles in bester Ordnung ist.", "tr": "Sorunsuz bir bulgu her şeyin yolunda olduğu anlamına gelir." }
+    ],
+    "synonyms": ["normal", "gesund", "in Ordnung"],
+    "antonyms": ["auffällig"],
+    "related": ["Befund", "altersgerecht", "gesund"],
+    "tags": ["u9", "kinderarzt", "medizin"],
+    "notes": "Tıpta 'unauffällig' olumsuz değil, aksine 'patolojik bir bulgu yok, her şey yolunda' anlamında olumlu bir ifadedir."
+  },
+  {
+    "german": "altersgerecht",
+    "article": null,
+    "type": "adjective",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Yaşına uygun, yaşıtlarıyla uyumlu", "en": "age-appropriate", "context": "U9 / Gelişim" }
+    ],
+    "adjective": { "komparativ": "altersgerechter", "superlativ": "am altersgerechtesten" },
+    "examples": [
+      { "de": "Die sprachliche Entwicklung Ihres Kindes ist vollkommen altersgerecht.", "tr": "Çocuğunuzun dil gelişimi tamamen yaşına uygundur." },
+      { "de": "Alle motorischen Aufgaben wurden altersgerecht gelöst.", "tr": "Tüm motorik görevler yaşına uygun şekilde çözüldü." }
+    ],
+    "synonyms": ["zeitgerecht"],
+    "antonyms": ["verzögert"],
+    "related": ["Entwicklungsstand", "unauffällig", "Schulreife"],
+    "tags": ["u9", "kinderarzt", "entwicklung"],
+    "notes": "Doktorun U9 sonunda sarı deftere veya ebeveynlere söylediği en önemli değerlendirme kelimesidir."
+  },
+  {
+    "german": "Entwicklungsstand",
+    "article": "der",
+    "type": "noun",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Gelişim düzeyi, gelişim durumu", "en": "developmental stage / level", "context": "U9 / Değerlendirme" }
+    ],
+    "noun": { "plural": "die Entwicklungsstände", "genitiv": "des Entwicklungsstands" },
+    "examples": [
+      { "de": "Die U9 gibt einen genauen Überblick über den Entwicklungsstand.", "tr": "U9 gelişim düzeyi hakkında kesin bir genel bakış sunar." },
+      { "de": "Am Ende bespricht die Ärztin den Entwicklungsstand mit den Eltern.", "tr": "Sonunda doktor ebeveynlerle gelişim durumunu konuşur." }
+    ],
+    "synonyms": ["Entwicklungsniveau"],
+    "antonyms": [],
+    "related": ["altersgerecht", "Förderbedarf", "Elterngespräch"],
+    "tags": ["u9", "kinderarzt", "entwicklung"],
+    "notes": "Motorik, dil, bilişsel ve sosyal alanların tamamındaki gelişimi kapsar."
+  },
+  {
+    "german": "Förderbedarf",
+    "article": "der",
+    "type": "noun",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Destek/gelişim ihtiyacı", "en": "need for support / intervention", "context": "U9 / Değerlendirme" }
+    ],
+    "noun": { "genitiv": "des Förderbedarfs", "noPlural": true },
+    "examples": [
+      { "de": "Falls ein Förderbedarf bei der Sprache besteht, hilft frühzeitige Logopädie.", "tr": "Konuşmada bir destek ihtiyacı varsa erken dönem konuşma terapisi yardımcı olur." },
+      { "de": "Die Kinderärztin hat keinen besonderen Förderbedarf festgestellt.", "tr": "Çocuk doktoru özel bir destek ihtiyacı tespit etmedi." }
+    ],
+    "synonyms": ["Unterstützungsbedarf"],
+    "antonyms": [],
+    "related": ["Logopädie", "Ergotherapie", "Entwicklungsstand"],
+    "tags": ["u9", "kinderarzt", "entwicklung"],
+    "notes": "Okul öncesi dönemde eksikleri erken yakalayıp desteklemek U9'un ana amacıdır."
+  },
+  {
+    "german": "Logopädie",
+    "article": "die",
+    "type": "noun",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Konuşma ve dil terapisi (logopedi)", "en": "speech therapy", "context": "U9 / Destek" }
+    ],
+    "noun": { "genitiv": "der Logopädie", "noPlural": true },
+    "examples": [
+      { "de": "Bei deutlichen Ausspracheproblemen verschreibt der Arzt manchmal Logopädie.", "tr": "Belirgin telaffuz sorunlarında doktor bazen konuşma terapisi reçete eder." },
+      { "de": "In der Logopädie lernen Kinder Laute spielerisch richtig zu bilden.", "tr": "Konuşma terapisinde çocuklar sesleri oyunlarla doğru çıkarmayı öğrenir." }
+    ],
+    "synonyms": ["Sprachtherapie"],
+    "antonyms": [],
+    "related": ["Aussprache", "Lispeln", "Förderbedarf"],
+    "tags": ["u9", "kinderarzt", "therapie"],
+    "notes": "Almanya'da doktor reçetesi (Heilmittelverordnung) ile sağlık sigortası tarafından karşılanır."
+  },
+  {
+    "german": "Ergotherapie",
+    "article": "die",
+    "type": "noun",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Ergoterapi (ince motor ve algı terapisi)", "en": "occupational therapy", "context": "U9 / Destek" }
+    ],
+    "noun": { "genitiv": "der Ergotherapie", "noPlural": true },
+    "examples": [
+      { "de": "Ergotherapie unterstützt Kinder bei der Feinmotorik und Konzentration.", "tr": "Ergoterapi çocukları ince motorik ve konsantrasyon konusunda destekler." },
+      { "de": "Durch die Ergotherapie hält er den Stift jetzt viel sicherer.", "tr": "Ergoterapi sayesinde kalemi artık çok daha sağlam tutuyor." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Feinmotorik", "Dreipunktgriff", "Konzentration"],
+    "tags": ["u9", "kinderarzt", "therapie"],
+    "notes": "Kalem tutma, kesme, denge ve odaklanma güçlüklerinde önerilebilir."
+  },
+  {
+    "german": "Fragebogen",
+    "article": "der",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Anket formu, soru formu", "en": "questionnaire", "context": "U9 / Ebeveyn" }
+    ],
+    "noun": { "plural": "die Fragebögen", "genitiv": "des Fragebogens" },
+    "examples": [
+      { "de": "Im Wartezimmer füllen die Eltern einen kurzen Fragebogen zum Verhalten aus.", "tr": "Bekleme odasında ebeveynler davranışla ilgili kısa bir anket formu doldurur." },
+      { "de": "Der ausgefüllte Fragebogen hilft dem Arzt im Elterngespräch.", "tr": "Doldurulmuş soru formu doktora ebeveyn görüşmesinde yardımcı olur." }
+    ],
+    "synonyms": ["Erhebungsbogen"],
+    "antonyms": [],
+    "related": ["Elterngespräch", "ausfüllen", "Sozialverhalten"],
+    "tags": ["u9", "kinderarzt", "eltern"],
+    "notes": "Çoğulu 'die Fragebögen' veya 'die Fragebogen' olabilir."
+  },
+  {
+    "german": "Elterngespräch",
+    "article": "das",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Ebeveyn görüşmesi", "en": "parent consultation", "context": "U9 / Ebeveyn" }
+    ],
+    "noun": { "plural": "die Elterngespräche", "genitiv": "des Elterngesprächs" },
+    "examples": [
+      { "de": "Im Elterngespräch fragt die Ärztin nach Schlaf, Ernährung und Medienkonsum.", "tr": "Ebeveyn görüşmesinde doktor uyku, beslenme ve ekran süresini sorar." },
+      { "de": "Nutzen Sie das Elterngespräch für alle Ihre eigenen Fragen.", "tr": "Kendi tüm sorularınız için ebeveyn görüşmesini değerlendirin." }
+    ],
+    "synonyms": ["Beratungsgespräch"],
+    "antonyms": [],
+    "related": ["Fragebogen", "Entwicklungsstand", "Medienkonsum"],
+    "tags": ["u9", "kinderarzt", "eltern"],
+    "notes": "Muayenenin sonunda doktorun anne/baba ile yaptığı değerlendirme sohbetidir."
+  },
+  {
+    "german": "Medienkonsum",
+    "article": "der",
+    "type": "noun",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Ekran / medya tüketimi (TV, tablet, telefon)", "en": "media consumption, screen time", "context": "U9 / Ebeveyn" }
+    ],
+    "noun": { "genitiv": "des Medienkonsums", "noPlural": true },
+    "examples": [
+      { "de": "Bei der U9 wird auch der tägliche Medienkonsum angesprochen.", "tr": "U9'da günlük ekran tüketimi de ele alınır." },
+      { "de": "Für Fünfjährige empfiehlt man einen begrenzten Medienkonsum.", "tr": "Beş yaşındakiler için sınırlı bir medya tüketimi önerilir." }
+    ],
+    "synonyms": ["Bildschirmzeit"],
+    "antonyms": [],
+    "related": ["Elterngespräch", "Alltag", "Bewegung"],
+    "tags": ["u9", "kinderarzt", "eltern"],
+    "notes": "5 yaş için Almanya'da önerilen günlük ekran süresi genellikle 30 dakikayı aşmamalıdır."
+  },
+  {
+    "german": "Ernährung",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Beslenme", "en": "nutrition, diet", "context": "U9 / Sağlık" }
+    ],
+    "noun": { "genitiv": "der Ernährung", "noPlural": true },
+    "examples": [
+      { "de": "Eine ausgewogene Ernährung mit Obst und Gemüse ist im Wachstum wichtig.", "tr": "Meyve ve sebze içeren dengeli bir beslenme büyüme döneminde önemlidir." },
+      { "de": "Der Arzt gibt Tipps für eine gesunde Ernährung vor der Schulzeit.", "tr": "Doktor okul dönemi öncesi sağlıklı beslenme için ipuçları verir." }
+    ],
+    "synonyms": ["Kost"],
+    "antonyms": [],
+    "related": ["gesund", "Bewegung", "Zahnkontrolle"],
+    "tags": ["u9", "kinderarzt", "gesundheit"],
+    "notes": "Çoğulu yoktur."
+  },
+  {
+    "german": "Bewegung",
+    "article": "die",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Hareket, fiziksel aktivite", "en": "movement, physical activity", "context": "U9 / Sağlık" }
+    ],
+    "noun": { "plural": "die Bewegungen", "genitiv": "der Bewegung" },
+    "examples": [
+      { "de": "Kinder brauchen jeden Tag viel Bewegung an der frischen Luft.", "tr": "Çocukların her gün açık havada bol harekete ihtiyacı vardır." },
+      { "de": "Tägliche Bewegung fördert das Gleichgewicht und die Kraft.", "tr": "Günlük hareket dengeyi ve gücü destekler." }
+    ],
+    "synonyms": ["Aktivität"],
+    "antonyms": ["Ruhe", "Stillstand"],
+    "related": ["Grobmotorik", "Ernährung", "Spielplatz"],
+    "tags": ["u9", "kinderarzt", "gesundheit"],
+    "notes": "U9'da çocuğun günlük ne kadar hareket ettiği (oyun parkı, spor vb.) sorulur."
+  },
+  {
+    "german": "Einschulung",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "İlkokula başlama, okula kayıt/giriş", "en": "school enrollment, starting school", "context": "U9 / Okul" }
+    ],
+    "noun": { "plural": "die Einschulungen", "genitiv": "der Einschulung" },
+    "examples": [
+      { "de": "Die U9 bereitet Familien gut auf die bevorstehende Einschulung vor.", "tr": "U9, aileleri yaklaşan ilkokula başlama sürecine iyi hazırlar." },
+      { "de": "Bis zur Einschulung bleibt noch etwa ein Jahr Zeit.", "tr": "Okula başlamaya hâlâ yaklaşık bir yıl zaman var." }
+    ],
+    "synonyms": ["Schulbeginn", "Schuleintritt"],
+    "antonyms": [],
+    "related": ["Schulreife", "Vorschulkind", "Grundschule"],
+    "tags": ["u9", "kinderarzt", "schule"],
+    "notes": "Almanya'da ilkokula başlama günü (Schulanfang) büyük bir kutlamayla (Schultüte) yapılır."
+  },
+  {
+    "german": "Vorschulkind",
+    "article": "das",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Okul öncesi çocuğu (anaokulu son sınıf)", "en": "preschooler", "context": "U9 / Okul" }
+    ],
+    "noun": { "plural": "die Vorschulkinder", "genitiv": "des Vorschulkindes" },
+    "examples": [
+      { "de": "Mit fünf Jahren bist du bald ein großes Vorschulkind im Kindergarten.", "tr": "Beş yaşında yakında anaokulunda büyük bir okul öncesi çocuğu olacaksın." },
+      { "de": "Viele Vorschulkinder freuen sich schon auf das Rechnen und Malen.", "tr": "Birçok okul öncesi çocuğu şimdiden hesap yapmaya ve resim çizmeye seviniyor." }
+    ],
+    "synonyms": ["Schulanfänger"],
+    "antonyms": [],
+    "related": ["Kindergarten", "Einschulung", "Schulreife"],
+    "tags": ["u9", "kinderarzt", "schule"],
+    "notes": "Çocuğa U9'u pozitif anlatmak için 'Artık Vorschulkind oluyorsun!' demek çok etkilidir."
+  },
+  {
+    "german": "Kindergarten",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Anaokulu, kreş", "en": "kindergarten, preschool", "context": "U9 / Sosyal" }
+    ],
+    "noun": { "plural": "die Kindergärten", "genitiv": "des Kindergartens" },
+    "examples": [
+      { "de": "Wie fühlt sich Ihr Kind im Kindergarten und in der Gruppe?", "tr": "Çocuğunuz anaokulunda ve grup içinde kendini nasıl hissediyor?" },
+      { "de": "Im Kindergarten basteln und singen wir fast jeden Tag.", "tr": "Anaokulunda neredeyse her gün el işi yapıyor ve şarkı söylüyoruz." }
+    ],
+    "synonyms": ["Kita", "Kindertagesstätte"],
+    "antonyms": [],
+    "related": ["Vorschulkind", "Sozialverhalten", "Erzieherin"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Çoğulda Umlaut alır: die Kindergärten. Günlük dilde kısaca 'Kita' da denir."
+  },
+  {
+    "german": "Schulreife",
+    "article": "die",
+    "type": "noun",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Okul olgunluğu, okula hazır olma durumu", "en": "school readiness", "context": "U9 / Okul" }
+    ],
+    "noun": { "genitiv": "der Schulreife", "noPlural": true },
+    "examples": [
+      { "de": "Die U9 gibt erste Hinweise auf die körperliche und geistige Schulreife.", "tr": "U9, fiziksel ve zihinsel okul olgunluğu hakkında ilk ipuçlarını verir." },
+      { "de": "Zur Schulreife gehören auch Konzentration und Selbstständigkeit.", "tr": "Okul olgunluğuna konsantrasyon ve kendi başına iş yapabilme de dahildir." }
+    ],
+    "synonyms": ["Schulfähigkeit"],
+    "antonyms": [],
+    "related": ["Einschulung", "Konzentration", "Selbstständigkeit"],
+    "tags": ["u9", "kinderarzt", "schule"],
+    "notes": "Resmî okul olgunluğu muayenesi (Schuleingangsuntersuchung) sağlık dairesi tarafından ayrıca yapılır."
+  },
+  {
+    "german": "Konzentration",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Konsantrasyon, dikkat toplama", "en": "concentration, focus", "context": "U9 / Bilişsel" }
+    ],
+    "noun": { "genitiv": "der Konzentration", "noPlural": true },
+    "examples": [
+      { "de": "Beim Abzeichnen beobachtet der Arzt die Ausdauer und Konzentration.", "tr": "Çizim yaparken doktor sabrı ve konsantrasyonu gözlemler." },
+      { "de": "Ruhige Puzzlespiele fördern die Konzentration des Kindes.", "tr": "Sakin yapboz oyunları çocuğun konsantrasyonunu geliştirir." }
+    ],
+    "synonyms": ["Aufmerksamkeit"],
+    "antonyms": ["Ablenkung"],
+    "related": ["Schulreife", "konzentrieren", "Ausdauer"],
+    "tags": ["u9", "kinderarzt", "kognition"],
+    "notes": "U9'da çocuğun 10-15 dakika bir göreve odaklanabilmesi beklenir."
+  },
+  {
+    "german": "Selbstständigkeit",
+    "article": "die",
+    "type": "noun",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Bağımsızlık, kendi işini kendi görebilme", "en": "independence, self-reliance", "context": "U9 / Günlük Yaşam" }
+    ],
+    "noun": { "genitiv": "der Selbstständigkeit", "noPlural": true },
+    "examples": [
+      { "de": "Kann sich Ihr Kind schon mit zunehmender Selbstständigkeit anziehen?", "tr": "Çocuğunuz şimdiden artan bir bağımsızlıkla kendi giyinebiliyor mu?" },
+      { "de": "Kleine Aufgaben im Alltag stärken die Selbstständigkeit.", "tr": "Günlük yaşamdaki küçük görevler kendi başına iş yapabilmeyi güçlendirir." }
+    ],
+    "synonyms": ["Eigenständigkeit"],
+    "antonyms": ["Abhängigkeit"],
+    "related": ["sich selbst anziehen", "Schulreife", "Alltag"],
+    "tags": ["u9", "kinderarzt", "eltern"],
+    "notes": "Hem 'Selbstständigkeit' hem de 'Selbständigkeit' yazımı doğrudur (Duden 'Selbstständigkeit' önerir)."
+  },
+  {
+    "german": "Sozialverhalten",
+    "article": "das",
+    "type": "noun",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Sosyal davranış, akranlarla uyum", "en": "social behavior", "context": "U9 / Sosyal" }
+    ],
+    "noun": { "genitiv": "des Sozialverhaltens", "noPlural": true },
+    "examples": [
+      { "de": "Das Sozialverhalten zeigt sich besonders beim gemeinsamen Spielen mit Gleichaltrigen.", "tr": "Sosyal davranış özellikle yaşıtlarla birlikte oynarken ortaya çıkar." },
+      { "de": "Im Elterngespräch sprechen wir auch über das Sozialverhalten im Kindergarten.", "tr": "Ebeveyn görüşmesinde anaokulundaki sosyal davranıştan da bahsederiz." }
+    ],
+    "synonyms": ["Gruppenverhalten"],
+    "antonyms": [],
+    "related": ["teilen", "abwarten", "Spielregel"],
+    "tags": ["u9", "kinderarzt", "eltern"],
+    "notes": "Paylaşma, sıra bekleme ve kurallara uyma gibi becerileri kapsar."
+  },
+  {
+    "german": "Spielregel",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Oyun kuralı", "en": "game rule", "context": "U9 / Sosyal" }
+    ],
+    "noun": { "plural": "die Spielregeln", "genitiv": "der Spielregel" },
+    "examples": [
+      { "de": "Fünfjährige verstehen einfache Spielregeln und können auch mal verlieren.", "tr": "Beş yaşındakiler basit oyun kurallarını anlar ve bazen kaybetmeyi de kabullenebilir." },
+      { "de": "Er hält sich beim Brettspiel gut an die Spielregeln.", "tr": "Masa oyununda oyun kurallarına iyi uyuyor." }
+    ],
+    "synonyms": ["Regel"],
+    "antonyms": [],
+    "related": ["Sozialverhalten", "abwarten", "teilen"],
+    "tags": ["u9", "kinderarzt", "eltern"],
+    "notes": "Çoğulu 'die Spielregeln' biçiminde çok sık kullanılır."
+  },
+  {
+    "german": "schüchtern",
+    "article": null,
+    "type": "adjective",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Utangaç, çekingen", "en": "shy, timid", "context": "U9 / Davranış" }
+    ],
+    "adjective": { "komparativ": "schüchterner", "superlativ": "am schüchternsten" },
+    "examples": [
+      { "de": "Manche Kinder sind in der Praxis am Anfang etwas schüchtern.", "tr": "Bazı çocuklar muayenehanede başlangıçta biraz çekingen olur." },
+      { "de": "Wenn dein Kind schüchtern ist, helfen ein paar beruhigende Worte.", "tr": "Çocuğun utangaçsa birkaç sakinleştirici söz yardımcı olur." }
+    ],
+    "synonyms": ["zurückhaltend", "scheu"],
+    "antonyms": ["offen", "mutig"],
+    "related": ["Elterngespräch", "Kind", "Praxis"],
+    "tags": ["u9", "kinderarzt", "adjektiv"],
+    "notes": "Çocuğun doktorun yanında çekingen kalması normaldir; doktor bu durumda evde nasıl konuştuğunu ebeveyne sorar."
+  },
+  {
+    "german": "gesund",
+    "article": null,
+    "type": "adjective",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Sağlıklı", "en": "healthy", "context": "U9 / Sağlık" }
+    ],
+    "adjective": { "komparativ": "gesünder", "superlativ": "am gesündesten" },
+    "examples": [
+      { "de": "Ihr Kind ist kerngesund und entwickelt sich prächtig.", "tr": "Çocuğunuz turp gibi sağlıklı ve harika gelişiyor." },
+      { "de": "Eine gesunde Ernährung gibt Kindern viel Energie für den Tag.", "tr": "Sağlıklı bir beslenme çocuklara gün boyu bol enerji verir." }
+    ],
+    "synonyms": ["fit", "wohlauf"],
+    "antonyms": ["krank"],
+    "related": ["Gesundheit", "Ernährung", "unauffällig"],
+    "tags": ["u9", "kinderarzt", "adjektiv"],
+    "notes": "Komparativ ve Superlativ'de Umlaut alabilir: gesünder / am gesündesten."
+  },
+  {
+    "german": "Vorsorge",
+    "article": "die",
+    "type": "noun",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Önlem, koruyucu bakım/kontrol", "en": "preventive care, precaution", "context": "U9 / Sağlık" }
+    ],
+    "noun": { "genitiv": "der Vorsorge", "noPlural": true },
+    "examples": [
+      { "de": "Die medizinische Vorsorge hilft, Probleme früh zu erkennen.", "tr": "Tıbbi koruyucu kontrol sorunları erken fark etmeye yardımcı olur." },
+      { "de": "Vergessen Sie neben der U9 auch die zahnärztliche Vorsorge nicht.", "tr": "U9'un yanında diş hekimi koruyucu kontrolünü de unutmayın." }
+    ],
+    "synonyms": ["Prävention"],
+    "antonyms": [],
+    "related": ["Vorsorgeuntersuchung", "Untersuchungsheft", "Impfpass"],
+    "tags": ["u9", "kinderarzt", "gesundheit"],
+    "notes": "Genellikle tekil kullanılır."
+  },
+  {
+    "german": "Grobmotorik",
+    "article": "die",
+    "type": "noun",
+    "level": "B2",
+    "category": "child",
+    "senses": [
+      { "tr": "Kaba motorik (büyük kas hareketleri: koşma, zıplama, denge)", "en": "gross motor skills", "context": "U9 / Motorik" }
+    ],
+    "noun": { "genitiv": "der Grobmotorik", "noPlural": true },
+    "examples": [
+      { "de": "Beim Hüpfen auf einem Bein prüft der Arzt die Grobmotorik.", "tr": "Doktor tek ayak üzerinde zıplarken kaba motoriği kontrol eder." },
+      { "de": "Ballwerfen und Klettern trainieren die Grobmotorik spielerisch.", "tr": "Top atmak ve tırmanmak kaba motoriği oyunla geliştirir." }
+    ],
+    "synonyms": ["Großmotorik"],
+    "antonyms": ["Feinmotorik"],
+    "related": ["Feinmotorik", "Gleichgewicht", "hüpfen"],
+    "tags": ["u9", "kinderarzt", "motorik"],
+    "notes": "Büyük kas gruplarının koordinasyonunu ifade eder."
+  },
+  {
+    "german": "Feinmotorik",
+    "article": "die",
+    "type": "noun",
+    "level": "B2",
+    "category": "child",
+    "senses": [
+      { "tr": "İnce motorik (el-parmak becerileri: çizme, kesme, ilikleme)", "en": "fine motor skills", "context": "U9 / Motorik" }
+    ],
+    "noun": { "genitiv": "der Feinmotorik", "noPlural": true },
+    "examples": [
+      { "de": "Für das Schreiben in der Schule ist eine gute Feinmotorik entscheidend.", "tr": "Okulda yazı yazmak için iyi bir ince motorik belirleyicidir." },
+      { "de": "Schneiden und Falten schulen die Feinmotorik der Hände.", "tr": "Kesmek ve katlamak ellerin ince motoriğini eğitir." }
+    ],
+    "synonyms": [],
+    "antonyms": ["Grobmotorik"],
+    "related": ["Grobmotorik", "Dreipunktgriff", "Kinderschere"],
+    "tags": ["u9", "kinderarzt", "motorik"],
+    "notes": "Kalem tutma, makas kullanma ve düğme ilikleme gibi hassas el becerilerini kapsar."
+  },
+  {
+    "german": "Gleichgewicht",
+    "article": "das",
+    "type": "noun",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Denge", "en": "balance", "context": "U9 / Motorik" }
+    ],
+    "noun": { "genitiv": "des Gleichgewichts", "noPlural": true },
+    "examples": [
+      { "de": "Kannst du beim Stehen auf einem Bein das Gleichgewicht halten?", "tr": "Tek ayak üzerinde dururken dengeni koruyabiliyor musun?" },
+      { "de": "Beim Rückwärtsgehen auf einer Linie sieht man sofort das Gleichgewicht.", "tr": "Bir çizgi üzerinde geri geri yürürken denge hemen görülür." }
+    ],
+    "synonyms": ["Balance"],
+    "antonyms": ["Ungleichgewicht"],
+    "related": ["balancieren", "Einbeinstand", "Grobmotorik"],
+    "tags": ["u9", "kinderarzt", "motorik"],
+    "notes": "'Das Gleichgewicht halten' (dengeyi korumak) U9 yönergelerinde çok sık geçer."
+  },
+  {
+    "german": "Einbeinstand",
+    "article": "der",
+    "type": "noun",
+    "level": "B2",
+    "category": "child",
+    "senses": [
+      { "tr": "Tek ayak üzerinde duruş", "en": "standing on one leg", "context": "U9 / Motorik" }
+    ],
+    "noun": { "genitiv": "des Einbeinstands", "noPlural": true },
+    "examples": [
+      { "de": "Bei der U9 soll das Kind den Einbeinstand etwa zehn Sekunden halten.", "tr": "U9'da çocuğun tek ayak üzerinde duruşu yaklaşık on saniye tutması beklenir." },
+      { "de": "Der Einbeinstand klappt rechts genauso sicher wie links.", "tr": "Tek ayak duruşu sağda da soldaki kadar sağlam oluyor." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Gleichgewicht", "hüpfen", "balancieren"],
+    "tags": ["u9", "kinderarzt", "motorik"],
+    "notes": "Her iki bacak için ayrı ayrı yaklaşık 5-10 saniye denenir."
+  },
+  {
+    "german": "Hampelmann",
+    "article": "der",
+    "type": "noun",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Zıplayarak kol-bacak açma hareketi (jumping jack); ipli kukla", "en": "jumping jack; jumping jack toy", "context": "U9 / Motorik" }
+    ],
+    "noun": { "plural": "die Hampelmänner", "genitiv": "des Hampelmanns" },
+    "examples": [
+      { "de": "Zeig mir mal, wie du einen lustigen Hampelmann springst!", "tr": "Bana nasıl eğlenceli bir jumping jack (kol-bacak açarak) zıpladığını göster!" },
+      { "de": "Beim Hampelmann müssen Arme und Beine gleichzeitig zusammenarbeiten.", "tr": "Hampelmann hareketinde kollar ve bacaklar aynı anda uyum içinde çalışmalıdır." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["hüpfen", "Grobmotorik", "Koordination"],
+    "tags": ["u9", "kinderarzt", "motorik"],
+    "notes": "'Einen Hampelmann machen' kolları yukarı kaldırıp bacakları yana açarak zıplama testidir."
+  },
+  {
+    "german": "Wechselschritt",
+    "article": "der",
+    "type": "noun",
+    "level": "B2",
+    "category": "child",
+    "senses": [
+      { "tr": "Değişmeli adım (merdiveni her basamağa tek ayak koyarak çıkma)", "en": "alternating step", "context": "U9 / Motorik" }
+    ],
+    "noun": { "plural": "die Wechselschritte", "genitiv": "des Wechselschritts" },
+    "examples": [
+      { "de": "Mit fünf Jahren steigen Kinder die Treppe im Wechselschritt hinauf.", "tr": "Beş yaşındaki çocuklar merdiveni değişmeli adımla çıkar." },
+      { "de": "Beim Wechselschritt setzt man auf jede Stufe nur einen Fuß.", "tr": "Değişmeli adımda her basamağa yalnızca bir ayak konur." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Treppe", "Grobmotorik", "Gleichgewicht"],
+    "tags": ["u9", "kinderarzt", "motorik"],
+    "notes": "İki ayağı aynı basamağa getirmeden (Nachstellschritt olmadan) merdiven çıkma becerisini anlatır."
+  },
+  {
+    "german": "Treppe",
+    "article": "die",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Merdiven", "en": "stairs, staircase", "context": "U9 / Günlük Yaşam" }
+    ],
+    "noun": { "plural": "die Treppen", "genitiv": "der Treppe" },
+    "examples": [
+      { "de": "Kann dein Kind die Treppe ohne Festhalten hinuntergehen?", "tr": "Çocuğun tutunmadan merdivenden aşağı inebiliyor mu?" },
+      { "de": "Auf der Treppe wechseln sich rechter und linker Fuß ab.", "tr": "Merdivende sağ ve sol ayak sırayla değişir." }
+    ],
+    "synonyms": ["Stiege"],
+    "antonyms": [],
+    "related": ["Wechselschritt", "Stufe", "Grobmotorik"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "U9 soru formunda merdivenden desteksiz inip çıkabilme sorulur."
+  },
+  {
+    "german": "Ball",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Top", "en": "ball", "context": "U9 / Motorik" }
+    ],
+    "noun": { "plural": "die Bälle", "genitiv": "des Balls" },
+    "examples": [
+      { "de": "Wirf mir den großen Ball zu und versuche ihn wieder zu fangen.", "tr": "Büyük topu bana at ve onu tekrar yakalamaya çalış." },
+      { "de": "Das Kind fängt den Ball sicher mit beiden Händen.", "tr": "Çocuk topu iki eliyle güvenle yakalıyor." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["werfen", "fangen", "Grobmotorik"],
+    "tags": ["u9", "kinderarzt", "motorik"],
+    "notes": "Çoğulda Umlaut alır: die Bälle. Genellikle yaklaşık 2 metre mesafeden büyük bir top atılıp tutulur."
+  },
+  {
+    "german": "Linie",
+    "article": "die",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Çizgi, hat", "en": "line", "context": "U9 / Motorik & Çizim" }
+    ],
+    "noun": { "plural": "die Linien", "genitiv": "der Linie" },
+    "examples": [
+      { "de": "Versuch bitte, genau auf der Linie rückwärts zu gehen.", "tr": "Lütfen tam çizginin üzerinde geri geri yürümeyi dene." },
+      { "de": "Schneide mit der Schere sauber entlang der geraden Linie.", "tr": "Makasla düz çizgi boyunca temizce kes." }
+    ],
+    "synonyms": ["Strich"],
+    "antonyms": [],
+    "related": ["rückwärts gehen", "entlang der Linie schneiden", "balancieren"],
+    "tags": ["u9", "kinderarzt", "motorik"],
+    "notes": "Hem yerdeki denge çizgisi hem de kağıt üzerindeki kesme/çizme çizgisi için kullanılır."
+  },
+  {
+    "german": "Kreis",
+    "article": "der",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Daire, çember", "en": "circle", "context": "U9 / Şekiller" }
+    ],
+    "noun": { "plural": "die Kreise", "genitiv": "des Kreises" },
+    "examples": [
+      { "de": "Schau mal, kannst du diesen runden Kreis auf das Papier nachmalen?", "tr": "Bak bakalım, bu yuvarlak daireyi kağıda bakarak çizebilir misin?" },
+      { "de": "Ein Kreis hat keine Ecken.", "tr": "Bir dairenin köşesi yoktur." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Quadrat", "Dreieck", "nachmalen"],
+    "tags": ["u9", "kinderarzt", "formen"],
+    "notes": "U9 çizim testinde üçgen ve kare ile birlikte temel geometrik şekillerdendir."
+  },
+  {
+    "german": "Quadrat",
+    "article": "das",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Kare", "en": "square", "context": "U9 / Şekiller" }
+    ],
+    "noun": { "plural": "die Quadrate", "genitiv": "des Quadrats" },
+    "examples": [
+      { "de": "Male bitte ein Quadrat mit vier gleich langen Seiten ab.", "tr": "Lütfen dört eşit kenarlı bir kareyi bakarak çiz." },
+      { "de": "Das Quadrat hat vier klare Ecken.", "tr": "Karenin dört belirgin köşesi vardır." }
+    ],
+    "synonyms": ["Viereck"],
+    "antonyms": [],
+    "related": ["Kreis", "Dreieck", "abzeichnen"],
+    "tags": ["u9", "kinderarzt", "formen"],
+    "notes": "Köşelerin dik ve kapalı çizilip çizilmediğine bakılır."
+  },
+  {
+    "german": "Dreieck",
+    "article": "das",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Üçgen", "en": "triangle", "context": "U9 / Şekiller" }
+    ],
+    "noun": { "plural": "die Dreiecke", "genitiv": "des Dreiecks" },
+    "examples": [
+      { "de": "Ein Dreieck zu zeichnen ist für Fünfjährige eine typische U9-Aufgabe.", "tr": "Üçgen çizmek beş yaşındakiler için tipik bir U9 görevidir." },
+      { "de": "Das Haus auf dem Bild hat ein rotes Dach wie ein Dreieck.", "tr": "Resimdeki evin üçgen gibi kırmızı bir çatısı var." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Kreis", "Quadrat", "abzeichnen"],
+    "tags": ["u9", "kinderarzt", "formen"],
+    "notes": "Diyagonal çizgiler nedeniyle üçgen çizimi kareden biraz daha zordur ve 5 yaşta beklenir."
+  },
+  {
+    "german": "Strichmännchen",
+    "article": "das",
+    "type": "noun",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Çöp adam, insan figürü çizimi", "en": "stick figure", "context": "U9 / Çizim" }
+    ],
+    "noun": { "plural": "die Strichmännchen", "genitiv": "des Strichmännchens" },
+    "examples": [
+      { "de": "Kannst du mir hier einen Menschen oder ein Strichmännchen malen?", "tr": "Bana buraya bir insan ya da çöp adam çizebilir misin?" },
+      { "de": "Dein Strichmännchen hat sogar schon Finger, Augen und Haare.", "tr": "Çöp adamının parmakları, gözleri ve saçları bile var." }
+    ],
+    "synonyms": ["Menschzeichnung"],
+    "antonyms": [],
+    "related": ["Buntstift", "nachmalen", "Feinmotorik"],
+    "tags": ["u9", "kinderarzt", "zeichnen"],
+    "notes": "5 yaşında çizilen insan figüründe kafa, gövde, kol, bacak ve yüz detayları beklenir."
+  },
+  {
+    "german": "Dreipunktgriff",
+    "article": "der",
+    "type": "noun",
+    "level": "B2",
+    "category": "child",
+    "senses": [
+      { "tr": "Üç parmakla kalem tutuşu", "en": "tripod pencil grip", "context": "U9 / İnce Motorik" }
+    ],
+    "noun": { "genitiv": "des Dreipunktgriffs", "noPlural": true },
+    "examples": [
+      { "de": "Der Arzt schaut, ob das Kind den Stift schon im Dreipunktgriff hält.", "tr": "Doktor çocuğun kalemi şimdiden üç parmak tutuşuyla tutup tutmadığına bakar." },
+      { "de": "Mit dem Dreipunktgriff ermüdet die Hand beim Malen weniger schnell.", "tr": "Üç parmak tutuşuyla el resim yaparken daha az çabuk yorulur." }
+    ],
+    "synonyms": ["Dreifingergriff"],
+    "antonyms": ["Faustgriff"],
+    "related": ["Buntstift", "Feinmotorik", "Ergotherapie"],
+    "tags": ["u9", "kinderarzt", "motorik"],
+    "notes": "Başparmak, işaret parmağı ve orta parmakla yetişkin gibi kalem tutmayı ifade eder."
+  },
+  {
+    "german": "Buntstift",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Renkli kuru boya kalemi", "en": "colored pencil", "context": "U9 / Çizim & Renkler" }
+    ],
+    "noun": { "plural": "die Buntstifte", "genitiv": "des Buntstifts" },
+    "examples": [
+      { "de": "Welche Farbe hat dieser Buntstift hier?", "tr": "Buradaki bu boya kalemi hangi renk?" },
+      { "de": "Nimm dir einen Buntstift aus der Box und zeichne den Kreis nach.", "tr": "Kutudan bir boya kalemi al ve dairenin üzerinden çiz." }
+    ],
+    "synonyms": ["Farbstift"],
+    "antonyms": [],
+    "related": ["Grundfarbe", "Dreipunktgriff", "nachmalen"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Hem kalem tutuşunu hem de renkleri sormak için masada mutlaka bulunur."
+  },
+  {
+    "german": "Kinderschere",
+    "article": "die",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Çocuk makası (küt uçlu)", "en": "child safety scissors", "context": "U9 / İnce Motorik" }
+    ],
+    "noun": { "plural": "die Kinderscheren", "genitiv": "der Kinderschere" },
+    "examples": [
+      { "de": "Mit der Kinderschere schneidet sie vorsichtig das Papier aus.", "tr": "Çocuk makasıyla kağıdı dikkatlice kesip çıkarıyor." },
+      { "de": "Halt die Kinderschere so, dass der Daumen oben liegt.", "tr": "Çocuk makasını başparmağın yukarıda kalacak şekilde tut." }
+    ],
+    "synonyms": ["Bastelschere"],
+    "antonyms": [],
+    "related": ["ausschneiden", "entlang der Linie schneiden", "Feinmotorik"],
+    "tags": ["u9", "kinderarzt", "motorik"],
+    "notes": "U9 muayenesinde düz veya hafif kıvrımlı bir çizgiyi makasla kesme görevi verilir."
+  },
+  {
+    "german": "Bauklotz",
+    "article": "der",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Oyuncak yapı bloğu, tahta küp", "en": "building block", "context": "U9 / Oyun & Sayma" }
+    ],
+    "noun": { "plural": "die Bauklötze", "genitiv": "des Bauklotzes" },
+    "examples": [
+      { "de": "Wie viele rote Bauklötze liegen hier auf dem Tisch?", "tr": "Burada masanın üzerinde kaç tane kırmızı yapı bloğu var?" },
+      { "de": "Bau mir bitte diese kleine Brücke aus Bauklötzen nach.", "tr": "Lütfen bana yapı bloklarından bu küçük köprüyü bakarak yeniden yap." }
+    ],
+    "synonyms": ["Baustein"],
+    "antonyms": [],
+    "related": ["Turm", "nachbauen", "zählen"],
+    "tags": ["u9", "kinderarzt", "spiel"],
+    "notes": "Çoğulda Umlaut alır: die Bauklötze. Hem el becerisi hem sayı sayma için kullanılır."
+  },
+  {
+    "german": "Turm",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Kule", "en": "tower", "context": "U9 / Oyun" }
+    ],
+    "noun": { "plural": "die Türme", "genitiv": "des Turms" },
+    "examples": [
+      { "de": "Wir bauen gemeinsam einen hohen Turm aus zehn Steinen.", "tr": "Birlikte on taştan yüksek bir kule yapıyoruz." },
+      { "de": "Der Turm bleibt stehen, weil die Steine genau übereinander liegen.", "tr": "Taşlar tam üst üste durduğu için kule ayakta kalıyor." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Bauklotz", "nachbauen", "Feinmotorik"],
+    "tags": ["u9", "kinderarzt", "spiel"],
+    "notes": "Çoğulda Umlaut alır: die Türme."
+  },
+  {
+    "german": "Bilderbuch",
+    "article": "das",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Resimli çocuk kitabı", "en": "picture book", "context": "U9 / Dil Testi" }
+    ],
+    "noun": { "plural": "die Bilderbücher", "genitiv": "des Bilderbuches" },
+    "examples": [
+      { "de": "Schau dir das Bilderbuch an und erzähl mir, was du siehst.", "tr": "Resimli kitaba bak ve bana ne gördüğünü anlat." },
+      { "de": "Beim Betrachten des Bilderbuchs überprüft die Ärztin den Satzbau.", "tr": "Resimli kitaba bakarken doktor cümle yapısını kontrol eder." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Geschichte", "nacherzählen", "Sprachtest"],
+    "tags": ["u9", "kinderarzt", "sprache"],
+    "notes": "Çoğulda Umlaut alır: die Bilderbücher. Resimli hikâye kartları dil testinin merkezindedir."
+  },
+  {
+    "german": "Geschichte",
+    "article": "die",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Hikâye, öykü", "en": "story", "context": "U9 / Dil Testi" }
+    ],
+    "noun": { "plural": "die Geschichten", "genitiv": "der Geschichte" },
+    "examples": [
+      { "de": "Kannst du die kleine Geschichte in der richtigen Reihenfolge erzählen?", "tr": "Küçük hikâyeyi doğru sırayla anlatabilir misin?" },
+      { "de": "Was passiert am Ende dieser Geschichte?", "tr": "Bu hikâyenin sonunda ne oluyor?" }
+    ],
+    "synonyms": ["Erzählung"],
+    "antonyms": [],
+    "related": ["Bilderbuch", "nacherzählen", "Reihenfolge"],
+    "tags": ["u9", "kinderarzt", "sprache"],
+    "notes": "Çocuğun olayları zaman ve mantık sırasıyla anlatıp anlatamadığı ölçülür."
+  },
+  {
+    "german": "Reihenfolge",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Sıralama, sıra", "en": "order, sequence", "context": "U9 / Mantık & Dil" }
+    ],
+    "noun": { "plural": "die Reihenfolgen", "genitiv": "der Reihenfolge" },
+    "examples": [
+      { "de": "Ordne bitte die drei Bilder in der richtigen Reihenfolge.", "tr": "Lütfen üç resmi doğru sıraya koy." },
+      { "de": "Er erzählt sein Erlebnis in logischer Reihenfolge.", "tr": "Yaşadığı olayı mantıklı bir sırayla anlatıyor." }
+    ],
+    "synonyms": ["Abfolge"],
+    "antonyms": ["Durcheinander"],
+    "related": ["Geschichte", "zuordnen", "nacherzählen"],
+    "tags": ["u9", "kinderarzt", "kognition"],
+    "notes": "'In der richtigen Reihenfolge' (doğru sırayla) kalıbı çok yaygındır."
+  },
+  {
+    "german": "Sprachtest",
+    "article": "der",
+    "type": "noun",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Konuşma / dil testi", "en": "language / speech test", "context": "U9 / Dil" }
+    ],
+    "noun": { "plural": "die Sprachtests", "genitiv": "des Sprachtests" },
+    "examples": [
+      { "de": "Der Sprachtest bei der U9 läuft meistens ganz spielerisch im Gespräch.", "tr": "U9'daki dil testi çoğu zaman sohbet içinde tamamen oyunsu bir şekilde yürütülür." },
+      { "de": "Beim Sprachtest wird geachtet, ob das Kind in ganzen Sätzen spricht.", "tr": "Dil testinde çocuğun tam cümlelerle konuşup konuşmadığına dikkat edilir." }
+    ],
+    "synonyms": ["Sprachprüfung"],
+    "antonyms": [],
+    "related": ["Aussprache", "Wortschatz", "Satzbau"],
+    "tags": ["u9", "kinderarzt", "sprache"],
+    "notes": "Almanya'da doktorlar çocuğun iki dilli yetişip yetişmediğini de göz önünde bulundurur."
+  },
+  {
+    "german": "Aussprache",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Telaffuz, söyleyiş", "en": "pronunciation, articulation", "context": "U9 / Dil" }
+    ],
+    "noun": { "plural": "die Aussprachen", "genitiv": "der Aussprache" },
+    "examples": [
+      { "de": "Mit fünf Jahren sollte die Aussprache fast aller Laute deutlich sein.", "tr": "Beş yaşında neredeyse tüm seslerin telaffuzu net olmalıdır." },
+      { "de": "Die Kinderärztin lobte die klare Aussprache meiner Tochter.", "tr": "Çocuk doktoru kızımın net telaffuzunu övdü." }
+    ],
+    "synonyms": ["Artikulation"],
+    "antonyms": [],
+    "related": ["Lispeln", "Logopädie", "Sprachtest"],
+    "tags": ["u9", "kinderarzt", "sprache"],
+    "notes": "'s' veya 'sch' seslerindeki hafif pelteklik 5 yaşta zaman zaman tolere edilebilir."
+  },
+  {
+    "german": "Lispeln",
+    "article": "das",
+    "type": "noun",
+    "level": "B2",
+    "category": "child",
+    "senses": [
+      { "tr": "Pelteklik (özellikle 's' sesini dil ucuyla çıkarma)", "en": "lisping", "context": "U9 / Dil" }
+    ],
+    "noun": { "genitiv": "des Lispelns", "noPlural": true },
+    "examples": [
+      { "de": "Ein leichtes Lispeln beim S-Laut wird bei der U9 manchmal noch toleriert.", "tr": "S sesindeki hafif bir pelteklik U9'da bazen hâlâ tolere edilir." },
+      { "de": "Wenn starkes Lispeln bleibt, hilft eine kurze Logopädie vor der Schule.", "tr": "Güçlü pelteklik devam ederse okul öncesi kısa bir konuşma terapisi yardımcı olur." }
+    ],
+    "synonyms": ["Sigmatismus"],
+    "antonyms": [],
+    "related": ["Aussprache", "Logopädie", "Sprachtest"],
+    "tags": ["u9", "kinderarzt", "sprache"],
+    "notes": "Fiilden türetilmiş isimdir (lispeln -> das Lispeln)."
+  },
+  {
+    "german": "Wortschatz",
+    "article": "der",
+    "type": "noun",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Kelime hazinesi, söz dağarcığı", "en": "vocabulary", "context": "U9 / Dil" }
+    ],
+    "noun": { "plural": "die Wortschätze", "genitiv": "des Wortschatzes" },
+    "examples": [
+      { "de": "Durch Vorlesen wächst der Wortschatz eines Kindes jeden Tag.", "tr": "Sesli kitap okumayla bir çocuğun kelime hazinesi her gün büyür." },
+      { "de": "Ihr Kind hat bereits einen sehr reichen Wortschatz.", "tr": "Çocuğunuzun şimdiden çok zengin bir kelime dağarcığı var." }
+    ],
+    "synonyms": ["Vokabular"],
+    "antonyms": [],
+    "related": ["Satzbau", "benennen", "erklären"],
+    "tags": ["u9", "kinderarzt", "sprache"],
+    "notes": "Çoğulu: die Wortschätze."
+  },
+  {
+    "german": "Satzbau",
+    "article": "der",
+    "type": "noun",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Cümle yapısı, sözdizimi", "en": "sentence structure, syntax", "context": "U9 / Dil" }
+    ],
+    "noun": { "genitiv": "des Satzbaus", "noPlural": true },
+    "examples": [
+      { "de": "Im Alter von fünf Jahren beherrschen Kinder meist schon einen sicheren Satzbau.", "tr": "Beş yaşında çocuklar genellikle sağlam bir cümle yapısına hâkim olur." },
+      { "de": "Auch kleine Nebensätze mit 'weil' gehören nun zum Satzbau.", "tr": "'weil' ile kurulan küçük yan cümleler de artık cümle yapısına dahildir." }
+    ],
+    "synonyms": ["Syntax"],
+    "antonyms": [],
+    "related": ["Wortschatz", "Sprachtest", "vollständig"],
+    "tags": ["u9", "kinderarzt", "sprache"],
+    "notes": "Çoğulu kullanılmaz. Tam cümleler ve zaman/yer ekleri kontrol edilir."
+  },
+  {
+    "german": "Grundfarbe",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Ana renk, temel renk", "en": "primary / basic color", "context": "U9 / Bilişsel" }
+    ],
+    "noun": { "plural": "die Grundfarben", "genitiv": "der Grundfarbe" },
+    "examples": [
+      { "de": "Bei der U9 benennt das Kind sicher alle Grundfarben wie Rot, Blau und Gelb.", "tr": "U9'da çocuk kırmızı, mavi ve sarı gibi tüm temel renkleri güvenle adlandırır." },
+      { "de": "Kannst du mir alle Grundfarben auf diesem Bild zeigen?", "tr": "Bana bu resimdeki tüm temel renkleri gösterebilir misin?" }
+    ],
+    "synonyms": ["Basisfarbe"],
+    "antonyms": [],
+    "related": ["Buntstift", "benennen", "Farbe"],
+    "tags": ["u9", "kinderarzt", "kognition"],
+    "notes": "Rot, Blau, Gelb, Grün, Schwarz, Weiß renklerini karıştırmadan söylemek beklenir."
+  },
+  {
+    "german": "Menge",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Miktar, adet, küme", "en": "quantity, amount", "context": "U9 / Matematik" }
+    ],
+    "noun": { "plural": "die Mengen", "genitiv": "der Menge" },
+    "examples": [
+      { "de": "Fünfjährige erfassen kleine Mengen bis fünf oft auf einen Blick.", "tr": "Beş yaşındakiler beşe kadar olan küçük miktarları çoğu zaman bir bakışta kavrar." },
+      { "de": "Wo liegt die größere Menge an Bauklötzen?", "tr": "Daha fazla yapı bloğu miktarı nerede duruyor?" }
+    ],
+    "synonyms": ["Anzahl"],
+    "antonyms": [],
+    "related": ["zählen", "Bauklotz", "Zahl"],
+    "tags": ["u9", "kinderarzt", "kognition"],
+    "notes": "Saymadan 3-4 nesneyi bir bakışta tanıma becerisine 'Mengenerfassung' denir."
+  },
+  {
+    "german": "Gegenteil",
+    "article": "das",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Zıt, karşıt, tersi", "en": "opposite", "context": "U9 / Mantık" }
+    ],
+    "noun": { "plural": "die Gegenteile", "genitiv": "des Gegenteils" },
+    "examples": [
+      { "de": "Wir spielen ein kleines Spiel mit Gegenteilen: groß und klein, schnell und langsam.", "tr": "Zıt kavramlarla küçük bir oyun oynuyoruz: büyük ve küçük, hızlı ve yavaş." },
+      { "de": "Was ist das Gegenteil von 'kalt'?", "tr": "'Soğuk' kelimesinin zıttı nedir?" }
+    ],
+    "synonyms": ["Antonym"],
+    "antonyms": ["Gleichheit"],
+    "related": ["erklären", "zuordnen", "Sprachtest"],
+    "tags": ["u9", "kinderarzt", "kognition"],
+    "notes": "Doktor sıkça 'Ein Elefant ist groß, eine Maus ist...?' şeklinde zıtlık sorusu sorar."
+  },
+  {
+    "german": "Geburtstag",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Doğum günü", "en": "birthday", "context": "U9 / Kişisel Bilgi" }
+    ],
+    "noun": { "plural": "die Geburtstage", "genitiv": "des Geburtstags" },
+    "examples": [
+      { "de": "Weißt du schon, wann du Geburtstag hast?", "tr": "Doğum gününün ne zaman olduğunu biliyor musun?" },
+      { "de": "Zu meinem fünften Geburtstag hatte ich einen Schokoladenkuchen.", "tr": "Beşinci doğum günümde çikolatalı bir pastam vardı." }
+    ],
+    "synonyms": ["Wiegenfest"],
+    "antonyms": [],
+    "related": ["Name", "Alter", "Adresse"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "5 yaşındaki çocuğun kendi adını, yaşını ve mümkünse doğum gününü söylemesi beklenir."
+  },
+  {
+    "german": "Adresse",
+    "article": "die",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Adres", "en": "address", "context": "U9 / Kişisel Bilgi" }
+    ],
+    "noun": { "plural": "die Adressen", "genitiv": "der Adresse" },
+    "examples": [
+      { "de": "In welcher Straße wohnst du, kennst du deine Adresse?", "tr": "Hangi sokakta oturuyorsun, adresini biliyor musun?" },
+      { "de": "Vor der Einschulung ist es hilfreich, die eigene Adresse zu üben.", "tr": "Okula başlamadan önce kendi adresini çalışmak faydalıdır." }
+    ],
+    "synonyms": ["Anschrift", "Wohnort"],
+    "antonyms": [],
+    "related": ["Geburtstag", "Wohnung", "Name"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Doktor bazen sokak adını veya şehri sohbet içinde sorabilir."
+  },
+  {
+    "german": "Knopf",
+    "article": "der",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Düğme", "en": "button", "context": "U9 / Günlük Beceri" }
+    ],
+    "noun": { "plural": "die Knöpfe", "genitiv": "des Knopfs" },
+    "examples": [
+      { "de": "Kannst du die Knöpfe an deiner Jacke schon allein schließen?", "tr": "Ceketindeki düğmeleri şimdiden tek başına ilikleyebiliyor musun?" },
+      { "de": "Kleine Knöpfe zuzumachen ist eine tolle Übung für die Finger.", "tr": "Küçük düğmeleri iliklemek parmaklar için harika bir egzersizdir." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Reißverschluss", "sich selbst anziehen", "Feinmotorik"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Çoğulda Umlaut alır: die Knöpfe."
+  },
+  {
+    "german": "Reißverschluss",
+    "article": "der",
+    "type": "noun",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Fermuar", "en": "zipper", "context": "U9 / Günlük Beceri" }
+    ],
+    "noun": { "plural": "die Reißverschlüsse", "genitiv": "des Reißverschlusses" },
+    "examples": [
+      { "de": "Zieh bitte den Reißverschluss deiner Jacke nach der Untersuchung wieder zu.", "tr": "Muayeneden sonra lütfen ceketinin fermuarını tekrar çek." },
+      { "de": "Den Reißverschluss einzufädeln erfordert etwas Geduld.", "tr": "Fermuarı yerine geçirip çekmek biraz sabır gerektirir." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Knopf", "sich selbst anziehen", "Jacke"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Çoğulda Umlaut alır: die Reißverschlüsse."
+  },
+  {
+    "german": "Schleife",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Fiyonk, bağcık düğümü", "en": "bow, shoelace bow", "context": "U9 / Günlük Beceri" }
+    ],
+    "noun": { "plural": "die Schleifen", "genitiv": "der Schleife" },
+    "examples": [
+      { "de": "Übt ihr zu Hause schon, wie man eine Schleife bindet?", "tr": "Evde şimdiden bağcık fiyongu bağlamayı çalışıyor musunuz?" },
+      { "de": "Mit einer doppelten Schleife geht der Schuh beim Rennen nicht auf.", "tr": "Çift fiyonk ile koşarken ayakkabı açılmaz." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["die Schuhe binden", "Feinmotorik", "Knoten"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "'Eine Schleife binden' (fiyonk bağlamak) okul öncesi ince motor becerilerden biridir."
+  },
+  {
+    "german": "hüpfen",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Zıplamak, seksek oynamak gibi sıçramak", "en": "to hop, to jump", "context": "U9 / Motorik" }
+    ],
+    "verb": { "praesens3": "hüpft", "praeteritum": "hüpfte", "partizip2": "gehüpft", "auxiliary": "sein" },
+    "examples": [
+      { "de": "Hüpf bitte dreimal auf dem rechten und dann auf dem linken Bein.", "tr": "Lütfen önce sağ, sonra sol bacağın üzerinde üç kez zıpla." },
+      { "de": "Das Kind ist fröhlich durch das Sprechzimmer gehüpft.", "tr": "Çocuk muayene odasında neşeyle zıpladı." }
+    ],
+    "synonyms": ["springen"],
+    "antonyms": [],
+    "related": ["auf einem Bein hüpfen", "Einbeinstand", "Grobmotorik"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Hareket bildirdiği için Perfekt zamanında 'sein' yardımcı fiiliyle kullanılır (ist gehüpft)."
+  },
+  {
+    "german": "balancieren",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Dengede yürümek, dengelemek", "en": "to balance", "context": "U9 / Motorik" }
+    ],
+    "verb": { "praesens3": "balanciert", "praeteritum": "balancierte", "partizip2": "balanciert", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Kannst du auf dieser Linie wie auf einem Seil balancieren?", "tr": "Bu çizginin üzerinde bir ipteymiş gibi dengede yürüyebilir misin?" },
+      { "de": "Mit ausgestreckten Armen lässt es sich leichter balancieren.", "tr": "Kolları yana açınca dengede durmak daha kolay olur." }
+    ],
+    "synonyms": ["das Gleichgewicht halten"],
+    "antonyms": ["stolpern"],
+    "related": ["Gleichgewicht", "Linie", "rückwärts gehen"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "'-ieren' ekiyle bittiği için Partizip II'de 'ge-' almaz (balanciert). Yer değiştirme vurgulandığında 'sein' ile de kullanılabilir."
+  },
+  {
+    "german": "werfen",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Atmak, fırlatmak", "en": "to throw", "context": "U9 / Motorik" }
+    ],
+    "verb": { "praesens3": "wirft", "praeteritum": "warf", "partizip2": "geworfen", "auxiliary": "haben", "irregular": true },
+    "examples": [
+      { "de": "Wirf den Ball bitte mit beiden Händen zu mir herüber.", "tr": "Lütfen topu iki elinle bana doğru at." },
+      { "de": "Er hat den Ball genau in die Arme des Arztes geworfen.", "tr": "Topu tam doktorun kollarına attı." }
+    ],
+    "synonyms": ["zuspielen"],
+    "antonyms": ["fangen"],
+    "related": ["Ball", "fangen", "Grobmotorik"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzensiz fiil (e -> i): du wirfst, er wirft, warf, hat geworfen."
+  },
+  {
+    "german": "fangen",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Yakalamak, tutmak", "en": "to catch", "context": "U9 / Motorik" }
+    ],
+    "verb": { "praesens3": "fängt", "praeteritum": "fing", "partizip2": "gefangen", "auxiliary": "haben", "irregular": true },
+    "examples": [
+      { "de": "Achtung, jetzt kommt der Ball – kannst du ihn fangen?", "tr": "Dikkat, şimdi top geliyor – onu yakalayabilir misin?" },
+      { "de": "Sie hat den weichen Ball sicher aus zwei Metern Entfernung gefangen.", "tr": "Yumuşak topu iki metre mesafeden güvenle yakaladı." }
+    ],
+    "synonyms": ["auffangen"],
+    "antonyms": ["werfen"],
+    "related": ["Ball", "werfen", "Grobmotorik"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzensiz fiil (a -> ä): du fängst, er fängt, fing, hat gefangen."
+  },
+  {
+    "german": "nachmalen",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Örneğe bakarak çizmek / kopya çizmek", "en": "to copy by drawing, to trace", "context": "U9 / İnce Motorik" }
+    ],
+    "verb": { "praesens3": "malt nach", "praeteritum": "malte nach", "partizip2": "nachgemalt", "auxiliary": "haben", "separable": true },
+    "examples": [
+      { "de": "Mal bitte diese drei Formen neben meiner Vorlage nach.", "tr": "Lütfen bu üç şekli benim örneğimin yanına bakarak çiz." },
+      { "de": "Das Kind hat das Quadrat sehr ordentlich nachgemalt.", "tr": "Çocuk kareyi çok düzgün bir şekilde bakarak çizdi." }
+    ],
+    "synonyms": ["abzeichnen", "kopieren"],
+    "antonyms": [],
+    "related": ["Kreis", "Quadrat", "Dreieck"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir düzenli fiil: 'Ich male den Kreis nach.'"
+  },
+  {
+    "german": "abzeichnen",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Bakarak çizmek, kopyalamak", "en": "to copy a drawing, to sketch from a model", "context": "U9 / İnce Motorik" }
+    ],
+    "verb": { "praesens3": "zeichnet ab", "praeteritum": "zeichnete ab", "partizip2": "abgezeichnet", "auxiliary": "haben", "separable": true },
+    "examples": [
+      { "de": "Kannst du das Dreieck und den Kreis genau abzeichnen?", "tr": "Üçgeni ve daireyi tam olarak bakarak çizebilir misin?" },
+      { "de": "Beim Abzeichnen achtet die Ärztin auf die Hand-Auge-Koordination.", "tr": "Bakarak çizdirirken doktor el-göz koordinasyonuna dikkat eder." }
+    ],
+    "synonyms": ["nachmalen", "nachzeichnen"],
+    "antonyms": [],
+    "related": ["Dreieck", "Quadrat", "Feinmotorik"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir düzenli fiil."
+  },
+  {
+    "german": "ausschneiden",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Makasla kesip çıkarmak", "en": "to cut out", "context": "U9 / İnce Motorik" }
+    ],
+    "verb": { "praesens3": "schneidet aus", "praeteritum": "schnitt aus", "partizip2": "ausgeschnitten", "auxiliary": "haben", "irregular": true, "separable": true },
+    "examples": [
+      { "de": "Schneide bitte den Kreis mit der Kinderschere vorsichtig aus.", "tr": "Lütfen daireyi çocuk makasıyla dikkatlice kesip çıkar." },
+      { "de": "Im Kindergarten schneiden wir oft Sterne aus buntem Papier aus.", "tr": "Anaokulunda sık sık renkli kağıttan yıldızlar kesip çıkarıyoruz." }
+    ],
+    "synonyms": ["abschneiden"],
+    "antonyms": ["einkleben"],
+    "related": ["Kinderschere", "entlang der Linie schneiden", "Feinmotorik"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir ve düzensiz fiil: schneidet aus – schnitt aus – hat ausgeschnitten."
+  },
+  {
+    "german": "falten",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Katlamak (kağıt, kumaş)", "en": "to fold", "context": "U9 / İnce Motorik" }
+    ],
+    "verb": { "praesens3": "faltet", "praeteritum": "faltete", "partizip2": "gefaltet", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Falte das Blatt Papier einmal genau in der Mitte.", "tr": "Kağıt yaprağını tam ortadan bir kez katla." },
+      { "de": "Wir haben zusammen ein kleines Papierboot gefaltet.", "tr": "Birlikte küçük bir kağıt tekne katladık." }
+    ],
+    "synonyms": ["knicken"],
+    "antonyms": ["entfalten"],
+    "related": ["kleben", "ausschneiden", "Feinmotorik"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzenli fiil. İnce motor becerileri kontrol etmek için basit kağıt katlama yaptırılabilir."
+  },
+  {
+    "german": "kleben",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Yapıştırmak", "en": "to glue, to stick", "context": "U9 / İnce Motorik" }
+    ],
+    "verb": { "praesens3": "klebt", "praeteritum": "klebte", "partizip2": "geklebt", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Danach kleben wir die ausgeschnittenen Bilder auf den Karton.", "tr": "Sonrasında kesip çıkardığımız resimleri kartona yapıştırıyoruz." },
+      { "de": "Die Kinder basteln gern, indem sie schneiden, falten und kleben.", "tr": "Çocuklar kesip katlayarak ve yapıştırarak el işi yapmayı sever." }
+    ],
+    "synonyms": ["aufkleben"],
+    "antonyms": ["ablösen"],
+    "related": ["falten", "ausschneiden", "Feinmotorik"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzenli fiil."
+  },
+  {
+    "german": "nachbauen",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Örneğe bakarak aynısını inşa etmek / kurmak", "en": "to rebuild from a model, to replicate", "context": "U9 / Bilişsel & Motorik" }
+    ],
+    "verb": { "praesens3": "baut nach", "praeteritum": "baute nach", "partizip2": "nachgebaut", "auxiliary": "haben", "separable": true },
+    "examples": [
+      { "de": "Schau dir mein Modell an und versuch es mit deinen Klötzen nachzubauen.", "tr": "Benim modelime bak ve kendi bloklarınla aynısını kurmaya çalış." },
+      { "de": "Sie hat die vierstöckige Treppe aus Bauklötzen fehlerfrei nachgebaut.", "tr": "Yapı bloklarından dört katlı merdiveni hatasız bir şekilde yeniden kurdu." }
+    ],
+    "synonyms": ["nachbilden"],
+    "antonyms": [],
+    "related": ["Bauklotz", "Turm", "Feinmotorik"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir düzenli fiil. Hem uzamsal algıyı hem el becerisini ölçer."
+  },
+  {
+    "german": "nacherzählen",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Dinlediği veya gördüğü bir hikâyeyi kendi sözleriyle anlatmak", "en": "to retell (a story)", "context": "U9 / Dil Testi" }
+    ],
+    "verb": { "praesens3": "erzählt nach", "praeteritum": "erzählte nach", "partizip2": "nacherzählt", "auxiliary": "haben", "separable": true },
+    "examples": [
+      { "de": "Kannst du mir die kleine Geschichte vom Hund kurz nacherzählen?", "tr": "Bana köpekle ilgili küçük hikâyeyi kısaca yeniden anlatabilir misin?" },
+      { "de": "Beim Nacherzählen achtet der Kinderarzt auf Zeitformen und Logik.", "tr": "Yeniden anlatırken çocuk doktoru zaman kipine ve mantık akışına dikkat eder." }
+    ],
+    "synonyms": ["wiedergeben"],
+    "antonyms": [],
+    "related": ["Geschichte", "Bilderbuch", "Reihenfolge"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir fiil; kök fiil 'erzählen' ayrılmaz önek içerdiği için Partizip II'de 'ge-' almaz (nacherzählt)."
+  },
+  {
+    "german": "zählen",
+    "article": null,
+    "type": "verb",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Saymak (sayı saymak)", "en": "to count", "context": "U9 / Matematik" }
+    ],
+    "verb": { "praesens3": "zählt", "praeteritum": "zählte", "partizip2": "gezählt", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Zähl bitte laut von eins bis zehn.", "tr": "Lütfen yüksek sesle birden ona kadar say." },
+      { "de": "Kannst du zählen, wie viele Stifte auf dem Tisch liegen?", "tr": "Masanın üzerinde kaç kalem olduğunu sayabilir misin?" }
+    ],
+    "synonyms": ["abzählen"],
+    "antonyms": [],
+    "related": ["Menge", "Bauklotz", "Zahl"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzenli fiil. U9'da genellikle en az 10'a kadar sayma ve nesneleri tek tek sayma kontrol edilir."
+  },
+  {
+    "german": "benennen",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Adlandırmak, adını söylemek", "en": "to name, to identify", "context": "U9 / Dil & Bilişsel" }
+    ],
+    "verb": { "praesens3": "benennt", "praeteritum": "benannte", "partizip2": "benannt", "auxiliary": "haben", "irregular": true },
+    "examples": [
+      { "de": "Das Kind kann alle Grundfarben und Tiere auf dem Bild benennen.", "tr": "Çocuk resimdeki tüm temel renkleri ve hayvanları adlandırabiliyor." },
+      { "de": "Welche Gegenstände kannst du im Wartezimmer benennen?", "tr": "Bekleme odasında hangi nesnelerin adını söyleyebilirsin?" }
+    ],
+    "synonyms": ["nennen", "bezeichnen"],
+    "antonyms": [],
+    "related": ["Grundfarbe", "Wortschatz", "erklären"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılmaz düzensiz fiil: benennt – benannte – hat benannt."
+  },
+  {
+    "german": "zuordnen",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Eşleştirmek, sınıflandırıp yerleştirmek", "en": "to match, to assign, to classify", "context": "U9 / Mantık" }
+    ],
+    "verb": { "praesens3": "ordnet zu", "praeteritum": "ordnete zu", "partizip2": "zugeordnet", "auxiliary": "haben", "separable": true },
+    "examples": [
+      { "de": "Ordne die kleinen Kärtchen den passenden Farben zu.", "tr": "Küçük kartları uygun renklere eşleştir." },
+      { "de": "Welches Werkzeug ordnest du dem Gärtner zu?", "tr": "Hangi aleti bahçıvanla eşleştirirsin?" }
+    ],
+    "synonyms": ["sortieren", "verbinden"],
+    "antonyms": [],
+    "related": ["Reihenfolge", "Gegenteil", "Kognition"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir düzenli fiil. 'etwas (Akkusativ) einer Sache (Dativ) zuordnen' yapısıyla kullanılır."
+  },
+  {
+    "german": "erklären",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Açıklamak, tarif etmek", "en": "to explain", "context": "U9 / Dil Testi" }
+    ],
+    "verb": { "praesens3": "erklärt", "praeteritum": "erklärte", "partizip2": "erklärt", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Kannst du mir erklären, was ein Kühlschrank ist?", "tr": "Bana buzdolabının ne olduğunu açıklayabilir misin?" },
+      { "de": "Wozu benutzt man einen Kamm – erklär es mir mal!", "tr": "Tarak ne işe yarar – bana bir anlat bakalım!" }
+    ],
+    "synonyms": ["beschreiben", "deuten"],
+    "antonyms": [],
+    "related": ["Wortschatz", "Satzbau", "benennen"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılmaz düzenli fiil. Kavramsal düşünmeyi ölçmek için doktor sıkça basit eşyaları açıklatır."
+  },
+  {
+    "german": "teilen",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Paylaşmak; bölmek", "en": "to share; to divide", "context": "U9 / Sosyal Davranış" }
+    ],
+    "verb": { "praesens3": "teilt", "praeteritum": "teilte", "partizip2": "geteilt", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Kann Ihr Kind Spielsachen mit anderen Kindern teilen?", "tr": "Çocuğunuz oyuncakları diğer çocuklarla paylaşabiliyor mu?" },
+      { "de": "Im Kindergarten lernen wir, gerecht zu teilen.", "tr": "Anaokulunda adil bir şekilde paylaşmayı öğreniyoruz." }
+    ],
+    "synonyms": ["abgeben"],
+    "antonyms": ["behalten"],
+    "related": ["Sozialverhalten", "Spielregel", "abwarten"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzenli fiil."
+  },
+  {
+    "german": "abwarten",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Sırasını beklemek, sabırla beklemek", "en": "to wait one's turn, to wait out", "context": "U9 / Sosyal Davranış" }
+    ],
+    "verb": { "praesens3": "wartet ab", "praeteritum": "wartete ab", "partizip2": "abgewartet", "auxiliary": "haben", "separable": true },
+    "examples": [
+      { "de": "Versteht dein Kind Spielregeln und kann es abwarten, bis es dran ist?", "tr": "Çocuğun oyun kurallarını anlıyor ve sırası gelene kadar bekleyebiliyor mu?" },
+      { "de": "Beim Würfelspiel muss jeder geduldig abwarten.", "tr": "Zar oyununda herkes sabırla sırasını beklemelidir." }
+    ],
+    "synonyms": ["warten"],
+    "antonyms": ["vordrängeln"],
+    "related": ["Spielregel", "Sozialverhalten", "teilen"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir düzenli fiil."
+  },
+  {
+    "german": "auf einem Bein hüpfen",
+    "article": null,
+    "type": "phrase",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Tek ayak üzerinde zıplamak", "en": "to hop on one leg", "context": "U9 / Motorik Görevi" }
+    ],
+    "examples": [
+      { "de": "Kannst du für mich ein paar Mal auf einem Bein hüpfen?", "tr": "Benim için birkaç kez tek ayak üzerinde zıplayabilir misin?" },
+      { "de": "Auf einem Bein hüpfen gehört zu den bekanntesten Aufgaben bei der U9.", "tr": "Tek ayak üzerinde zıplamak U9'daki en bilinen görevlerden biridir." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["hüpfen", "Einbeinstand", "Grobmotorik"],
+    "tags": ["u9", "kinderarzt", "phrase"],
+    "notes": "Sağ ve sol bacak ayrı ayrı kontrol edilir."
+  },
+  {
+    "german": "rückwärts gehen",
+    "article": null,
+    "type": "phrase",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Geri geri yürümek", "en": "to walk backwards", "context": "U9 / Motorik Görevi" }
+    ],
+    "examples": [
+      { "de": "Versuch bitte, auf dieser Linie langsam rückwärts zu gehen.", "tr": "Lütfen bu çizgi üzerinde yavaşça geri geri yürümeyi dene." },
+      { "de": "Beim Rückwärtsgehen auf einer Linie wird die Koordination getestet.", "tr": "Bir çizgi üzerinde geri geri yürürken koordinasyon test edilir." }
+    ],
+    "synonyms": [],
+    "antonyms": ["vorwärts gehen"],
+    "related": ["rückwärts", "Linie", "balancieren"],
+    "tags": ["u9", "kinderarzt", "phrase"],
+    "notes": "Topuk-burun çizgisi üzerinde denge ve uzamsal kontrol testidir."
+  },
+  {
+    "german": "entlang der Linie schneiden",
+    "article": null,
+    "type": "phrase",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Çizgi boyunca makasla kesmek", "en": "to cut along the line", "context": "U9 / İnce Motorik Görevi" }
+    ],
+    "examples": [
+      { "de": "Nimm die Schere und schneide bitte möglichst genau entlang der Linie.", "tr": "Makası al ve lütfen mümkün olduğunca tam çizgi boyunca kes." },
+      { "de": "Entlang der Linie schneiden zeigt, wie gut Augen und Hand zusammenarbeiten.", "tr": "Çizgi boyunca kesmek göz ve elin ne kadar iyi birlikte çalıştığını gösterir." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Kinderschere", "ausschneiden", "Linie"],
+    "tags": ["u9", "kinderarzt", "phrase"],
+    "notes": "'entlang' burada Genitiv ile ('entlang der Linie') kullanılmıştır."
+  },
+  {
+    "german": "sich selbst anziehen",
+    "article": null,
+    "type": "phrase",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Kendi kendine giyinmek", "en": "to dress oneself", "context": "U9 / Günlük Beceri" }
+    ],
+    "examples": [
+      { "de": "Kann sich Ihr Kind morgens schon weitgehend selbst anziehen?", "tr": "Çocuğunuz sabahları şimdiden büyük ölçüde kendi giyinebiliyor mu?" },
+      { "de": "Nach der Untersuchung möchte ich mich ganz allein selbst anziehen.", "tr": "Muayeneden sonra tamamen tek başıma kendim giyinmek istiyorum." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Selbstständigkeit", "Knopf", "Reißverschluss"],
+    "tags": ["u9", "kinderarzt", "phrase"],
+    "notes": "5 yaşında düğme ve fermuar dahil temel giyinme becerisi beklenir."
+  },
+  {
+    "german": "die Schuhe binden",
+    "article": null,
+    "type": "phrase",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Ayakkabı bağlamak", "en": "to tie one's shoes", "context": "U9 / Günlük Beceri" }
+    ],
+    "examples": [
+      { "de": "Viele Kinder lernen kurz vor der Schule, die Schuhe zu binden.", "tr": "Birçok çocuk okuldan hemen önce ayakkabı bağlamayı öğrenir." },
+      { "de": "Zuerst machen wir einen Knoten, dann binden wir die Schuhe mit einer Schleife.", "tr": "Önce bir düğüm atıyoruz, sonra ayakkabıları fiyonkla bağlıyoruz." }
+    ],
+    "synonyms": ["Schuhe zubinden"],
+    "antonyms": [],
+    "related": ["Schleife", "Feinmotorik", "Selbstständigkeit"],
+    "tags": ["u9", "kinderarzt", "phrase"],
+    "notes": "5 yaş civarı öğrenilmeye başlanan, 6 yaşa kadar pekişen ince motor becerisidir."
+  },
+  {
+    "german": "rückwärts",
+    "article": null,
+    "type": "adverb",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Geri geri, geriye doğru", "en": "backwards", "context": "U9 / Yön" }
+    ],
+    "examples": [
+      { "de": "Gehe bitte fünf Schritte rückwärts zur Tür.", "tr": "Lütfen kapıya doğru beş adım geri geri yürü." },
+      { "de": "Kannst du auch schon von fünf rückwärts zählen?", "tr": "Beşten geriye doğru da sayabiliyor musun?" }
+    ],
+    "synonyms": ["zurück"],
+    "antonyms": ["vorwärts"],
+    "related": ["rückwärts gehen", "geradeaus", "Linie"],
+    "tags": ["u9", "kinderarzt", "adverb"],
+    "notes": "Zarf olarak fiilden hemen sonra yer alır."
+  },
+  {
+    "german": "geradeaus",
+    "article": null,
+    "type": "adverb",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Dosdoğru, ileri doğru", "en": "straight ahead", "context": "U9 / Yön" }
+    ],
+    "examples": [
+      { "de": "Schau bitte beim Sehtest genau geradeaus auf die Tafel.", "tr": "Görme testinde lütfen tam karşıya panoya bak." },
+      { "de": "Lauf einmal geradeaus bis zur roten Markierung.", "tr": "Kırmızı işarete kadar dosdoğru yürü." }
+    ],
+    "synonyms": ["direkt"],
+    "antonyms": ["rückwärts"],
+    "related": ["Sehtest", "Linie", "rückwärts"],
+    "tags": ["u9", "kinderarzt", "adverb"],
+    "notes": "Görme testinde ve yürüme testlerinde doktorun yönlendirmesinde kullanılır."
+  },
+  {
+    "german": "vollständig",
+    "article": null,
+    "type": "adjective",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Eksiksiz, tam", "en": "complete, full", "context": "U9 / Dil & Belge" }
+    ],
+    "adjective": { "komparativ": "vollständiger", "superlativ": "am vollständigsten" },
+    "examples": [
+      { "de": "Bei der U9 spricht das Kind meist in vollständigen Sätzen.", "tr": "U9'da çocuk çoğunlukla tam (eksiksiz) cümlelerle konuşur." },
+      { "de": "Bitte sag mir deinen vollständigen Namen!", "tr": "Lütfen bana tam adını (adını ve soyadını) söyle!" }
+    ],
+    "synonyms": ["komplett", "ganz"],
+    "antonyms": ["unvollständig"],
+    "related": ["Satzbau", "Impfstatus", "Name"],
+    "tags": ["u9", "kinderarzt", "adjektiv"],
+    "notes": "'Vollständiger Name' ad + soyad; 'vollständiger Satz' özne-yüklemi tam cümle demektir."
+  },
+  {
+    "german": "spielerisch",
+    "article": null,
+    "type": "adjective",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Oyunsu, oyun yoluyla, eğlendirici", "en": "playful, in a playful way", "context": "U9 / Yaklaşım" }
+    ],
+    "adjective": { "komparativ": "spielerischer", "superlativ": "am spielerischsten" },
+    "examples": [
+      { "de": "Alle Aufgaben bei der U9 sind spielerisch aufgebaut.", "tr": "U9'daki tüm görevler oyunsu bir şekilde kurgulanmıştır." },
+      { "de": "So merkt das Kind kaum, dass es spielerisch getestet wird.", "tr": "Böylece çocuk oyun yoluyla test edildiğini neredeyse fark etmez." }
+    ],
+    "synonyms": ["verspielt"],
+    "antonyms": ["streng"],
+    "related": ["Sprachtest", "Hampelmann", "Grobmotorik"],
+    "tags": ["u9", "kinderarzt", "adjektiv"],
+    "notes": "Ebeveynlerin çocuğa sınav baskısı yapmaması için sık vurgulanan kelimedir."
+  },
+  {
+    "german": "Kühlschrank",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Buzdolabı", "en": "refrigerator", "context": "U9 / Kavram Açıklama" }
+    ],
+    "noun": { "plural": "die Kühlschränke", "genitiv": "des Kühlschranks" },
+    "examples": [
+      { "de": "Was ist ein Kühlschrank und was tut man hinein?", "tr": "Buzdolabı nedir ve içine ne konur?" },
+      { "de": "In den Kühlschrank stellen wir Milch und Käse, damit sie kalt bleiben.", "tr": "Süt ve peyniri soğuk kalmaları için buzdolabına koyarız." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["erklären", "Wortschatz", "Kamm"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Almanya U9 dil testinde sık sorulan klasik kavram açıklama örneğidir ('Was ist ein Kühlschrank?')."
+  },
+  {
+    "german": "Kamm",
+    "article": "der",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Tarak", "en": "comb", "context": "U9 / Kavram Açıklama" }
+    ],
+    "noun": { "plural": "die Kämme", "genitiv": "des Kamms" },
+    "examples": [
+      { "de": "Was macht man morgens mit einem Kamm?", "tr": "Sabahları tarakla ne yapılır?" },
+      { "de": "Mit einem Kamm kämmt man sich die Haare ordentlich.", "tr": "Tarakla saçlar düzgünce taranır." }
+    ],
+    "synonyms": ["Haarbürste"],
+    "antonyms": [],
+    "related": ["erklären", "Kühlschrank", "Haare"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Kavram bilgisini ölçmek için 'Was macht man mit einem Kamm?' sorusu klasikleşmiştir."
+  },
+  {
+    "german": "Rollenspiel",
+    "article": "das",
+    "type": "noun",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Rol yapma oyunu, evcilik / doktorculuk oyunu", "en": "role play", "context": "U9 / Sosyal & Hazırlık" }
+    ],
+    "noun": { "plural": "die Rollenspiele", "genitiv": "des Rollenspiels" },
+    "examples": [
+      { "de": "Im Rollenspiel spielt das Kind mit Gleichaltrigen Arzt oder Familie.", "tr": "Rol oyununda çocuk yaşıtlarıyla doktorculuk veya evcilik oynar." },
+      { "de": "Ein kurzes Rollenspiel zu Hause nimmt die Angst vor dem Arzttermin.", "tr": "Evde yapılan kısa bir rol oyunu doktor randevusu korkusunu alır." }
+    ],
+    "synonyms": ["Fantasiespiel"],
+    "antonyms": [],
+    "related": ["Sozialverhalten", "spielerisch", "Kindergarten"],
+    "tags": ["u9", "kinderarzt", "spiel"],
+    "notes": "Ebeveynlere muayene öncesi evde 'doktorculuk' rol oyunu oynamaları tavsiye edilir."
+  },
+  {
+    "german": "Koordination",
+    "article": "die",
+    "type": "noun",
+    "level": "B2",
+    "category": "child",
+    "senses": [
+      { "tr": "Koordinasyon, eşgüdüm", "en": "coordination", "context": "U9 / Motorik" }
+    ],
+    "noun": { "genitiv": "der Koordination", "noPlural": true },
+    "examples": [
+      { "de": "Beim Fangen des Balls zeigt sich die Hand-Auge-Koordination.", "tr": "Topu yakalarken el-göz koordinasyonu ortaya çıkar." },
+      { "de": "Eine gute Koordination hilft beim Radfahren und Schwimmen.", "tr": "İyi bir koordinasyon bisiklet sürmede ve yüzmede yardımcı olur." }
+    ],
+    "synonyms": ["Zusammenspiel"],
+    "antonyms": [],
+    "related": ["Grobmotorik", "Feinmotorik", "Gleichgewicht"],
+    "tags": ["u9", "kinderarzt", "motorik"],
+    "notes": "Hand-Auge-Koordination (el-göz koordinasyonu) U9 değerlendirme formunda önemli bir başlıktır."
+  },
+  {
+    "german": "Toilette",
+    "article": "die",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Tuvalet", "en": "toilet", "context": "U9 / Günlük Beceri" }
+    ],
+    "noun": { "plural": "die Toiletten", "genitiv": "der Toilette" },
+    "examples": [
+      { "de": "Klappt der Gang zur Toilette tagsüber und nachts schon zuverlässig?", "tr": "Tuvalete gitme alışkanlığı gündüz ve gece şimdiden güvenilir şekilde işliyor mu?" },
+      { "de": "Für die Urinprobe gehen wir kurz zur Toilette.", "tr": "İdrar örneği için kısaca tuvalete gidiyoruz." }
+    ],
+    "synonyms": ["WC"],
+    "antonyms": [],
+    "related": ["Urinprobe", "trocken", "Selbstständigkeit"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "U9 anketinde gece ve gündüz tuvalet kontrolü (Sauberkeitserziehung) sorulur."
+  },
+  {
+    "german": "ausfüllen",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Form doldurmak", "en": "to fill out (a form)", "context": "U9 / Ebeveyn" }
+    ],
+    "verb": { "praesens3": "füllt aus", "praeteritum": "füllte aus", "partizip2": "ausgefüllt", "auxiliary": "haben", "separable": true },
+    "examples": [
+      { "de": "Bitte füllen Sie diesen Fragebogen vor dem Gespräch aus.", "tr": "Lütfen görüşmeden önce bu anket formunu doldurun." },
+      { "de": "Ich habe alle Fragen zur Entwicklung schon zu Hause ausgefüllt.", "tr": "Gelişimle ilgili tüm soruları daha evde doldurdum." }
+    ],
+    "synonyms": ["ergänzen"],
+    "antonyms": [],
+    "related": ["Fragebogen", "eintragen", "Elterngespräch"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir düzenli fiil."
+  },
+  {
+    "german": "eintragen",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Deftere / listeye işlemek, kaydetmek", "en": "to enter, to record", "context": "U9 / Belge" }
+    ],
+    "verb": { "praesens3": "trägt ein", "praeteritum": "trug ein", "partizip2": "eingetragen", "auxiliary": "haben", "irregular": true, "separable": true },
+    "examples": [
+      { "de": "Die Kinderärztin trägt alle Ergebnisse in das gelbe Heft ein.", "tr": "Çocuk doktoru tüm sonuçları sarı deftere işliyor." },
+      { "de": "Die neue Impfung wurde sofort in den Impfpass eingetragen.", "tr": "Yeni aşı hemen aşı karnesine kaydedildi." }
+    ],
+    "synonyms": ["notieren", "vermerken"],
+    "antonyms": ["streichen"],
+    "related": ["Untersuchungsheft", "Impfpass", "ausfüllen"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir ve düzensiz fiil (a -> ä): trägt ein, trug ein, hat eingetragen."
+  },
+  {
+    "german": "beobachten",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Gözlemlemek, takip etmek", "en": "to observe, to monitor", "context": "U9 / Muayene" }
+    ],
+    "verb": { "praesens3": "beobachtet", "praeteritum": "beobachtete", "partizip2": "beobachtet", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Während das Kind malt, beobachtet der Arzt die Sitzhaltung.", "tr": "Çocuk resim yaparken doktor oturuş pozisyonunu gözlemler." },
+      { "de": "Wir beobachten das kleine Lispeln in den nächsten Monaten weiter.", "tr": "Hafif peltekliği önümüzdeki aylarda takip etmeye devam edeceğiz." }
+    ],
+    "synonyms": ["verfolgen", "ansehen"],
+    "antonyms": ["übersehen"],
+    "related": ["Entwicklungsstand", "Körperhaltung", "unauffällig"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılmaz düzenli fiil (be- öneki nedeniyle ge- almaz)."
+  },
+  {
+    "german": "loben",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Övmek, takdir etmek", "en": "to praise", "context": "U9 / İletişim" }
+    ],
+    "verb": { "praesens3": "lobt", "praeteritum": "lobte", "partizip2": "gelobt", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Die Ärztin lobt das Kind nach dem Sehtest: 'Das hast du toll gemacht!'", "tr": "Doktor görme testinden sonra çocuğu övüyor: 'Bunu harika yaptın!'" },
+      { "de": "Loben Sie Ihr Kind für seine Mitarbeit während der Untersuchung.", "tr": "Muayene sırasındaki iş birliği için çocuğunuzu takdir edin." }
+    ],
+    "synonyms": ["anerkennen"],
+    "antonyms": ["tadeln", "kritisieren"],
+    "related": ["stolz", "Mitarbeit", "spielerisch"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzenli fiil."
+  },
+  {
+    "german": "beruhigen",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Sakinleştirmek, yatıştırmak", "en": "to calm down, to reassure", "context": "U9 / İletişim" }
+    ],
+    "verb": { "praesens3": "beruhigt", "praeteritum": "beruhigte", "partizip2": "beruhigt", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Wenn ein Kind Angst vor der Spritze hat, beruhigt es die Mutter.", "tr": "Bir çocuk iğneden korktuğunda annesi onu sakinleştirir." },
+      { "de": "Das freundliche Gespräch zu Beginn beruhigt nervöse Kinder schnell.", "tr": "Başlangıçtaki samimi sohbet gergin çocukları çabucak sakinleştirir." }
+    ],
+    "synonyms": ["trösten"],
+    "antonyms": ["aufregen", "erschrecken"],
+    "related": ["schüchtern", "Angst", "geduldig"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılmaz düzenli fiil (be- öneki nedeniyle ge- almaz)."
+  },
+  {
+    "german": "aufsetzen",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Başına/kulaklara takmak (kulaklık, şapka, gözlük)", "en": "to put on (headphones, glasses, hat)", "context": "U9 / Yönerge" }
+    ],
+    "verb": { "praesens3": "setzt auf", "praeteritum": "setzte auf", "partizip2": "aufgesetzt", "auxiliary": "haben", "separable": true },
+    "examples": [
+      { "de": "Setz bitte diesen Kopfhörer für den Hörtest auf.", "tr": "Lütfen işitme testi için bu kulaklığı tak." },
+      { "de": "Für den Sehtest bekommt das Kind manchmal eine kleine Testbrille aufgesetzt.", "tr": "Görme testi için çocuğa bazen küçük bir test gözlüğü takılır." }
+    ],
+    "synonyms": ["anziehen"],
+    "antonyms": ["absetzen"],
+    "related": ["Kopfhörer", "Hörtest", "Brille"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir düzenli fiil. Kıyafet için 'anziehen', baş/yüz aksesuarı için 'aufsetzen' kullanılır."
+  },
+  {
+    "german": "zuhalten",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Eliyle kapatmak (gözü, kulağı)", "en": "to cover (one's eye/ear with a hand)", "context": "U9 / Görme Testi" }
+    ],
+    "verb": { "praesens3": "hält zu", "praeteritum": "hielt zu", "partizip2": "zugehalten", "auxiliary": "haben", "irregular": true, "separable": true },
+    "examples": [
+      { "de": "Halt dir bitte das linke Auge mit der flachen Hand zu.", "tr": "Lütfen sol gözünü düz avucunla kapat." },
+      { "de": "Beim Sehtest darf man das Auge nicht zu fest zudrücken, sondern nur zuhalten.", "tr": "Görme testinde gözü çok sıkı bastırmamalı, sadece elle kapatmalısın." }
+    ],
+    "synonyms": ["abdecken"],
+    "antonyms": ["öffnen"],
+    "related": ["Sehtest", "Auge", "geradeaus"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir ve düzensiz fiil (a -> ä): hält zu, hielt zu, hat zugehalten."
+  },
+  {
+    "german": "ausziehen",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Kıyafet/ayakkabı çıkarmak", "en": "to take off (clothes/shoes)", "context": "U9 / Muayene" }
+    ],
+    "verb": { "praesens3": "zieht aus", "praeteritum": "zog aus", "partizip2": "ausgezogen", "auxiliary": "haben", "irregular": true, "separable": true },
+    "examples": [
+      { "de": "Zieh bitte deine Jacke und die Schuhe aus, bevor wir beginnen.", "tr": "Başlamadan önce lütfen ceketini ve ayakkabılarını çıkar." },
+      { "de": "Für das Abhören musst du nur kurz den Pullover ausziehen.", "tr": "Dinleme muayenesi için sadece kısaca kazağını çıkarman gerekiyor." }
+    ],
+    "synonyms": ["ablegen"],
+    "antonyms": ["anziehen"],
+    "related": ["anziehen", "wiegen", "sich selbst anziehen"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir ve düzensiz fiil."
+  },
+  {
+    "german": "anziehen",
+    "article": null,
+    "type": "verb",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Giymek, giydirmek", "en": "to put on, to get dressed", "context": "U9 / Günlük Beceri" }
+    ],
+    "verb": { "praesens3": "zieht an", "praeteritum": "zog an", "partizip2": "angezogen", "auxiliary": "haben", "irregular": true, "separable": true },
+    "examples": [
+      { "de": "Nach der Untersuchung kannst du dich wieder anziehen.", "tr": "Muayeneden sonra tekrar giyinebilirsin." },
+      { "de": "Kann sie sich morgens schon fast allein anziehen?", "tr": "Sabahları neredeyse tek başına giyinebiliyor mu?" }
+    ],
+    "synonyms": ["überziehen"],
+    "antonyms": ["ausziehen"],
+    "related": ["sich selbst anziehen", "ausziehen", "Knopf"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir ve düzensiz fiil. Kendi giyinmek anlamında dönüşlüdür: 'sich anziehen'."
+  },
+  {
+    "german": "nachsprechen",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Duyduğu kelime veya cümleyi tekrar etmek", "en": "to repeat after someone", "context": "U9 / Dil & İşitme Testi" }
+    ],
+    "verb": { "praesens3": "spricht nach", "praeteritum": "sprach nach", "partizip2": "nachgesprochen", "auxiliary": "haben", "irregular": true, "separable": true },
+    "examples": [
+      { "de": "Hör genau zu und sprich die Wörter nach, die ich dir sage.", "tr": "Dikkatlice dinle ve sana söylediğim kelimeleri tekrar et." },
+      { "de": "Er hat auch schwierige Kunstwörter richtig nachgesprochen.", "tr": "Zor yapay kelimeleri bile doğru bir şekilde tekrar etti." }
+    ],
+    "synonyms": ["wiederholen"],
+    "antonyms": [],
+    "related": ["Flüstertest", "Aussprache", "Sprachtest"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir ve düzensiz fiil (e -> i): spricht nach, sprach nach, hat nachgesprochen."
+  },
+  {
+    "german": "vergleichen",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Karşılaştırmak", "en": "to compare", "context": "U9 / Mantık & Değerlendirme" }
+    ],
+    "verb": { "praesens3": "vergleicht", "praeteritum": "verglich", "partizip2": "verglichen", "auxiliary": "haben", "irregular": true },
+    "examples": [
+      { "de": "Wir vergleichen die neuen Messwerte mit der Kurve vom letzten Jahr.", "tr": "Yeni ölçüm değerlerini geçen yılki eğriyle karşılaştırıyoruz." },
+      { "de": "Vergleiche die beiden Bilder: Was ist auf dem zweiten anders?", "tr": "İki resmi karşılaştır: İkincide farklı olan ne?" }
+    ],
+    "synonyms": ["gegenüberstellen"],
+    "antonyms": [],
+    "related": ["Untersuchungsheft", "Entwicklungsstand", "zuordnen"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılmaz ve düzensiz fiil: vergleicht – verglich – hat verglichen."
+  },
+  {
+    "german": "zeigen",
+    "article": null,
+    "type": "verb",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Göstermek, işaret etmek", "en": "to show, to point", "context": "U9 / Yönerge" }
+    ],
+    "verb": { "praesens3": "zeigt", "praeteritum": "zeigte", "partizip2": "gezeigt", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Zeig mir mal mit dem Finger, in welche Richtung das E zeigt.", "tr": "Parmağınla bana E harfinin hangi yöne baktığını göster bakalım." },
+      { "de": "Zeig mir, wie gut du schon hüpfen kannst!", "tr": "Bana şimdiden ne kadar iyi zıplayabildiğini göster!" }
+    ],
+    "synonyms": ["vorführen"],
+    "antonyms": ["verstecken"],
+    "related": ["Sehtest", "benennen", "hüpfen"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Görme testinde E-Haken yönünü göstermek için 'Zeig mir die Richtung!' denir."
+  },
+  {
+    "german": "Hand-Auge-Koordination",
+    "article": "die",
+    "type": "noun",
+    "level": "B2",
+    "category": "child",
+    "senses": [
+      { "tr": "El-göz koordinasyonu", "en": "hand-eye coordination", "context": "U9 / Gelişim" }
+    ],
+    "noun": { "genitiv": "der Hand-Auge-Koordination", "noPlural": true },
+    "examples": [
+      { "de": "Beim Schneiden und Bauen sieht der Arzt die Hand-Auge-Koordination.", "tr": "Kesme ve inşa etme sırasında doktor el-göz koordinasyonunu görür." },
+      { "de": "Auch beim Ballfangen ist eine gute Hand-Auge-Koordination gefragt.", "tr": "Top yakalamada da iyi bir el-göz koordinasyonu gerekir." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Koordination", "Feinmotorik", "fangen"],
+    "tags": ["u9", "kinderarzt", "motorik"],
+    "notes": "Okulda yazma ve çizme becerisi için temel göstergelerden biridir."
+  },
+  {
+    "german": "Krankenkasse",
+    "article": "die",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Sağlık sigortası kurumu", "en": "health insurance fund", "context": "U9 / Belge" }
+    ],
+    "noun": { "plural": "die Krankenkassen", "genitiv": "der Krankenkasse" },
+    "examples": [
+      { "de": "Die gesetzliche Krankenkasse übernimmt die Kosten für die U9 vollständig.", "tr": "Yasal sağlık sigortası U9 masraflarını tamamen karşılar." },
+      { "de": "Bitte legen Sie am Empfang die Karte Ihrer Krankenkasse vor.", "tr": "Lütfen danışmada sağlık sigortası kartınızı ibraz edin." }
+    ],
+    "synonyms": ["Krankenversicherung"],
+    "antonyms": [],
+    "related": ["Gesundheitskarte", "Vorsorgeuntersuchung", "Praxis"],
+    "tags": ["u9", "kinderarzt", "dokumente"],
+    "notes": "Almanya'da U9 muayenesi tüm yasal ve özel sağlık sigortaları tarafından ücretsiz kapsanır."
+  },
+  {
+    "german": "Gesundheitskarte",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Elektronik sağlık sigorta kartı", "en": "health insurance card", "context": "U9 / Belge" }
+    ],
+    "noun": { "plural": "die Gesundheitskarten", "genitiv": "der Gesundheitskarte" },
+    "examples": [
+      { "de": "Haben Sie die elektronische Gesundheitskarte Ihres Kindes dabei?", "tr": "Çocuğunuzun elektronik sağlık kartı yanınızda mı?" },
+      { "de": "Ohne Gesundheitskarte müssen wir die Daten manuell aufnehmen.", "tr": "Sağlık kartı olmadan bilgileri elle girmemiz gerekir." }
+    ],
+    "synonyms": ["Versichertenkarte", "eGK"],
+    "antonyms": [],
+    "related": ["Krankenkasse", "Untersuchungsheft", "Impfpass"],
+    "tags": ["u9", "kinderarzt", "dokumente"],
+    "notes": "Muayeneye gelirken getirilecek 3 temel belgeden biridir (eGK, U-Heft, Impfpass)."
+  },
+  {
+    "german": "Wartezimmer",
+    "article": "das",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Bekleme odası", "en": "waiting room", "context": "U9 / Muayenehane" }
+    ],
+    "noun": { "plural": "die Wartezimmer", "genitiv": "des Wartezimmers" },
+    "examples": [
+      { "de": "Im Wartezimmer gibt es Bilderbücher und Holzspielzeug für Kinder.", "tr": "Bekleme odasında çocuklar için resimli kitaplar ve ahşap oyuncaklar var." },
+      { "de": "Bitte nehmen Sie noch einen kurzen Moment im Wartezimmer Platz.", "tr": "Lütfen kısa bir süre daha bekleme odasında oturun." }
+    ],
+    "synonyms": ["Wartebereich"],
+    "antonyms": ["Sprechzimmer"],
+    "related": ["Sprechzimmer", "Fragebogen", "Praxis"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Tekil ve çoğul formu aynıdır."
+  },
+  {
+    "german": "Sprechzimmer",
+    "article": "das",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Doktor muayene odası", "en": "consultation / examination room", "context": "U9 / Muayenehane" }
+    ],
+    "noun": { "plural": "die Sprechzimmer", "genitiv": "des Sprechzimmers" },
+    "examples": [
+      { "de": "Kommt bitte herein ins Sprechzimmer, Frau Doktor wartet schon.", "tr": "Lütfen muayene odasına gelin, doktor hanım bekliyor." },
+      { "de": "Im Sprechzimmer steht ein kleiner Tisch mit Malstiften bereit.", "tr": "Muayene odasında boya kalemlerinin bulunduğu küçük bir masa hazır duruyor." }
+    ],
+    "synonyms": ["Untersuchungszimmer"],
+    "antonyms": ["Wartezimmer"],
+    "related": ["Wartezimmer", "Kinderarzt", "Untersuchungsliege"],
+    "tags": ["u9", "kinderarzt", "medizin"],
+    "notes": "Tekil ve çoğul formu aynıdır."
+  },
+  {
+    "german": "Waage",
+    "article": "die",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Tartı, terazi", "en": "scale", "context": "U9 / Ölçüm" }
+    ],
+    "noun": { "plural": "die Waagen", "genitiv": "der Waage" },
+    "examples": [
+      { "de": "Steig bitte ohne Schuhe auf die Waage und bleib kurz still stehen.", "tr": "Lütfen ayakkabısız tartıya çık ve kısaca kıpırdamadan dur." },
+      { "de": "Die digitale Waage zeigt zwanzig Kilogramm an.", "tr": "Dijital tartı yirmi kilogram gösteriyor." }
+    ],
+    "synonyms": ["Personenwaage"],
+    "antonyms": [],
+    "related": ["wiegen", "Gewicht", "Körpergröße"],
+    "tags": ["u9", "kinderarzt", "messung"],
+    "notes": "Fiil 'wiegen', isim 'die Waage' şeklinde yazılır (çift a ile!)."
+  },
+  {
+    "german": "Brille",
+    "article": "die",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Gözlük", "en": "glasses, eyeglasses", "context": "U9 / Görme" }
+    ],
+    "noun": { "plural": "die Brillen", "genitiv": "der Brille" },
+    "examples": [
+      { "de": "Wenn beim Sehtest etwas auffällt, schaut ein Augenarzt nach einer Brille.", "tr": "Görme testinde bir durum fark edilirse göz doktoru gözlük gerekip gerekmediğine bakar." },
+      { "de": "Mit der richtigen Brille sieht das Kind an der Tafel alles scharf.", "tr": "Doğru gözlükle çocuk tahtadaki her şeyi net görür." }
+    ],
+    "synonyms": ["Sehhilfe"],
+    "antonyms": [],
+    "related": ["Sehtest", "Augenarzt", "Auge"],
+    "tags": ["u9", "kinderarzt", "sinne"],
+    "notes": "Türkçeden farklı olarak tekil kullanılır ('eine Brille' = bir gözlük)."
+  },
+  {
+    "german": "Augenarzt",
+    "article": "der",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Göz doktoru", "en": "ophthalmologist, eye doctor", "context": "U9 / Yönlendirme" }
+    ],
+    "noun": { "plural": "die Augenärzte", "genitiv": "des Augenarztes" },
+    "examples": [
+      { "de": "Bei einer leichten Sehschwäche erhalten Sie eine Überweisung zum Augenarzt.", "tr": "Hafif bir görme zayıflığında göz doktoruna sevk belgesi alırsınız." },
+      { "de": "Der Augenarzt untersucht die Augen mit speziellen Geräten genauer.", "tr": "Göz doktoru gözleri özel cihazlarla daha ayrıntılı inceler." }
+    ],
+    "synonyms": ["Ophthalmologe"],
+    "antonyms": [],
+    "related": ["Sehtest", "Brille", "Überweisung"],
+    "tags": ["u9", "kinderarzt", "beruf"],
+    "notes": "Çoğulu: die Augenärzte. Dişili: die Augenärztin."
+  },
+  {
+    "german": "Überweisung",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Uzman doktora sevk belgesi", "en": "medical referral", "context": "U9 / Belge" }
+    ],
+    "noun": { "plural": "die Überweisungen", "genitiv": "der Überweisung" },
+    "examples": [
+      { "de": "Ich stelle Ihnen vorsichtshalber eine Überweisung zum HNO-Arzt aus.", "tr": "Önlem olarak size KBB doktoruna bir sevk belgesi düzenliyorum." },
+      { "de": "Mit der Überweisung können Sie direkt einen Termin beim Facharzt machen.", "tr": "Sevk belgesiyle doğrudan uzman doktordan randevu alabilirsiniz." }
+    ],
+    "synonyms": ["Überweisungsschein"],
+    "antonyms": [],
+    "related": ["Augenarzt", "Kinderarzt", "Facharzt"],
+    "tags": ["u9", "kinderarzt", "dokumente"],
+    "notes": "Bankacılıkta 'havale/EFT', sağlıkta ise 'uzman hekime sevk' anlamına gelir."
+  },
+  {
+    "german": "Sprachförderung",
+    "article": "die",
+    "type": "noun",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Dil gelişimi desteği", "en": "language support / promotion", "context": "U9 / Eğitim" }
+    ],
+    "noun": { "genitiv": "der Sprachförderung", "noPlural": true },
+    "examples": [
+      { "de": "Im letzten Kita-Jahr gibt es oft eine gezielte Sprachförderung vor der Schule.", "tr": "Son anaokulu yılında okul öncesi genellikle hedefli bir dil desteği verilir." },
+      { "de": "Mehrsprachige Kinder profitieren besonders von spielerischer Sprachförderung.", "tr": "Çok dilli çocuklar oyun yoluyla dil desteğinden özellikle yararlanır." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Logopädie", "Förderbedarf", "Wortschatz"],
+    "tags": ["u9", "kinderarzt", "sprache"],
+    "notes": "Almanya'da anaokullarında okul öncesi dil desteği yaygın olarak sunulur."
+  },
+  {
+    "german": "Geduld",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Sabır", "en": "patience", "context": "U9 / Ebeveyn" }
+    ],
+    "noun": { "genitiv": "der Geduld", "noPlural": true },
+    "examples": [
+      { "de": "Mit etwas Geduld und Ruhe lösen Kinder die Aufgaben am besten.", "tr": "Biraz sabır ve sakinlikle çocuklar görevleri en iyi şekilde çözer." },
+      { "de": "Die Kinderärztin nimmt sich viel Zeit und Geduld für kleine Patienten.", "tr": "Çocuk doktoru küçük hastalar için çok zaman ve sabır ayırır." }
+    ],
+    "synonyms": ["Ausdauer"],
+    "antonyms": ["Ungeduld"],
+    "related": ["geduldig", "beruhigen", "abwarten"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Çoğulu yoktur. Sıfat hali: geduldig (sabırlı)."
+  },
+  {
+    "german": "Alltag",
+    "article": "der",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Günlük yaşam, gündelik hayat", "en": "everyday life", "context": "U9 / Ebeveyn" }
+    ],
+    "noun": { "genitiv": "des Alltags", "noPlural": true },
+    "examples": [
+      { "de": "Wie klappt der Alltag mit Aufstehen, Anziehen und Zähneputzen?", "tr": "Kalkma, giyinme ve diş fırçalamayla günlük yaşam nasıl gidiyor?" },
+      { "de": "Wenn ein Kind in der Praxis schweigt, zählt die Einschätzung aus dem Alltag.", "tr": "Bir çocuk muayenehanede susarsa günlük yaşamdaki gözlem geçerli olur." }
+    ],
+    "synonyms": ["Tagesablauf"],
+    "antonyms": [],
+    "related": ["Selbstständigkeit", "Elterngespräch", "Medienkonsum"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Genellikle tekil kullanılır."
+  },
+  {
+    "german": "Zahnarzt",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Diş hekimi", "en": "dentist", "context": "U9 / Sağlık" }
+    ],
+    "noun": { "plural": "die Zahnärzte", "genitiv": "des Zahnarztes" },
+    "examples": [
+      { "de": "Die Kinderärztin erinnert bei der U9 an den regelmäßigen Besuch beim Zahnarzt.", "tr": "Çocuk doktoru U9'da düzenli diş hekimi ziyaretini hatırlatır." },
+      { "de": "Alle sechs Monate gehen wir zur Vorsorge zum Zahnarzt.", "tr": "Her altı ayda bir kontrol için diş hekimine gidiyoruz." }
+    ],
+    "synonyms": ["Dentist"],
+    "antonyms": [],
+    "related": ["Zahnkontrolle", "Milchzahn", "Vorsorge"],
+    "tags": ["u9", "kinderarzt", "beruf"],
+    "notes": "Çoğulu: die Zahnärzte. Dişili: die Zahnärztin."
+  },
+  {
+    "german": "Herz",
+    "article": "das",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Kalp", "en": "heart", "context": "U9 / Anatomi" }
+    ],
+    "noun": { "plural": "die Herzen", "genitiv": "des Herzens" },
+    "examples": [
+      { "de": "Hör mal, dein Herz schlägt ganz ruhig und kräftig.", "tr": "Dinle bakalım, kalbin çok sakin ve güçlü atıyor." },
+      { "de": "Der Arzt hört beim Abhören genau auf die Herztöne.", "tr": "Doktor dinlerken kalp seslerine dikkatle kulak verir." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["abhören", "Stethoskop", "Lunge"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Düzensiz isim çekimi: das Herz – des Herzens – dem Herzen – das Herz."
+  },
+  {
+    "german": "Lunge",
+    "article": "die",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Akciğer", "en": "lung", "context": "U9 / Anatomi" }
+    ],
+    "noun": { "plural": "die Lungen", "genitiv": "der Lunge" },
+    "examples": [
+      { "de": "Bitte tief einatmen, damit ich deine Lunge frei hören kann.", "tr": "Akciğerini rahatça duyabilmem için lütfen derin nefes al." },
+      { "de": "Die Lunge ist völlig frei von Nebengeräuschen.", "tr": "Akciğerde hiçbir ek ses yok (tamamen temiz)." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["tief einatmen", "abhören", "Stethoskop"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Tıpta genellikle tekil 'die Lunge' şeklinde kullanılır."
+  },
+  {
+    "german": "Bauch",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Karın", "en": "belly, abdomen", "context": "U9 / Anatomi" }
+    ],
+    "noun": { "plural": "die Bäuche", "genitiv": "des Bauchs" },
+    "examples": [
+      { "de": "Leg dich kurz auf die Liege, dann taste ich deinen Bauch ab.", "tr": "Kısaca sedyeye uzan, o zaman karnını elle muayene edeyim." },
+      { "de": "Der Bauch ist schön weich und nicht druckempfindlich.", "tr": "Karın güzelce yumuşak ve basınca hassas değil." }
+    ],
+    "synonyms": ["Unterleib"],
+    "antonyms": ["Rücken"],
+    "related": ["abtasten", "unauffällig", "Untersuchungsliege"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Çoğulda Umlaut alır: die Bäuche."
+  },
+  {
+    "german": "Rücken",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Sırt", "en": "back", "context": "U9 / Anatomi" }
+    ],
+    "noun": { "plural": "die Rücken", "genitiv": "des Rückens" },
+    "examples": [
+      { "de": "Jetzt höre ich dich auch noch von hinten am Rücken ab.", "tr": "Şimdi seni arkadan sırtından da dinliyorum." },
+      { "de": "Der Arzt prüft am Rücken, ob beide Schultern gleich hoch sind.", "tr": "Doktor sırtta her iki omzun aynı yükseklikte olup olmadığını kontrol eder." }
+    ],
+    "synonyms": [],
+    "antonyms": ["Bauch"],
+    "related": ["Wirbelsäule", "Körperhaltung", "abhören"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Tekil ve çoğul formu aynıdır."
+  },
+  {
+    "german": "Ohr",
+    "article": "das",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Kulak", "en": "ear", "context": "U9 / Anatomi" }
+    ],
+    "noun": { "plural": "die Ohren", "genitiv": "des Ohrs" },
+    "examples": [
+      { "de": "Zuerst schauen wir mit einer kleinen Lampe ins linke und rechte Ohr.", "tr": "Önce küçük bir ışıkla sol ve sağ kulağa bakıyoruz." },
+      { "de": "Beide Ohren sehen gesund aus und das Trommelfell ist frei.", "tr": "İki kulak da sağlıklı görünüyor ve kulak zarı temiz." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Hörtest", "Flüstertest", "Kopfhörer"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Çoğulu '-en' alır: die Ohren."
+  },
+  {
+    "german": "Auge",
+    "article": "das",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Göz", "en": "eye", "context": "U9 / Anatomi" }
+    ],
+    "noun": { "plural": "die Augen", "genitiv": "des Auges" },
+    "examples": [
+      { "de": "Deck bitte zuerst dein rechtes Auge ab und schau mit dem linken.", "tr": "Lütfen önce sağ gözünü kapat ve sol gözünle bak." },
+      { "de": "Beide Augen arbeiten beim räumlichen Sehen gut zusammen.", "tr": "İki göz de üç boyutlu görmede iyi birlikte çalışıyor." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Sehtest", "zuhalten", "Augenarzt"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Çoğulu: die Augen."
+  },
+  {
+    "german": "Name",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Ad, isim", "en": "name", "context": "U9 / Tanışma" }
+    ],
+    "noun": { "plural": "die Namen", "genitiv": "des Namens", "nDeclension": true },
+    "examples": [
+      { "de": "Wie ist dein vollständiger Name – Vorname und Nachname?", "tr": "Tam adın nedir – adın ve soyadın?" },
+      { "de": "Kannst du deinen eigenen Namen vielleicht schon schreiben?", "tr": "Kendi adını belki şimdiden yazabiliyor musun?" }
+    ],
+    "synonyms": ["Vorname", "Nachname"],
+    "antonyms": [],
+    "related": ["Geburtstag", "Adresse", "vollständig"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "N-Deklination grubundadır: der Name – des Namens – dem Namen – den Namen."
+  },
+  {
+    "german": "Alter",
+    "article": "das",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Yaş", "en": "age", "context": "U9 / Tanışma" }
+    ],
+    "noun": { "genitiv": "des Alters", "noPlural": true },
+    "examples": [
+      { "de": "In diesem Alter werden Kinder immer neugieriger auf die Schule.", "tr": "Bu yaşta çocuklar okula karşı giderek daha meraklı olur." },
+      { "de": "Die U9 findet im Alter von etwa fünf Jahren statt.", "tr": "U9 yaklaşık beş yaş döneminde yapılır." }
+    ],
+    "synonyms": ["Lebensalter"],
+    "antonyms": [],
+    "related": ["Geburtstag", "altersgerecht", "Vorschulkind"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "'Im Alter von 5 Jahren' (5 yaşında) kalıbı çok sık kullanılır."
+  },
+  {
+    "german": "Farbe",
+    "article": "die",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Renk", "en": "color", "context": "U9 / Bilişsel" }
+    ],
+    "noun": { "plural": "die Farben", "genitiv": "der Farbe" },
+    "examples": [
+      { "de": "Welche Farbe hat mein Kugelschreiber?", "tr": "Benim tükenmez kalemim hangi renk?" },
+      { "de": "Bei der U9 werden alle bekannten Farben kurz abgefragt.", "tr": "U9'da bilinen tüm renkler kısaca sorulur." }
+    ],
+    "synonyms": ["Farbton"],
+    "antonyms": [],
+    "related": ["Grundfarbe", "Buntstift", "benennen"],
+    "tags": ["u9", "kinderarzt", "kognition"],
+    "notes": "'Welche Farbe hat...?' sorusuna yanıt verebilmek beklenir."
+  },
+  {
+    "german": "Zahl",
+    "article": "die",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Sayı, rakam", "en": "number", "context": "U9 / Matematik" }
+    ],
+    "noun": { "plural": "die Zahlen", "genitiv": "der Zahl" },
+    "examples": [
+      { "de": "Welche Zahlen erkennst du schon auf der Karte?", "tr": "Karttaki hangi sayıları şimdiden tanıyorsun?" },
+      { "de": "Die Kinder zählen bis zehn und zeigen dabei auf jede Zahl.", "tr": "Çocuklar ona kadar sayar ve bu sırada her sayıyı işaret eder." }
+    ],
+    "synonyms": ["Ziffer"],
+    "antonyms": [],
+    "related": ["zählen", "Menge", "Bauklotz"],
+    "tags": ["u9", "kinderarzt", "kognition"],
+    "notes": "5 yaşında 10'a kadar sayma ve temel rakam/miktar algısı kontrol edilir."
+  },
+  {
+    "german": "Form",
+    "article": "die",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Şekil, biçim", "en": "shape, form", "context": "U9 / Şekiller" }
+    ],
+    "noun": { "plural": "die Formen", "genitiv": "der Form" },
+    "examples": [
+      { "de": "Welche Form hat dieses Fenster – ist es ein Kreis oder ein Quadrat?", "tr": "Bu pencerenin şekli nedir – daire mi yoksa kare mi?" },
+      { "de": "Wir zeichnen heute drei geometrische Formen nach.", "tr": "Bugün üç geometrik şekli bakarak çiziyoruz." }
+    ],
+    "synonyms": ["Gestalt", "Figur"],
+    "antonyms": [],
+    "related": ["Kreis", "Quadrat", "Dreieck"],
+    "tags": ["u9", "kinderarzt", "formen"],
+    "notes": "Geometrik şekiller (Kreis, Quadrat, Dreieck) için genel isimdir."
+  },
+  {
+    "german": "Stift",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Kalem", "en": "pen, pencil", "context": "U9 / Çizim" }
+    ],
+    "noun": { "plural": "die Stifte", "genitiv": "des Stifts" },
+    "examples": [
+      { "de": "Such dir einen Stift aus und mal ein Haus auf das Blatt.", "tr": "Kendine bir kalem seç ve kağıda bir ev çiz." },
+      { "de": "Wie hält dein Kind den Stift beim Malen zu Hause?", "tr": "Çocuğun evde resim yaparken kalemi nasıl tutuyor?" }
+    ],
+    "synonyms": ["Bleistift", "Buntstift"],
+    "antonyms": [],
+    "related": ["Buntstift", "Dreipunktgriff", "nachmalen"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Çocuklarla konuşurken kalemlerin genel adı olarak 'Stift' kullanılır."
+  },
+  {
+    "german": "Schuh",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Ayakkabı", "en": "shoe", "context": "U9 / Günlük Beceri" }
+    ],
+    "noun": { "plural": "die Schuhe", "genitiv": "des Schuhs" },
+    "examples": [
+      { "de": "Zieh bitte deine Schuhe aus, bevor du auf die Waage steigst.", "tr": "Tartıya çıkmadan önce lütfen ayakkabılarını çıkar." },
+      { "de": "Mit fünf Jahren kann sie ihre Schuhe schon selbst anziehen.", "tr": "Beş yaşında ayakkabılarını şimdiden kendi giyebiliyor." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["die Schuhe binden", "Schleife", "ausziehen"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Çoğulda sıkça 'die Schuhe' şeklinde geçer."
+  },
+  {
+    "german": "Schritt",
+    "article": "der",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Adım", "en": "step", "context": "U9 / Motorik" }
+    ],
+    "noun": { "plural": "die Schritte", "genitiv": "des Schritts" },
+    "examples": [
+      { "de": "Mach bitte fünf kleine Schritte rückwärts auf dieser Linie.", "tr": "Lütfen bu çizgi üzerinde beş küçük adım geri geri yürü." },
+      { "de": "Bei jedem Schritt berührt die Ferse die Fußspitze.", "tr": "Her adımda topuk ayak ucuna değer." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Wechselschritt", "rückwärts gehen", "Linie"],
+    "tags": ["u9", "kinderarzt", "motorik"],
+    "notes": "'Schritt für Schritt' (adım adım) kalıbında artikelsiz kullanılır."
+  },
+  {
+    "german": "Bein",
+    "article": "das",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Bacak", "en": "leg", "context": "U9 / Motorik" }
+    ],
+    "noun": { "plural": "die Beine", "genitiv": "des Beins" },
+    "examples": [
+      { "de": "Stell dich mal kurz auf ein Bein wie ein Flamingo!", "tr": "Bir flamingo gibi kısaca tek bacak üzerinde dur bakalım!" },
+      { "de": "Kannst du auch auf dem anderen Bein genauso gut stehen?", "tr": "Diğer bacağının üzerinde de aynı derecede iyi durabiliyor musun?" }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["auf einem Bein hüpfen", "Einbeinstand", "Gleichgewicht"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Çoğulu: die Beine. Çocukları eğlendirmek için doktorlar sıkça 'wie ein Flamingo' benzetmesini kullanır."
+  },
+  {
+    "german": "Hand",
+    "article": "die",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "El", "en": "hand", "context": "U9 / Motorik & Test" }
+    ],
+    "noun": { "plural": "die Hände", "genitiv": "der Hand" },
+    "examples": [
+      { "de": "Heb die Hand, sobald du einen leisen Ton im Kopfhörer hörst.", "tr": "Kulaklıkta hafif bir ses duyar duymaz elini kaldır." },
+      { "de": "Mit welcher Hand malst du am liebsten – rechts oder links?", "tr": "En çok hangi elinle resim yapmayı seversin – sağ mı sol mu?" }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["zuhalten", "fangen", "Hand-Auge-Koordination"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Çoğulda Umlaut alır: die Hände. Sağ/sol el baskınlığı (Händigkeit) U9'da not edilir."
+  },
+  {
+    "german": "Bild",
+    "article": "das",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Resim, görsel", "en": "picture, image", "context": "U9 / Dil Testi" }
+    ],
+    "noun": { "plural": "die Bilder", "genitiv": "des Bildes" },
+    "examples": [
+      { "de": "Was passiert auf diesem Bild zuerst und was danach?", "tr": "Bu resimde önce ne oluyor ve sonrasında ne oluyor?" },
+      { "de": "Auf dem zweiten Bild freut sich das kleine Mädchen über sein Geschenk.", "tr": "İkinci resimde küçük kız hediyesine seviniyor." }
+    ],
+    "synonyms": ["Abbildung"],
+    "antonyms": [],
+    "related": ["Bilderbuch", "Geschichte", "Reihenfolge"],
+    "tags": ["u9", "kinderarzt", "sprache"],
+    "notes": "Çoğulu: die Bilder."
+  },
+  {
+    "german": "Wort",
+    "article": "das",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Kelime, sözcük", "en": "word", "context": "U9 / Dil & İşitme" }
+    ],
+    "noun": { "plural": "die Wörter", "genitiv": "des Wortes" },
+    "examples": [
+      { "de": "Sprich bitte jedes geflüsterte Wort deutlich nach.", "tr": "Lütfen fısıldanan her kelimeyi net bir şekilde tekrar et." },
+      { "de": "Welche Wörter fallen dir ein, die mit 'B' anfangen?", "tr": "'B' harfiyle başlayan hangi kelimeler aklına geliyor?" }
+    ],
+    "synonyms": ["Begriff"],
+    "antonyms": [],
+    "related": ["nachsprechen", "Wortschatz", "Flüstertest"],
+    "tags": ["u9", "kinderarzt", "sprache"],
+    "notes": "Tek tek kelimeler için çoğulu 'die Wörter', bağlantılı sözler için 'die Worte' kullanılır."
+  },
+  {
+    "german": "Satz",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Cümle", "en": "sentence", "context": "U9 / Dil Testi" }
+    ],
+    "noun": { "plural": "die Sätze", "genitiv": "des Satzes" },
+    "examples": [
+      { "de": "Antworte mir bitte in einem ganzen Satz!", "tr": "Lütfen bana tam bir cümleyle cevap ver!" },
+      { "de": "Ihre Tochter bildet schon lange und fehlerfreie Sätze.", "tr": "Kızınız şimdiden uzun ve hatasız cümleler kuruyor." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Satzbau", "vollständig", "Sprachtest"],
+    "tags": ["u9", "kinderarzt", "sprache"],
+    "notes": "Çoğulda Umlaut alır: die Sätze."
+  },
+  {
+    "german": "erzählen",
+    "article": null,
+    "type": "verb",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Anlatmak", "en": "to tell, to narrate", "context": "U9 / Dil Testi" }
+    ],
+    "verb": { "praesens3": "erzählt", "praeteritum": "erzählte", "partizip2": "erzählt", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Erzähl mal, was du gestern Schönes im Kindergarten erlebt hast!", "tr": "Anlat bakalım, dün anaokulunda güzel neler yaşadın!" },
+      { "de": "Die Kinder erzählen begeistert von ihrem letzten Ausflug.", "tr": "Çocuklar son gezilerini heyecanla anlatıyor." }
+    ],
+    "synonyms": ["berichten"],
+    "antonyms": ["schweigen"],
+    "related": ["nacherzählen", "Geschichte", "Bilderbuch"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılmaz fiil (er- öneki nedeniyle Partizip II'de ge- almaz: hat erzählt)."
+  },
+  {
+    "german": "malen",
+    "article": null,
+    "type": "verb",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Resim çizmek, boyamak", "en": "to draw, to paint", "context": "U9 / İnce Motorik" }
+    ],
+    "verb": { "praesens3": "malt", "praeteritum": "malte", "partizip2": "gemalt", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Mal mir hier bitte einen kleinen Baum oder ein Haus.", "tr": "Bana buraya lütfen küçük bir ağaç ya da bir ev çiz." },
+      { "de": "Er malt besonders gern Dinosaurier mit bunten Stiften.", "tr": "Renkli kalemlerle özellikle dinozor çizmeyi seviyor." }
+    ],
+    "synonyms": ["zeichnen"],
+    "antonyms": [],
+    "related": ["nachmalen", "Buntstift", "Strichmännchen"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Çocuk dilinde kalemle resim yapma için 'zeichnen' yerine çok yaygın olarak 'malen' kullanılır."
+  },
+  {
+    "german": "zeichnen",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Çizmek (şekil, kalemle çizim)", "en": "to draw, to sketch", "context": "U9 / İnce Motorik" }
+    ],
+    "verb": { "praesens3": "zeichnet", "praeteritum": "zeichnete", "partizip2": "gezeichnet", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Kannst du einen Kreis, ein Quadrat und ein Dreieck zeichnen?", "tr": "Bir daire, bir kare ve bir üçgen çizebilir misin?" },
+      { "de": "Sie zeichnet schon sehr saubere Linien mit dem Bleistift.", "tr": "Kurşun kalemle şimdiden çok temiz çizgiler çiziyor." }
+    ],
+    "synonyms": ["malen"],
+    "antonyms": [],
+    "related": ["abzeichnen", "Kreis", "Dreieck"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzenli fiil. Geometrik şekiller için genellikle 'zeichnen' tercih edilir."
+  },
+  {
+    "german": "schneiden",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Kesmek (makasla)", "en": "to cut", "context": "U9 / İnce Motorik" }
+    ],
+    "verb": { "praesens3": "schneidet", "praeteritum": "schnitt", "partizip2": "geschnitten", "auxiliary": "haben", "irregular": true },
+    "examples": [
+      { "de": "Wir schneiden jetzt gemeinsam entlang der schwarzen Linie.", "tr": "Şimdi birlikte siyah çizgi boyunca kesiyoruz." },
+      { "de": "Mit der Kinderschere schneidet sie schon sehr sicher.", "tr": "Çocuk makasıyla şimdiden çok güvenli kesiyor." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["ausschneiden", "Kinderschere", "entlang der Linie schneiden"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzensiz fiil: schneidet – schnitt – hat geschnitten."
+  },
+  {
+    "german": "bauen",
+    "article": null,
+    "type": "verb",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "İnşa etmek, bloklarla yapmak", "en": "to build", "context": "U9 / Oyun & Motorik" }
+    ],
+    "verb": { "praesens3": "baut", "praeteritum": "baute", "partizip2": "gebaut", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Bau bitte einen kleinen Turm aus diesen fünf Holzklötzen.", "tr": "Lütfen bu beş tahta bloktan küçük bir kule yap." },
+      { "de": "Die Kinder haben im Wartezimmer eine lange Eisenbahn gebaut.", "tr": "Çocuklar bekleme odasında uzun bir tren yolu yaptılar." }
+    ],
+    "synonyms": ["errichten"],
+    "antonyms": [],
+    "related": ["nachbauen", "Bauklotz", "Turm"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzenli fiil."
+  },
+  {
+    "german": "erkennen",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Tanımak, ayırt etmek, seçmek", "en": "to recognize, to identify", "context": "U9 / Görme & Bilişsel" }
+    ],
+    "verb": { "praesens3": "erkennt", "praeteritum": "erkannte", "partizip2": "erkannt", "auxiliary": "haben", "irregular": true },
+    "examples": [
+      { "de": "Welches Bild kannst du in der kleinsten Reihe noch erkennen?", "tr": "En küçük sıradaki hangi resmi hâlâ seçebiliyorsun?" },
+      { "de": "Auf einen Blick erkennt er drei rote Steine.", "tr": "Bir bakışta üç kırmızı taşı tanıyor." }
+    ],
+    "synonyms": ["wiedererkennen"],
+    "antonyms": ["verwechseln"],
+    "related": ["Sehtest", "Grundfarbe", "Menge"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılmaz düzensiz fiil: erkennt – erkannte – hat erkannt."
+  },
+  {
+    "german": "verstehen",
+    "article": null,
+    "type": "verb",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Anlamak", "en": "to understand", "context": "U9 / İletişim" }
+    ],
+    "verb": { "praesens3": "versteht", "praeteritum": "verstand", "partizip2": "verstanden", "auxiliary": "haben", "irregular": true },
+    "examples": [
+      { "de": "Hast du verstanden, wie das Spiel funktioniert?", "tr": "Oyunun nasıl işlediğini anladın mı?" },
+      { "de": "Bei der U9 prüft man auch, ob das Kind mehrteilige Aufträge versteht.", "tr": "U9'da çocuğun çok aşamalı yönergeleri anlayıp anlamadığı da kontrol edilir." }
+    ],
+    "synonyms": ["begreifen"],
+    "antonyms": ["missverstehen"],
+    "related": ["Spielregel", "Sprachtest", "nachsprechen"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılmaz düzensiz fiil: versteht – verstand – hat verstanden."
+  },
+  {
+    "german": "antworten",
+    "article": null,
+    "type": "verb",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Cevap vermek, yanıtlamak", "en": "to answer", "context": "U9 / İletişim" }
+    ],
+    "verb": { "praesens3": "antwortet", "praeteritum": "antwortete", "partizip2": "geantwortet", "auxiliary": "haben", "preposition": "auf", "prepCase": "Akkusativ" },
+    "examples": [
+      { "de": "Wenn ein Kind schüchtern ist und nicht antwortet, ist das völlig normal.", "tr": "Bir çocuk utangaçsa ve cevap vermezse bu tamamen normaldir." },
+      { "de": "Sie antwortet sehr höflich auf alle Fragen der Kinderärztin.", "tr": "Çocuk doktorunun tüm sorularına çok nazikçe cevap veriyor." }
+    ],
+    "synonyms": ["erwidern"],
+    "antonyms": ["fragen"],
+    "related": ["Satz", "schüchtern", "Sprachtest"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzenli fiil. Bir kişiye cevap vermek Dativ ('mir antworten'), bir soruya cevap vermek 'auf + Akkusativ' alır."
+  },
+  {
+    "german": "halten",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Tutmak (kalemi, dengeyi)", "en": "to hold, to keep", "context": "U9 / Motorik" }
+    ],
+    "verb": { "praesens3": "hält", "praeteritum": "hielt", "partizip2": "gehalten", "auxiliary": "haben", "irregular": true },
+    "examples": [
+      { "de": "Halte den Stift locker zwischen Daumen und Zeigefinger.", "tr": "Kalemi başparmağın ve işaret parmağın arasında rahatça tut." },
+      { "de": "Sie hält das Gleichgewicht zehn Sekunden lang ganz ruhig.", "tr": "Dengesini on saniye boyunca çok sakin bir şekilde tutuyor." }
+    ],
+    "synonyms": ["festhalten"],
+    "antonyms": ["loslassen"],
+    "related": ["Dreipunktgriff", "Gleichgewicht", "Einbeinstand"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzensiz fiil (a -> ä): du hältst, er hält, hielt, hat gehalten."
+  },
+  {
+    "german": "steigen",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Çıkmak (tartıya, merdivene)", "en": "to step onto, to climb", "context": "U9 / Ölçüm & Motorik" }
+    ],
+    "verb": { "praesens3": "steigt", "praeteritum": "stieg", "partizip2": "gestiegen", "auxiliary": "sein", "irregular": true },
+    "examples": [
+      { "de": "Steig bitte ohne Schuhe auf die Waage.", "tr": "Lütfen ayakkabısız tartıya çık." },
+      { "de": "Das Kind ist ohne Hilfe die Treppe hinaufgestiegen.", "tr": "Çocuk yardımsız merdivenden yukarı çıktı." }
+    ],
+    "synonyms": ["klettern"],
+    "antonyms": ["absteigen"],
+    "related": ["Waage", "Treppe", "Wechselschritt"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Hareket bildirdiği için 'sein' ile çekilir (ist gestiegen)."
+  },
+  {
+    "german": "schlafen",
+    "article": null,
+    "type": "verb",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Uyumak", "en": "to sleep", "context": "U9 / Ebeveyn Sorusu" }
+    ],
+    "verb": { "praesens3": "schläft", "praeteritum": "schlief", "partizip2": "geschlafen", "auxiliary": "haben", "irregular": true },
+    "examples": [
+      { "de": "Schläft Ihr Kind nachts durch und wie viele Stunden schläft es?", "tr": "Çocuğunuz gece kesintisiz uyuyor mu ve kaç saat uyuyor?" },
+      { "de": "Nach einem Tag voller Bewegung schlafen Kinder meistens sehr gut.", "tr": "Hareket dolu bir günün ardından çocuklar genellikle çok iyi uyur." }
+    ],
+    "synonyms": ["ruhen"],
+    "antonyms": ["aufwachen"],
+    "related": ["Schlaf", "Elterngespräch", "Alltag"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzensiz fiil (a -> ä): schläft, schlief, hat geschlafen."
+  },
+  {
+    "german": "impfen",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Aşı yapmak, aşılamak", "en": "to vaccinate", "context": "U9 / Aşı" }
+    ],
+    "verb": { "praesens3": "impft", "praeteritum": "impfte", "partizip2": "geimpft", "auxiliary": "haben", "preposition": "gegen", "prepCase": "Akkusativ" },
+    "examples": [
+      { "de": "Falls eine Impfung fehlt, können wir heute direkt gegen Tetanus impfen.", "tr": "Bir aşı eksikse bugün doğrudan tetanoza karşı aşı yapabiliriz." },
+      { "de": "Wurden alle Kinder vor dem Schuleintritt gegen Masern geimpft?", "tr": "Tüm çocuklar okula başlamadan önce kızamığa karşı aşılandı mı?" }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Impfpass", "Masernimpfung", "Auffrischimpfung"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Düzenli fiil. Hangi hastalığa karşı olduğu 'gegen + Akkusativ' ile belirtilir."
+  },
+  {
+    "german": "untersuchen",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Muayene etmek, incelemek", "en": "to examine", "context": "U9 / Muayene" }
+    ],
+    "verb": { "praesens3": "untersucht", "praeteritum": "untersuchte", "partizip2": "untersucht", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Bei der U9 untersucht die Kinderärztin den ganzen Körper von Kopf bis Fuß.", "tr": "U9'da çocuk doktoru tüm vücudu baştan ayağa muayene eder." },
+      { "de": "Wir untersuchen zuerst die Ohren und den Hals.", "tr": "Önce kulakları ve boğazı muayene ediyoruz." }
+    ],
+    "synonyms": ["kontrollieren", "checken"],
+    "antonyms": [],
+    "related": ["Vorsorgeuntersuchung", "Kinderarzt", "abhören"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılmaz fiil (unter- burada ayrılmazdır, ge- almaz: untersucht)."
+  },
+  {
+    "german": "empfehlen",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Tavsiye etmek, önermek", "en": "to recommend", "context": "U9 / Danışmanlık" }
+    ],
+    "verb": { "praesens3": "empfiehlt", "praeteritum": "empfahl", "partizip2": "empfohlen", "auxiliary": "haben", "irregular": true },
+    "examples": [
+      { "de": "Was empfehlen Sie uns zur Vorbereitung auf die Grundschule?", "tr": "İlkokula hazırlık için bize ne tavsiye edersiniz?" },
+      { "de": "Der Arzt empfiehlt viel Vorlesen und tägliche Bewegung.", "tr": "Doktor bol bol sesli kitap okumayı ve günlük hareketi tavsiye ediyor." }
+    ],
+    "synonyms": ["raten"],
+    "antonyms": ["abraten"],
+    "related": ["Elterngespräch", "Förderbedarf", "Ernährung"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılmaz ve düzensiz fiil (e -> ie): empfiehlt – empfahl – hat empfohlen."
+  },
+  {
+    "german": "aufgeregt",
+    "article": null,
+    "type": "adjective",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Heyecanlı, telaşlı, gergin", "en": "excited, nervous", "context": "U9 / Duygu" }
+    ],
+    "adjective": { "komparativ": "aufgeregter", "superlativ": "am aufgeregtesten" },
+    "examples": [
+      { "de": "Bist du vor der Untersuchung ein bisschen aufgeregt?", "tr": "Muayeneden önce biraz heyecanlı mısın?" },
+      { "de": "Viele Kinder sind erst aufgeregt, entspannen sich beim Spielen aber schnell.", "tr": "Birçok çocuk önce gergin olur ama oynarken çabucak rahatlar." }
+    ],
+    "synonyms": ["nervös", "gespannt"],
+    "antonyms": ["ruhig", "entspannt"],
+    "related": ["schüchtern", "beruhigen", "stolz"],
+    "tags": ["u9", "kinderarzt", "adjektiv"],
+    "notes": "Olumlu heyecan için de olumsuz gerginlik için de kullanılabilir."
+  },
+  {
+    "german": "stolz",
+    "article": null,
+    "type": "adjective",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Gururlu", "en": "proud", "context": "U9 / Duygu" }
+    ],
+    "adjective": { "komparativ": "stolzer", "superlativ": "am stolzesten" },
+    "examples": [
+      { "de": "Du kannst wirklich stolz auf dich sein, du hast alles super gemacht!", "tr": "Kendinle gerçekten gurur duyabilirsin, her şeyi süper yaptın!" },
+      { "de": "Mit dem Aufkleber vom Arzt geht er stolz nach Hause.", "tr": "Doktordan aldığı çıkartmayla gururla eve gidiyor." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["loben", "Vorschulkind", "aufgeregt"],
+    "tags": ["u9", "kinderarzt", "adjektiv"],
+    "notes": "'stolz auf + Akkusativ' edatıyla kullanılır."
+  },
+  {
+    "german": "geduldig",
+    "article": null,
+    "type": "adjective",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Sabırlı", "en": "patient", "context": "U9 / Davranış" }
+    ],
+    "adjective": { "komparativ": "geduldiger", "superlativ": "am geduldigsten" },
+    "examples": [
+      { "de": "Das Kind wartet geduldig im Wartezimmer, bis sein Name aufgerufen wird.", "tr": "Çocuk adı çağrılana kadar bekleme odasında sabırla bekliyor." },
+      { "de": "Die Ärztin fragt geduldig nach und lässt dem Kind Zeit.", "tr": "Doktor sabırla soruyor ve çocuğa zaman tanıyor." }
+    ],
+    "synonyms": ["ruhig", "ausdauernd"],
+    "antonyms": ["ungeduldig"],
+    "related": ["Geduld", "abwarten", "Kinderärztin"],
+    "tags": ["u9", "kinderarzt", "adjektiv"],
+    "notes": "İsim hali: die Geduld."
+  },
+  {
+    "german": "Hals",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Boğaz, boyun", "en": "throat, neck", "context": "U9 / Anatomi" }
+    ],
+    "noun": { "plural": "die Hälse", "genitiv": "des Halses" },
+    "examples": [
+      { "de": "Mach bitte den Mund weit auf und sag 'Aaa', damit ich in den Hals schauen kann.", "tr": "Boğazına bakabilmem için lütfen ağzını iyice aç ve 'Aaa' de." },
+      { "de": "Der Hals sieht gar nicht gerötet aus.", "tr": "Boğaz hiç kızarmış görünmüyor." }
+    ],
+    "synonyms": ["Rachen"],
+    "antonyms": [],
+    "related": ["untersuchen", "Ohr", "Zahnkontrolle"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Çoğulda Umlaut alır: die Hälse."
+  },
+  {
+    "german": "Zahn",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Diş", "en": "tooth", "context": "U9 / Anatomi" }
+    ],
+    "noun": { "plural": "die Zähne", "genitiv": "des Zahns" },
+    "examples": [
+      { "de": "Zeig mir mal deine schönen weißen Zähne!", "tr": "Bana güzel beyaz dişlerini göster bakalım!" },
+      { "de": "Mit fünf Jahren wackelt manchmal schon der erste Zahn.", "tr": "Beş yaşında bazen ilk diş şimdiden sallanmaya başlar." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Zahnkontrolle", "Zahnarzt", "Mund"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Çoğulda Umlaut alır: die Zähne."
+  },
+  {
+    "german": "Reflex",
+    "article": "der",
+    "type": "noun",
+    "level": "B2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Refleks", "en": "reflex", "context": "U9 / Muayene" }
+    ],
+    "noun": { "plural": "die Reflexe", "genitiv": "des Reflexes" },
+    "examples": [
+      { "de": "Mit dem kleinen Hammer klopft der Arzt sanft aufs Knie und prüft den Reflex.", "tr": "Küçük çekiçle doktor dize hafifçe vurup refleksi kontrol ediyor." },
+      { "de": "Alle Reflexe an den Beinen sind seitengleich und normal.", "tr": "Bacaklardaki tüm refleksler iki tarafta eşit ve normal." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Knie", "untersuchen", "unauffällig"],
+    "tags": ["u9", "kinderarzt", "medizin"],
+    "notes": "Çocuklar için genellikle 'kızak/diz çekici oyunu' şeklinde eğlenceli sunulur."
+  },
+  {
+    "german": "Aufkleber",
+    "article": "der",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Çıkartma, sticker", "en": "sticker", "context": "U9 / Ödül" }
+    ],
+    "noun": { "plural": "die Aufkleber", "genitiv": "des Aufklebers" },
+    "examples": [
+      { "de": "Nach der U9 darfst du dir einen bunten Aufkleber aus der Schatzkiste aussuchen.", "tr": "U9'dan sonra hazine kutusundan renkli bir çıkartma seçebilirsin." },
+      { "de": "Ein kleiner Aufkleber ist für viele Kinder das schönste Dankeschön.", "tr": "Küçük bir çıkartma birçok çocuk için en güzel teşekkürdür." }
+    ],
+    "synonyms": ["Sticker"],
+    "antonyms": [],
+    "related": ["stolz", "loben", "Praxis"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Almanya'da çocuk doktoru muayenelerinin sonunda çocuklara ödül olarak verilen klasik sticker."
+  },
+  {
+    "german": "Krankheit",
+    "article": "die",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Hastalık", "en": "illness, disease", "context": "U9 / Sağlık" }
+    ],
+    "noun": { "plural": "die Krankheiten", "genitiv": "der Krankheit" },
+    "examples": [
+      { "de": "Schutzimpfungen bewahren Kinder vor schweren Krankheiten.", "tr": "Koruyucu aşılar çocukları ağır hastalıklardan korur." },
+      { "de": "Gab es im letzten Jahr besondere Krankheiten oder Allergien?", "tr": "Geçen yıl özel bir hastalık veya alerji oldu mu?" }
+    ],
+    "synonyms": ["Erkrankung"],
+    "antonyms": ["Gesundheit"],
+    "related": ["gesund", "Impfpass", "Masernimpfung"],
+    "tags": ["u9", "kinderarzt", "gesundheit"],
+    "notes": "Doktor ebeveyn görüşmesinde geçmiş hastalık ve alerjileri sorar."
+  },
+  {
+    "german": "Praxis",
+    "article": "die",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Muayenehane, klinik", "en": "medical practice, doctor's office", "context": "U9 / Yer" }
+    ],
+    "noun": { "plural": "die Praxen", "genitiv": "der Praxis" },
+    "examples": [
+      { "de": "In unserer Praxis planen wir für die U9 etwa vierzig Minuten ein.", "tr": "Muayenehanemizde U9 için yaklaşık kırk dakika ayırıyoruz." },
+      { "de": "Rufen Sie bitte rechtzeitig in der Praxis an, um den U9-Termin zu buchen.", "tr": "U9 randevusunu almak için lütfen zamanında muayenehaneyi arayın." }
+    ],
+    "synonyms": ["Arztpraxis"],
+    "antonyms": [],
+    "related": ["Kinderarzt", "Wartezimmer", "Sprechzimmer"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Çoğul biçimi düzensizdir: die Praxen."
+  },
+  {
+    "german": "Termin",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Randevu", "en": "appointment", "context": "U9 / Organizasyon" }
+    ],
+    "noun": { "plural": "die Termine", "genitiv": "des Termins" },
+    "examples": [
+      { "de": "Der Termin für die U9 liegt zwischen dem 60. und 64. Lebensmonat.", "tr": "U9 randevusu 60. ile 64. yaşam ayları arasında yer alır." },
+      { "de": "Wir haben heute um zehn Uhr unseren U9-Termin.", "tr": "Bugün saat onda U9 randevumuz var." }
+    ],
+    "synonyms": ["Verabredung"],
+    "antonyms": [],
+    "related": ["Praxis", "Vorsorgeuntersuchung", "Untersuchungsheft"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "60.–64. ay penceresini kaçırmamak için randevunun birkaç hafta önceden alınması önerilir."
+  },
+  {
+    "german": "Schulranzen",
+    "article": "der",
+    "type": "noun",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "İlkokul sırt çantası", "en": "school satchel / backpack", "context": "U9 / Okul Hazırlığı" }
+    ],
+    "noun": { "plural": "die Schulranzen", "genitiv": "des Schulranzens" },
+    "examples": [
+      { "de": "Hast du dir schon einen schönen Schulranzen für die erste Klasse ausgesucht?", "tr": "Birinci sınıf için kendine güzel bir okul çantası seçtin mi?" },
+      { "de": "Ein leichter Schulranzen schont die Wirbelsäule des Kindes.", "tr": "Hafif bir okul çantası çocuğun omurgasını korur." }
+    ],
+    "synonyms": ["Schultasche"],
+    "antonyms": [],
+    "related": ["Einschulung", "Wirbelsäule", "Vorschulkind"],
+    "tags": ["u9", "kinderarzt", "schule"],
+    "notes": "Doktorlar 5 yaş çocuklarıyla sohbet başlatmak için sıkça en sevdikleri renk veya okul çantası hakkında konuşur."
+  },
+  {
+    "german": "Lieblingsfarbe",
+    "article": "die",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "En sevilen renk, favori renk", "en": "favorite color", "context": "U9 / Sohbet" }
+    ],
+    "noun": { "plural": "die Lieblingsfarben", "genitiv": "der Lieblingsfarbe" },
+    "examples": [
+      { "de": "Was ist denn deine Lieblingsfarbe?", "tr": "Peki senin en sevdiğin renk hangisi?" },
+      { "de": "Meine Lieblingsfarbe ist Grün, genau wie der grüne Buntstift hier.", "tr": "En sevdiğim renk yeşil, tıpkı buradaki yeşil boya kalemi gibi." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Grundfarbe", "Farbe", "Buntstift"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Çocuğu rahatlatmak için sorulan ilk ısınma sorularından biridir."
+  },
+  {
+    "german": "Lieblingstier",
+    "article": "das",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "En sevilen hayvan, favori hayvan", "en": "favorite animal", "context": "U9 / Sohbet" }
+    ],
+    "noun": { "plural": "die Lieblingstiere", "genitiv": "des Lieblingstiers" },
+    "examples": [
+      { "de": "Welches ist dein Lieblingstier im Zoo?", "tr": "Hayvanat bahçesinde en sevdiğin hayvan hangisi?" },
+      { "de": "Er kann genau beschreiben, warum der Löwe sein Lieblingstier ist.", "tr": "Aslanın neden en sevdiği hayvan olduğunu tam olarak anlatabiliyor." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["erzählen", "Wortschatz", "Lieblingsfarbe"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Dil testinde çocuğun konuşturulması için sık kullanılır."
+  },
+  {
+    "german": "Freund",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Arkadaş, dost", "en": "friend", "context": "U9 / Sosyal" }
+    ],
+    "noun": { "plural": "die Freunde", "genitiv": "des Freundes" },
+    "examples": [
+      { "de": "Wer sind deine besten Freunde im Kindergarten?", "tr": "Anaokulunda en iyi arkadaşların kimler?" },
+      { "de": "Mit seinen Freunden spielt er besonders gern Fangen und Bauen.", "tr": "Arkadaşlarıyla özellikle yakalamaca ve blok oyunu oynamayı seviyor." }
+    ],
+    "synonyms": ["Spielkamerad"],
+    "antonyms": [],
+    "related": ["Kindergarten", "Sozialverhalten", "teilen"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Kız arkadaş için 'die Freundin' (çoğul: die Freundinnen) kullanılır."
+  },
+  {
+    "german": "Geschwister",
+    "article": "die",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Kardeşler (abi, abla, kardeş)", "en": "siblings", "context": "U9 / Aile" }
+    ],
+    "noun": { "plural": "die Geschwister", "genitiv": "der Geschwister", "pluralOnly": true },
+    "examples": [
+      { "de": "Hast du Geschwister, oder bist du ein Einzelkind?", "tr": "Kardeşlerin var mı yoksa tek çocuk musun?" },
+      { "de": "Ich habe eine kleine Schwester, und wir spielen oft zusammen.", "tr": "Küçük bir kız kardeşim var ve sık sık birlikte oynuyoruz." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Familie", "Name", "teilen"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Genellikle yalnızca çoğul kullanılır (Pluraletantum)."
+  },
+  {
+    "german": "rechts",
+    "article": null,
+    "type": "adverb",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Sağ, sağda, sağ tarafa", "en": "right, on the right", "context": "U9 / Yön" }
+    ],
+    "examples": [
+      { "de": "Schau mal, das E zeigt nach rechts oder nach links?", "tr": "Bak bakalım, E harfi sağa mı sola mı bakıyor?" },
+      { "de": "Jetzt hüpfen wir dreimal auf dem Bein rechts.", "tr": "Şimdi sağ bacağımızın üzerinde üç kez zıplıyoruz." }
+    ],
+    "synonyms": [],
+    "antonyms": ["links"],
+    "related": ["links", "Sehtest", "Hand"],
+    "tags": ["u9", "kinderarzt", "adverb"],
+    "notes": "Sağ-sol ayrımı (Rechts-Links-Orientierung) 5-6 yaşta gelişir."
+  },
+  {
+    "german": "links",
+    "article": null,
+    "type": "adverb",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Sol, solda, sol tarafa", "en": "left, on the left", "context": "U9 / Yön" }
+    ],
+    "examples": [
+      { "de": "Halt bitte dein rechtes Auge zu und lies mit dem Auge links.", "tr": "Lütfen sağ gözünü kapat ve soldaki gözünle oku." },
+      { "de": "Der rote Ball liegt links neben dem Stuhl.", "tr": "Kırmızı top sandalyenin solunda duruyor." }
+    ],
+    "synonyms": [],
+    "antonyms": ["rechts"],
+    "related": ["rechts", "Sehtest", "Hand"],
+    "tags": ["u9", "kinderarzt", "adverb"],
+    "notes": "Karşılığı: rechts."
+  },
+  {
+    "german": "leise",
+    "article": null,
+    "type": "adjective",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Sessiz, alçak sesli", "en": "quiet, soft (sound)", "context": "U9 / İşitme Testi" }
+    ],
+    "adjective": { "komparativ": "leiser", "superlativ": "am leisesten" },
+    "examples": [
+      { "de": "Gleich hörst du einen ganz leisen Ton im Kopfhörer.", "tr": "Birazdan kulaklıkta çok kısık (alçak) bir ses duyacaksın." },
+      { "de": "Beim Flüstern spricht die Ärztin absichtlich sehr leise.", "tr": "Fısıldarken doktor bilerek çok alçak sesle konuşur." }
+    ],
+    "synonyms": ["still", "sanft"],
+    "antonyms": ["laut"],
+    "related": ["flüstern", "Hörtest", "laut"],
+    "tags": ["u9", "kinderarzt", "adjektiv"],
+    "notes": "Ses yüksekliği için 'leise' <-> 'laut' kullanılır."
+  },
+  {
+    "german": "laut",
+    "article": null,
+    "type": "adjective",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Yüksek sesli, gürültülü", "en": "loud", "context": "U9 / Test" }
+    ],
+    "adjective": { "komparativ": "lauter", "superlativ": "am lautesten" },
+    "examples": [
+      { "de": "Sprich das Wort bitte laut und deutlich aus.", "tr": "Lütfen kelimeyi yüksek sesle ve net bir şekilde söyle." },
+      { "de": "Der Piepton war zuerst laut und wird dann immer leiser.", "tr": "Bip sesi önce yüksekti, sonra giderek kısılıyor." }
+    ],
+    "synonyms": [],
+    "antonyms": ["leise"],
+    "related": ["leise", "zählen", "nachsprechen"],
+    "tags": ["u9", "kinderarzt", "adjektiv"],
+    "notes": "Hem sıfat hem de zarf olarak kullanılır ('laut zählen' = yüksek sesle saymak)."
+  },
+  {
+    "german": "ordentlich",
+    "article": null,
+    "type": "adjective",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Düzenli, özenli, düzgün", "en": "neat, tidy", "context": "U9 / İnce Motorik" }
+    ],
+    "adjective": { "komparativ": "ordentlicher", "superlativ": "am ordentlichsten" },
+    "examples": [
+      { "de": "Du hast das Dreieck sehr ordentlich und sauber ausgeschnitten.", "tr": "Üçgeni çok düzenli ve temiz bir şekilde kesip çıkardın." },
+      { "de": "Nach dem Basteln räumen wir die Stifte wieder ordentlich auf.", "tr": "El işinden sonra kalemleri tekrar düzenli bir şekilde topluyoruz." }
+    ],
+    "synonyms": ["sauber", "genau"],
+    "antonyms": ["unordentlich"],
+    "related": ["nachmalen", "ausschneiden", "Feinmotorik"],
+    "tags": ["u9", "kinderarzt", "adjektiv"],
+    "notes": "Övgü ve değerlendirmede sık kullanılır."
+  },
+  {
+    "german": "sicher",
+    "article": null,
+    "type": "adjective",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Emin, sağlam, dengeli", "en": "steady, confident, sure", "context": "U9 / Motorik & Dil" }
+    ],
+    "adjective": { "komparativ": "sicherer", "superlativ": "am sichersten" },
+    "examples": [
+      { "de": "Sie steht schon sehr sicher auf einem Bein.", "tr": "Şimdiden tek ayak üzerinde çok sağlam duruyor." },
+      { "de": "Bei den Grundfarben ist er sich absolut sicher.", "tr": "Temel renkler konusunda kendinden tamamen emin." }
+    ],
+    "synonyms": ["stabil", "geübt"],
+    "antonyms": ["unsicher", "wackelig"],
+    "related": ["Gleichgewicht", "Grundfarbe", "Einbeinstand"],
+    "tags": ["u9", "kinderarzt", "adjektiv"],
+    "notes": "Hareket ve bilgide kararlılığı ve sağlamlığı anlatır."
+  },
+  {
+    "german": "Gesundheit",
+    "article": "die",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Sağlık", "en": "health", "context": "U9 / Genel" }
+    ],
+    "noun": { "genitiv": "der Gesundheit", "noPlural": true },
+    "examples": [
+      { "de": "Bei der U9 steht die ganzheitliche Gesundheit des Kindes im Mittelpunkt.", "tr": "U9'da çocuğun bütüncül sağlığı merkezde yer alır." },
+      { "de": "Ausreichend Schlaf und Bewegung sind wichtig für die Gesundheit.", "tr": "Yeterli uyku ve hareket sağlık için önemlidir." }
+    ],
+    "synonyms": ["Wohlbefinden"],
+    "antonyms": ["Krankheit"],
+    "related": ["gesund", "Vorsorgeuntersuchung", "Ernährung"],
+    "tags": ["u9", "kinderarzt", "gesundheit"],
+    "notes": "Çoğulu yoktur."
+  },
+  {
+    "german": "Fieber",
+    "article": "das",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Ateş (vücut sıcaklığı)", "en": "fever", "context": "U9 / Sağlık" }
+    ],
+    "noun": { "genitiv": "des Fiebers", "noPlural": true },
+    "examples": [
+      { "de": "Wenn das Kind am Termintag Fieber hat, verschieben wir die U9.", "tr": "Randevu günü çocuğun ateşi varsa U9'u erteleriz." },
+      { "de": "Nach einer Impfung kann kurzzeitig leichtes Fieber auftreten.", "tr": "Aşıdan sonra kısa süreli hafif ateş görülebilir." }
+    ],
+    "synonyms": ["erhöhte Temperatur"],
+    "antonyms": [],
+    "related": ["messen", "Krankheit", "impfen"],
+    "tags": ["u9", "kinderarzt", "gesundheit"],
+    "notes": "U9 gibi rutin taramalar çocuk ateşsiz ve sağlıklı olduğunda yapılır."
+  },
+  {
+    "german": "Spritze",
+    "article": "die",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "İğne, şırınga (aşı iğnesi)", "en": "injection, syringe", "context": "U9 / Aşı" }
+    ],
+    "noun": { "plural": "die Spritzen", "genitiv": "der Spritze" },
+    "examples": [
+      { "de": "Bekomm ich heute eine Spritze, oder schauen wir nur?", "tr": "Bugün iğne olacak mıyım yoksa sadece muayene mi edeceksiniz?" },
+      { "de": "Der kleine Pieks der Spritze dauert nur eine Sekunde.", "tr": "İğnenin küçük acısı sadece bir saniye sürer." }
+    ],
+    "synonyms": ["Injektion", "Pieks"],
+    "antonyms": [],
+    "related": ["impfen", "Auffrischimpfung", "beruhigen"],
+    "tags": ["u9", "kinderarzt", "impfung"],
+    "notes": "Çocuklarla konuşurken iğne için yumuşatıcı olarak sıkça 'ein kleiner Pieks' ifadesi kullanılır."
+  },
+  {
+    "german": "Allergie",
+    "article": "die",
+    "type": "noun",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Alerji", "en": "allergy", "context": "U9 / Sağlık" }
+    ],
+    "noun": { "plural": "die Allergien", "genitiv": "der Allergie" },
+    "examples": [
+      { "de": "Sind bei Ihrem Kind Allergien oder Unverträglichkeiten bekannt?", "tr": "Çocuğunuzda bilinen bir alerji veya gıda hassasiyeti var mı?" },
+      { "de": "Im Frühjahr hat er wegen einer Pollenallergie manchmal Niesanfälle.", "tr": "İlkbaharda polen alerjisi nedeniyle bazen hapşırma nöbetleri oluyor." }
+    ],
+    "synonyms": ["Überempfindlichkeit"],
+    "antonyms": [],
+    "related": ["Krankheit", "Ernährung", "Elterngespräch"],
+    "tags": ["u9", "kinderarzt", "gesundheit"],
+    "notes": "Çoğulu: die Allergien."
+  },
+  {
+    "german": "Knie",
+    "article": "das",
+    "type": "noun",
+    "level": "A2",
+    "category": "medical",
+    "senses": [
+      { "tr": "Diz", "en": "knee", "context": "U9 / Anatomi" }
+    ],
+    "noun": { "plural": "die Knie", "genitiv": "des Knies" },
+    "examples": [
+      { "de": "Lass die Beine locker hängen, ich klopfe kurz auf dein Knie.", "tr": "Bacaklarını rahat bırak, kısaca dizine dokunacağım." },
+      { "de": "Bei der Haltungsprüfung schaut der Arzt auch auf Knie und Füße.", "tr": "Duruş kontrolünde doktor dizlere ve ayaklara da bakar." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Reflex", "Gelenk", "Bein"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Tekil ve çoğul yazılışı aynıdır (çoğulda 'die Kni-e' iki heceli okunur)."
+  },
+  {
+    "german": "Fuß",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Ayak", "en": "foot", "context": "U9 / Anatomi & Motorik" }
+    ],
+    "noun": { "plural": "die Füße", "genitiv": "des Fußes" },
+    "examples": [
+      { "de": "Setze beim Rückwärtsgehen immer einen Fuß direkt hinter den anderen.", "tr": "Geri geri yürürken her zaman bir ayağını diğerinin hemen arkasına koy." },
+      { "de": "Barfuß laufen stärkt die Muskeln im Fuß.", "tr": "Yalınayak yürümek ayaktaki kasları güçlendirir." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Bein", "Schuh", "Wechselschritt"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Çoğulda Umlaut alır ve ß korunur: die Füße."
+  },
+  {
+    "german": "Schere",
+    "article": "die",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Makas", "en": "scissors", "context": "U9 / İnce Motorik" }
+    ],
+    "noun": { "plural": "die Scheren", "genitiv": "der Schere" },
+    "examples": [
+      { "de": "Nimm bitte die Schere und schneide das Papier einmal durch.", "tr": "Lütfen makası al ve kağıdı bir kez kes." },
+      { "de": "Benutzt du die Schere mit der rechten oder mit der linken Hand?", "tr": "Makası sağ elinle mi yoksa sol elinle mi kullanıyorsun?" }
+    ],
+    "synonyms": ["Kinderschere"],
+    "antonyms": [],
+    "related": ["Kinderschere", "ausschneiden", "schneiden"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Türkçede olduğu gibi Almancada da tekildir ('eine Schere')."
+  },
+  {
+    "german": "Papier",
+    "article": "das",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Kağıt", "en": "paper", "context": "U9 / Çizim & Kesme" }
+    ],
+    "noun": { "plural": "die Papiere", "genitiv": "des Papiers" },
+    "examples": [
+      { "de": "Hier liegt ein weißes Blatt Papier für dein Bild.", "tr": "Resmin için burada beyaz bir kağıt yaprağı duruyor." },
+      { "de": "Mit einer Hand hältst du das Papier fest, mit der anderen schneidest du.", "tr": "Bir elinle kağıdı sabit tutarsın, diğer elinle kesersin." }
+    ],
+    "synonyms": ["Blatt"],
+    "antonyms": [],
+    "related": ["falten", "ausschneiden", "nachmalen"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Tekil hali malzeme olarak kullanılır; çoğulu 'die Papiere' genellikle belgeler anlamına gelir."
+  },
+  {
+    "german": "Haus",
+    "article": "das",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Ev", "en": "house", "context": "U9 / Çizim & Günlük" }
+    ],
+    "noun": { "plural": "die Häuser", "genitiv": "des Hauses" },
+    "examples": [
+      { "de": "Mal mir doch ein schönes Haus mit Dach, Tür und Fenstern!", "tr": "Bana çatılı, kapılı ve pencereli güzel bir ev çizsene!" },
+      { "de": "Wo steht euer Haus und wer wohnt alles dort?", "tr": "Eviniz nerede bulunuyor ve orada kimler yaşıyor?" }
+    ],
+    "synonyms": ["Wohnhaus"],
+    "antonyms": [],
+    "related": ["Dreieck", "Quadrat", "malen"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "U9'da ev çizimi kare + üçgen kombinasyonunu görmek için de sıkça istenir."
+  },
+  {
+    "german": "Kopf",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Baş, kafa", "en": "head", "context": "U9 / Anatomi" }
+    ],
+    "noun": { "plural": "die Köpfe", "genitiv": "des Kopfs" },
+    "examples": [
+      { "de": "Halt den Kopf beim Sehtest bitte ganz gerade.", "tr": "Görme testinde lütfen başını tamamen dik tut." },
+      { "de": "Bei der U9 misst man noch einmal den Umfang vom Kopf.", "tr": "U9'da baş çevresi bir kez daha ölçülür." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Kopfumfang", "geradeaus", "Sehtest"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Çoğulda Umlaut alır: die Köpfe."
+  },
+  {
+    "german": "Mund",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Ağız", "en": "mouth", "context": "U9 / Muayene" }
+    ],
+    "noun": { "plural": "die Münder", "genitiv": "des Mundes" },
+    "examples": [
+      { "de": "Mach bitte den Mund ganz weit auf!", "tr": "Lütfen ağzını kocaman aç!" },
+      { "de": "Mit der kleinen Holzspatel schaut die Ärztin kurz in den Mund.", "tr": "Küçük tahta abeslangla doktor kısaca ağzın içine bakar." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Hals", "Zahn", "Zahnkontrolle"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Çoğulu: die Münder."
+  },
+  {
+    "german": "Nase",
+    "article": "die",
+    "type": "noun",
+    "level": "A1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Burun", "en": "nose", "context": "U9 / Muayene" }
+    ],
+    "noun": { "plural": "die Nasen", "genitiv": "der Nase" },
+    "examples": [
+      { "de": "Kannst du mit geschlossenen Augen deine eigene Nase antippen?", "tr": "Gözlerin kapalıyken kendi burnuna dokunabilir misin?" },
+      { "de": "Atme ruhig durch die Nase ein und durch den Mund aus.", "tr": "Sakince burnundan nefes al ve ağzından ver." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Koordination", "Mund", "Ohr"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Finger-Nase-Versuch (parmakla buruna dokunma) koordinasyon için eğlenceli bir testtir."
+  },
+  {
+    "german": "Daumen",
+    "article": "der",
+    "type": "noun",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Başparmak", "en": "thumb", "context": "U9 / İnce Motorik" }
+    ],
+    "noun": { "plural": "die Daumen", "genitiv": "des Daumens" },
+    "examples": [
+      { "de": "Beim Schneiden schaut der Daumen immer nach oben zur Decke.", "tr": "Keserken başparmak her zaman yukarı, tavana doğru bakar." },
+      { "de": "Daumen und Zeigefinger bilden beim Halten des Stifts eine Zange.", "tr": "Kalemi tutarken başparmak ve işaret parmağı bir kıskaç oluşturur." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Dreipunktgriff", "Kinderschere", "Hand"],
+    "tags": ["u9", "kinderarzt", "anatomie"],
+    "notes": "Tekil ve çoğul formu aynıdır."
+  },
+  {
+    "german": "gespannt",
+    "article": null,
+    "type": "adjective",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Meraklı, heyecanla bekleyen", "en": "curious, eager, excited", "context": "U9 / Duygu" }
+    ],
+    "adjective": { "komparativ": "gespannter", "superlativ": "am gespanntesten" },
+    "examples": [
+      { "de": "Ich bin schon sehr gespannt, was du mir heute alles zeigen kannst!", "tr": "Bugün bana neler gösterebileceğini şimdiden çok merak ediyorum!" },
+      { "de": "Die Kinder sind gespannt auf die kleinen Rätsel und Spiele.", "tr": "Çocuklar küçük bilmeceleri ve oyunları heyecanla bekliyor." }
+    ],
+    "synonyms": ["neugierig", "aufgeregt"],
+    "antonyms": ["gelangweilt"],
+    "related": ["aufgeregt", "spielerisch", "Vorschulkind"],
+    "tags": ["u9", "kinderarzt", "adjektiv"],
+    "notes": "'auf + Akkusativ gespannt sein' (bir şeyi merakla beklemek)."
+  },
+  {
+    "german": "vorsichtig",
+    "article": null,
+    "type": "adjective",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Dikkatli, özenli", "en": "careful, cautious", "context": "U9 / Yönerge" }
+    ],
+    "adjective": { "komparativ": "vorsichtiger", "superlativ": "am vorsichtigsten" },
+    "examples": [
+      { "de": "Schneide mit der Schere bitte ganz vorsichtig um die Ecke.", "tr": "Makasla köşeden lütfen çok dikkatlice kes." },
+      { "de": "Der Arzt tastet den Bauch sehr vorsichtig ab.", "tr": "Doktor karnı çok dikkatli bir şekilde elle muayene ediyor." }
+    ],
+    "synonyms": ["behutsam", "achtsam"],
+    "antonyms": ["unvorsichtig"],
+    "related": ["abtasten", "ausschneiden", "ordentlich"],
+    "tags": ["u9", "kinderarzt", "adjektiv"],
+    "notes": "Hem sıfat hem zarf olarak çok sık kullanılır."
+  },
+  {
+    "german": "weiterhelfen",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "Yardımcı olmak, yol göstermek", "en": "to help further, to assist", "context": "U9 / İletişim" }
+    ],
+    "verb": { "praesens3": "hilft weiter", "praeteritum": "half weiter", "partizip2": "weitergeholfen", "auxiliary": "haben", "irregular": true, "separable": true },
+    "examples": [
+      { "de": "Die Hinweise der Ärztin haben uns bei der Einschulung sehr weitergeholfen.", "tr": "Doktorun tavsiyeleri okula başlama sürecinde bize çok yardımcı oldu." },
+      { "de": "Kann ich Ihnen bei Fragen zum Impfpass noch weiterhelfen?", "tr": "Aşı karnesiyle ilgili sorularda size yardımcı olabilir miyim?" }
+    ],
+    "synonyms": ["unterstützen"],
+    "antonyms": [],
+    "related": ["empfehlen", "Elterngespräch", "Förderbedarf"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir ve düzensiz fiil (e -> i) + Dativ alır."
+  },
+  {
+    "german": "klappen",
+    "article": null,
+    "type": "verb",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Yolunda gitmek, başarmak, tutmak", "en": "to work out, to go well", "context": "U9 / Günlük Dil" }
+    ],
+    "verb": { "praesens3": "klappt", "praeteritum": "klappte", "partizip2": "geklappt", "auxiliary": "haben" },
+    "examples": [
+      { "de": "Klappt das Anziehen am Morgen schon ganz gut?", "tr": "Sabahları giyinmek şimdiden gayet iyi gidiyor mu?" },
+      { "de": "Prima, das Hüpfen auf dem linken Bein hat super geklappt!", "tr": "Harika, sol bacak üzerinde zıplamak süper oldu!" }
+    ],
+    "synonyms": ["gelingen", "funktionieren"],
+    "antonyms": ["scheitern"],
+    "related": ["sicher", "loben", "Alltag"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Günlük Almancada 'Hat es geklappt?' (Oldu mu / başarabildin mi?) kalıbı çok doğaldır."
+  },
+  {
+    "german": "aufrufen",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "medical",
+    "senses": [
+      { "tr": "İsmini çağırmak (muayene sırası için)", "en": "to call in (a patient's name)", "context": "U9 / Muayenehane" }
+    ],
+    "verb": { "praesens3": "ruft auf", "praeteritum": "rief auf", "partizip2": "aufgerufen", "auxiliary": "haben", "irregular": true, "separable": true },
+    "examples": [
+      { "de": "Sobald unser Name aufgerufen wird, gehen wir ins Sprechzimmer.", "tr": "Adımız çağrılır çağrılmaz muayene odasına giriyoruz." },
+      { "de": "Die Helferin hat uns pünktlich aufgerufen.", "tr": "Yardımcı personel bizi zamanında çağırdı." }
+    ],
+    "synonyms": ["herbeirufen"],
+    "antonyms": [],
+    "related": ["Wartezimmer", "Sprechzimmer", "Termin"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir ve düzensiz fiil: ruft auf – rief auf – hat aufgerufen."
+  },
+  {
+    "german": "mitarbeiten",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "İş birliği yapmak, katılım göstermek", "en": "to cooperate, to participate", "context": "U9 / Değerlendirme" }
+    ],
+    "verb": { "praesens3": "arbeitet mit", "praeteritum": "arbeitete mit", "partizip2": "mitgearbeitet", "auxiliary": "haben", "separable": true },
+    "examples": [
+      { "de": "Dein Kind hat heute bei allen Spielen sehr fröhlich mitgearbeitet.", "tr": "Çocuğun bugün tüm oyunlara çok neşeli bir şekilde katıldı." },
+      { "de": "Wenn man neugierig mitarbeitet, vergeht die U9 wie im Flug.", "tr": "Merakla katılım sağlandığında U9 su gibi akıp geçer." }
+    ],
+    "synonyms": ["mitmachen", "kooperieren"],
+    "antonyms": ["verweigern"],
+    "related": ["loben", "spielerisch", "Konzentration"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Ayrılabilir düzenli fiil."
+  },
+  {
+    "german": "sich konzentrieren",
+    "article": null,
+    "type": "verb",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Odaklanmak, konsantre olmak", "en": "to concentrate", "context": "U9 / Bilişsel" }
+    ],
+    "verb": { "praesens3": "konzentriert sich", "praeteritum": "konzentrierte sich", "partizip2": "konzentriert", "auxiliary": "haben", "reflexive": true, "preposition": "auf", "prepCase": "Akkusativ" },
+    "examples": [
+      { "de": "Kannst du dich kurz auf diese kleinen Bilder konzentrieren?", "tr": "Kısaca bu küçük resimlere odaklanabilir misin?" },
+      { "de": "Sie hat sich zehn Minuten lang ganz ruhig auf das Nachbauen konzentriert.", "tr": "On dakika boyunca çok sakin bir şekilde model kurmaya odaklandı." }
+    ],
+    "synonyms": ["aufpassen"],
+    "antonyms": ["sich ablenken"],
+    "related": ["Konzentration", "aufmerksam", "Schulreife"],
+    "tags": ["u9", "kinderarzt", "verb"],
+    "notes": "Dönüşlü fiildir ('sich auf + Akkusativ konzentrieren'); '-ieren' eki nedeniyle Partizip II'de 'ge-' almaz."
+  },
+  {
+    "german": "aufmerksam",
+    "article": null,
+    "type": "adjective",
+    "level": "B1",
+    "category": "child",
+    "senses": [
+      { "tr": "Dikkatli, ilgili", "en": "attentive", "context": "U9 / Davranış" }
+    ],
+    "adjective": { "komparativ": "aufmerksamer", "superlativ": "am aufmerksamsten" },
+    "examples": [
+      { "de": "Das Kind hört aufmerksam zu, wenn die Ärztin eine Geschichte vorliest.", "tr": "Doktor bir hikâye okurken çocuk dikkatle dinliyor." },
+      { "de": "Er hat während des gesamten Hörtests aufmerksam reagiert.", "tr": "Tüm işitme testi boyunca dikkatli tepki verdi." }
+    ],
+    "synonyms": ["konzentriert", "wach"],
+    "antonyms": ["unaufmerksam", "abgelenkt"],
+    "related": ["Konzentration", "sich konzentrieren", "Hörtest"],
+    "tags": ["u9", "kinderarzt", "adjektiv"],
+    "notes": "Olumlu dikkat değerlendirmesinde çok kullanılır."
+  },
+  {
+    "german": "fröhlich",
+    "article": null,
+    "type": "adjective",
+    "level": "A2",
+    "category": "child",
+    "senses": [
+      { "tr": "Neşeli, şen", "en": "cheerful, happy", "context": "U9 / Duygu" }
+    ],
+    "adjective": { "komparativ": "fröhlicher", "superlativ": "am fröhlichsten" },
+    "examples": [
+      { "de": "Mit einem fröhlichen Lachen hüpft sie durch das Zimmer.", "tr": "Neşeli bir gülüşle odanın içinde zıplıyor." },
+      { "de": "Er wirkt heute sehr fröhlich und offen.", "tr": "Bugün çok neşeli ve açık görünüyor." }
+    ],
+    "synonyms": ["gut gelaunt", "munter"],
+    "antonyms": ["traurig", "schüchtern"],
+    "related": ["stolz", "spielerisch", "aufgeregt"],
+    "tags": ["u9", "kinderarzt", "adjektiv"],
+    "notes": "Olumlu ruh halini tanımlar."
+  },
+  {
+    "german": "Spielplatz",
+    "article": "der",
+    "type": "noun",
+    "level": "A1",
+    "category": "child",
+    "senses": [
+      { "tr": "Oyun parkı, çocuk parkı", "en": "playground", "context": "U9 / Sohbet & Hareket" }
+    ],
+    "noun": { "plural": "die Spielplätze", "genitiv": "des Spielplatzes" },
+    "examples": [
+      { "de": "Gehst du nachmittags gern auf den Spielplatz?", "tr": "Öğleden sonraları oyun parkına gitmeyi sever misin?" },
+      { "de": "Auf dem Spielplatz üben Kinder Klettern, Schaukeln und Balancieren.", "tr": "Oyun parkında çocuklar tırmanma, sallanma ve denge kurmayı çalışır." }
+    ],
+    "synonyms": [],
+    "antonyms": [],
+    "related": ["Bewegung", "Grobmotorik", "Freund"],
+    "tags": ["u9", "kinderarzt", "alltag"],
+    "notes": "Çoğulda Umlaut alır: die Spielplätze."
+  }
+]

@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   X, Volume2, RotateCcw, CheckCircle2, XCircle, Trophy, ArrowRight,
-  Eye, Zap, Clock, Target,
+  Eye, Zap, Clock, Target, Lightbulb, RefreshCw, Play,
 } from 'lucide-react';
 import { useStore } from '../../core/store';
 import { useNav } from '../../app/navigation';
@@ -34,6 +34,8 @@ export default function SessionScreen({
   const settings = useStore((s) => s.settings);
   const review = useStore((s) => s.review);
   const addSession = useStore((s) => s.addSession);
+  const recordConfusion = useStore((s) => s.recordConfusion);
+  const updateMnemonic = useStore((s) => s.updateMnemonic);
   const { back, push } = useNav();
 
   const queue = useMemo(
@@ -52,6 +54,10 @@ export default function SessionScreen({
   const [exitOpen, setExitOpen] = useState(false);
   const [hideArticle, setHideArticle] = useState(false);
   const [ttsFailed, setTtsFailed] = useState(false);
+  const [exampleOffset, setExampleOffset] = useState(0);
+  const [showMnemonicHint, setShowMnemonicHint] = useState(false);
+  const [addingMnemonic, setAddingMnemonic] = useState(false);
+  const [mnemonicInput, setMnemonicInput] = useState('');
   const startedAt = useRef(Date.now());
   const savedRef = useRef(false);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -106,6 +112,10 @@ export default function SessionScreen({
     setPicked(null);
     setAnswerText('');
     setFeedback(null);
+    setExampleOffset(0);
+    setShowMnemonicHint(false);
+    setAddingMnemonic(false);
+    setMnemonicInput('');
     if (index + 1 >= queue.length) finish();
     else setIndex((i) => i + 1);
   };
@@ -184,6 +194,15 @@ export default function SessionScreen({
     if (!current || feedback) return;
     const ok = opt === correctValue;
     setPicked(opt);
+    if (!ok) {
+      if (mode === 'meaning') {
+        const wrongWord = allWords.find((w) => w.id !== current.id && meaning(w) === opt);
+        if (wrongWord) recordConfusion(current.id, wrongWord.id);
+      } else if (mode === 'listening' || mode === 'sentence') {
+        const wrongWord = allWords.find((w) => w.id !== current.id && w.german === opt);
+        if (wrongWord) recordConfusion(current.id, wrongWord.id);
+      }
+    }
     record(current, ok ? 2 : 0, ok);
     setFeedback({ ok, answer: correctValue });
   };
@@ -346,6 +365,34 @@ export default function SessionScreen({
                   <div className="muted-3" style={{ fontSize: '0.8rem', fontWeight: 600, marginTop: '0.5rem' }}>
                     {t(`common.${current.type}`)}{current.level ? ` · ${current.level}` : ''}
                   </div>
+                  {(current.mnemonic || current.mnemonicAudio) ? (
+                    <div style={{ marginTop: '0.7rem' }} onClick={(e) => e.stopPropagation()}>
+                      {!showMnemonicHint ? (
+                        <button
+                          type="button"
+                          className="chip"
+                          style={{ background: 'var(--amber-tint)', color: 'var(--amber)' }}
+                          onClick={() => setShowMnemonicHint(true)}
+                        >
+                          <Lightbulb size={12} /> İpucu (Hafıza Çivisi)
+                        </button>
+                      ) : (
+                        <div className="flash-hint-pill">
+                          {current.mnemonic ? <span>💡 {current.mnemonic}</span> : null}
+                          {current.mnemonicAudio ? (
+                            <button
+                              type="button"
+                              className="icon-btn sm"
+                              onClick={() => { try { void new Audio(current.mnemonicAudio).play(); } catch { /* ignore */ } }}
+                              aria-label="Sesli ipucu"
+                            >
+                              <Play size={12} />
+                            </button>
+                          ) : null}
+                        </div>
+                      )}
+                    </div>
+                  ) : null}
                   <div className="flash-hint"><RotateCcw size={13} /> {t('learn.tapToFlip')}</div>
                 </div>
                 <div className="flash-face flash-back">
@@ -353,16 +400,87 @@ export default function SessionScreen({
                     <span className="article-badge solid lg" style={{ background: accent }}>{current.article}</span>
                   ) : null}
                   <div className="flash-meaning">{meaning(current)}</div>
-                  {current.noun?.plural ? <div className="muted" style={{ fontSize: '0.82rem', marginTop: '0.4rem' }}>{t('common.plural')}: {current.noun.plural}</div> : null}
-                  {current.verb?.partizip2 ? <div className="muted" style={{ fontSize: '0.82rem', marginTop: '0.4rem' }}>Perfekt: {current.verb.auxiliary === 'sein' ? 'ist' : 'hat'} {current.verb.partizip2}</div> : null}
-                  {current.examples[0] ? (
-                    <div className="flash-example">
-                      <div>“{current.examples[0].de}”</div>
-                      {current.examples[0].tr ? (
-                        <div className="flash-example-tr">{current.examples[0].tr}</div>
-                      ) : null}
+                  {current.noun?.plural ? <div className="muted" style={{ fontSize: '0.82rem', marginTop: '0.35rem' }}>{t('common.plural')}: {current.noun.plural}</div> : null}
+                  {current.verb?.partizip2 ? <div className="muted" style={{ fontSize: '0.82rem', marginTop: '0.35rem' }}>Perfekt: {current.verb.auxiliary === 'sein' ? 'ist' : 'hat'} {current.verb.partizip2}</div> : null}
+                  {(current.synonyms[0] || current.antonyms[0]) ? (
+                    <div className="muted" style={{ fontSize: '0.74rem', marginTop: '0.3rem', fontWeight: 700 }}>
+                      {current.synonyms[0] ? `≈ ${current.synonyms[0]}` : ''}
+                      {current.synonyms[0] && current.antonyms[0] ? ' · ' : ''}
+                      {current.antonyms[0] ? `↔ ${current.antonyms[0]}` : ''}
                     </div>
                   ) : null}
+                  {current.examples.length > 0 ? (() => {
+                    const exIdx = (current.stats.reviews + exampleOffset) % current.examples.length;
+                    const ex = current.examples[exIdx];
+                    return (
+                      <div className="flash-example" onClick={(e) => e.stopPropagation()}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.4rem', marginBottom: '0.3rem', fontStyle: 'normal' }}>
+                          <span className="muted-3" style={{ fontSize: '0.66rem', fontWeight: 700 }}>
+                            Örnek {exIdx + 1}/{current.examples.length}
+                          </span>
+                          {current.examples.length > 1 ? (
+                            <button
+                              type="button"
+                              className="link-btn"
+                              style={{ fontSize: '0.68rem', display: 'inline-flex', alignItems: 'center', gap: '0.2rem' }}
+                              onClick={() => setExampleOffset((o) => o + 1)}
+                            >
+                              <RefreshCw size={11} /> Başka Örnek
+                            </button>
+                          ) : null}
+                        </div>
+                        <div>“{ex.de}”</div>
+                        {ex.tr ? <div className="flash-example-tr">{ex.tr}</div> : null}
+                      </div>
+                    );
+                  })() : null}
+                  <div style={{ marginTop: '0.55rem', width: '100%' }} onClick={(e) => e.stopPropagation()}>
+                    {current.mnemonic && !addingMnemonic ? (
+                      <div className="flash-hint-pill" style={{ justifyContent: 'center' }}>
+                        <span>💡 {current.mnemonic}</span>
+                        {current.mnemonicAudio ? (
+                          <button
+                            type="button"
+                            className="icon-btn sm"
+                            onClick={() => { try { void new Audio(current.mnemonicAudio).play(); } catch { /* ignore */ } }}
+                          >
+                            <Play size={12} />
+                          </button>
+                        ) : null}
+                      </div>
+                    ) : !addingMnemonic ? (
+                      <button
+                        type="button"
+                        className="link-btn"
+                        style={{ fontSize: '0.72rem' }}
+                        onClick={() => { setMnemonicInput(current.mnemonic ?? ''); setAddingMnemonic(true); }}
+                      >
+                        + Hafıza çivisi ekle
+                      </button>
+                    ) : (
+                      <div style={{ display: 'flex', gap: '0.35rem', marginTop: '0.2rem' }}>
+                        <input
+                          className="field-input"
+                          style={{ padding: '0.4rem 0.6rem', fontSize: '0.76rem' }}
+                          value={mnemonicInput}
+                          onChange={(e) => setMnemonicInput(e.target.value)}
+                          placeholder="Kısa çağrışım notu…"
+                        />
+                        <button
+                          type="button"
+                          className="btn primary"
+                          style={{ padding: '0.4rem 0.65rem', fontSize: '0.72rem' }}
+                          onClick={() => {
+                            updateMnemonic(current.id, mnemonicInput, current.mnemonicAudio);
+                            setAddingMnemonic(false);
+                            toast('Hafıza çivisi eklendi.', 'ok');
+                          }}
+                        >
+                          Kaydet
+                        </button>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

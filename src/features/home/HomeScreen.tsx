@@ -2,12 +2,14 @@ import { useMemo, useState } from 'react';
 import {
   BookOpen, GraduationCap, Flame, Bell, Pencil, Sparkles, Volume2, Heart,
   ChevronRight, Clock, PlusCircle, ClipboardList, Bookmark, ArrowDownRight,
+  Coffee, ShieldAlert,
 } from 'lucide-react';
 import { useStore } from '../../core/store';
 import { useNav } from '../../app/navigation';
 import { useI18n, useMeaning, formatLocaleDate } from '../../localization';
 import { dueWords, overdueWords, recallRate, isStruggling } from '../../core/srs';
 import { todayProgress, computeStreak, wordOfDay } from '../../core/selectors';
+import { rescueQueue } from '../../core/smartMemory';
 import { ArticleBadge, ProgressRing, TopBar, Modal, Stepper } from '../../shared/ui';
 import { speakGerman } from '../../core/audio';
 import { toast } from '../../shared/toastStore';
@@ -36,7 +38,7 @@ export default function HomeScreen() {
   const wod = useMemo(() => wordOfDay(words, now), [words, today]);
   const learned = words.filter((w) => w.srs.state === 'learned').length;
   const recent = useMemo(() => [...words].sort((a, b) => b.createdAt - a.createdAt).slice(0, 3), [words]);
-  const hardCount = words.filter(isStruggling).length;
+  const rescue = useMemo(() => rescueQueue(words, now, 15), [words, today]);
 
   const hour = new Date(now).getHours();
   const greeting =
@@ -146,6 +148,34 @@ export default function HomeScreen() {
             <button className="btn white" onClick={() => setTab('learn')}>{t('tabs.learn')}</button>
           </div>
         ) : null}
+
+        <div className="quick-grid anim-in-4" style={{ marginBottom: '0.7rem' }}>
+          <button className="quick-card amber" onClick={() => push({ name: 'microSprint' })}>
+            <span className="quick-icon"><Coffee size={19} /></span>
+            <div>
+              <div>Kahve Molası</div>
+              <div style={{ fontSize: '0.68rem', opacity: 0.78, fontWeight: 600 }}>90 sn hızlı tekrar</div>
+            </div>
+          </button>
+          <button
+            className="quick-card violet"
+            onClick={() => {
+              if (rescue.length === 0) {
+                toast('Unutma riski taşıyan kelime yok — harika!', 'ok');
+                return;
+              }
+              push({ name: 'session', mode: 'flashcard', wordIds: rescue.map((w) => w.id) });
+            }}
+          >
+            <span className="quick-icon"><ShieldAlert size={19} /></span>
+            <div>
+              <div>Kurtarma Tekrarı</div>
+              <div style={{ fontSize: '0.68rem', opacity: 0.78, fontWeight: 600 }}>
+                {rescue.length > 0 ? `${rescue.length} kelime bekliyor` : 'Hafıza güçlü ✓'}
+              </div>
+            </div>
+          </button>
+        </div>
 
         <div className="quick-grid anim-in-4">
           <button className="quick-card indigo" onClick={() => push({ name: 'wordEditor' })}>

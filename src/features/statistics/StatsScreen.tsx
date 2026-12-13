@@ -1,15 +1,17 @@
 import { useMemo, useState } from 'react';
 import {
   BookOpen, Flame, TrendingUp, CheckCircle2, Clock, Brain, Tag, Timer, AlertTriangle,
+  ShieldAlert, Trophy, Zap, Sparkles, Play,
 } from 'lucide-react';
 import { useStore } from '../../core/store';
 import { useI18n } from '../../localization';
 import { DAY, startOfDay } from '../../core/types';
-import { dueWords, recallRate, isStruggling } from '../../core/srs';
+import { dueWords, recallRate } from '../../core/srs';
 import {
   computeStreak, weeklyBars, heatCells, statusDistribution, cefrDistribution,
   articleAccuracy, hardestWords, addedThisWeek,
 } from '../../core/selectors';
+import { computeWeeklyDigest, rescueQueue, retentionSummary } from '../../core/smartMemory';
 import { TopBar, ArticleBadge } from '../../shared/ui';
 import { useNav } from '../../app/navigation';
 
@@ -50,6 +52,7 @@ export default function StatsScreen() {
   const words = useStore((s) => s.words);
   const allLogs = useStore((s) => s.reviewLogs);
   const sessions = useStore((s) => s.sessions);
+  const personalBests = useStore((s) => s.personalBests);
   const { push } = useNav();
   const [period, setPeriod] = useState<Period>(7);
 
@@ -79,6 +82,9 @@ export default function StatsScreen() {
     ? Math.max(1, Math.round(sessions.reduce((a, s) => a + s.durationSec, 0) / sessions.length / 60))
     : 0;
   const learnedPct = words.length > 0 ? Math.round((learned / words.length) * 1000) / 10 : 0;
+  const digest = useMemo(() => computeWeeklyDigest(words, allLogs, sessions, now), [words, allLogs, sessions, today]);
+  const retSum = useMemo(() => retentionSummary(words, now), [words, today]);
+  const rescueList = useMemo(() => rescueQueue(words, now, 15), [words, today]);
 
   const heatColor = (count: number): string => {
     if (count < 0) return 'var(--surface-2)';
@@ -139,6 +145,90 @@ export default function StatsScreen() {
             </div>
             <div className="stat-num indigo">%{recallRate(words)}</div>
             <span className="chip green">{t('stats.goingGreat')}</span>
+          </div>
+        </div>
+
+        <div className="card chart-card anim-in-3 digest-card">
+          <div className="chart-head">
+            <div>
+              <div className="eyebrow" style={{ display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                <Sparkles size={12} /> HAFTALIK KİŞİSEL BİLANÇO
+              </div>
+              <div className="chart-title" style={{ marginTop: '0.15rem' }}>Son 7 Gün Özeti</div>
+            </div>
+            <span className="chip">{digest.studyMinutes} dk</span>
+          </div>
+          <div className="learn-stats" style={{ margin: '0.75rem 0 0.65rem' }}>
+            <div className="learn-stat indigo"><div className="n">{digest.reviewedWords}</div><div className="l">kelime çalışıldı</div></div>
+            <div className="learn-stat green"><div className="n">%{digest.accuracyPct}</div><div className="l">haftalık başarı</div></div>
+            <div className="learn-stat rose"><div className="n">{digest.fadingCount}</div><div className="l">zayıflayan</div></div>
+          </div>
+          {digest.weakestArticle ? (
+            <div className="muted" style={{ fontSize: '0.76rem', lineHeight: 1.45, marginBottom: '0.55rem' }}>
+              En çok hata yapılan artikel: <strong>{digest.weakestArticle}</strong> (%{digest.articleStats[digest.weakestArticle].pct})
+            </div>
+          ) : null}
+          {digest.hardestThisWeek.length > 0 ? (
+            <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap', alignItems: 'center' }}>
+              {digest.hardestThisWeek.map((w) => (
+                <button key={w.id} className="chip rose" onClick={() => push({ name: 'wordDetail', id: w.id })}>
+                  {w.article ? `${w.article} ` : ''}{w.german}
+                </button>
+              ))}
+              <button
+                className="btn outline"
+                style={{ marginLeft: 'auto', padding: '0.38rem 0.7rem', fontSize: '0.72rem' }}
+                onClick={() => push({ name: 'session', mode: 'flashcard', wordIds: digest.hardestThisWeek.map((w) => w.id) })}
+              >
+                <Play size={12} /> Hemen 2 dk Çalış
+              </button>
+            </div>
+          ) : (
+            <div className="muted-3" style={{ fontSize: '0.76rem' }}>Haftalık bilançon çalışma yaptıkça burada güncellenir.</div>
+          )}
+        </div>
+
+        <div className="card chart-card">
+          <div className="chart-head">
+            <div>
+              <div className="chart-title" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                <ShieldAlert size={16} style={{ color: 'var(--amber)' }} /> Hafıza Eşiği (Unutma Riski)
+              </div>
+              <div className="chart-sub">Tekrar edilen kelimelerin güncel hatırlama tahmini</div>
+            </div>
+          </div>
+          <div className="learn-stats" style={{ margin: '0.75rem 0 0.65rem' }}>
+            <div className="learn-stat green"><div className="n">{retSum.safe}</div><div className="l">Güçlü (%75+)</div></div>
+            <div className="learn-stat indigo"><div className="n">{retSum.fading}</div><div className="l">Zayıflıyor</div></div>
+            <div className="learn-stat rose"><div className="n">{retSum.critical}</div><div className="l">Kritik (&lt;%50)</div></div>
+          </div>
+          {rescueList.length > 0 ? (
+            <button
+              className="btn gradient block"
+              onClick={() => push({ name: 'session', mode: 'flashcard', wordIds: rescueList.map((w) => w.id) })}
+            >
+              <Zap size={16} /> Kurtarma Tekrarını Başlat ({rescueList.length} kelime)
+            </button>
+          ) : (
+            <div className="muted" style={{ fontSize: '0.78rem', textAlign: 'center' }}>
+              Şu an unutma eşiğinin altında kelime yok.
+            </div>
+          )}
+        </div>
+
+        <div className="card chart-card">
+          <div className="chart-head" style={{ marginBottom: '0.7rem' }}>
+            <div className="chart-title" style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+              <Trophy size={16} style={{ color: 'var(--amber)' }} /> Kişisel Rekorlarım
+            </div>
+          </div>
+          <div className="bests-grid">
+            <div className="best-tile"><span>Artikel 60sn</span><b>{personalBests.articleSwipe60}</b></div>
+            <div className="best-tile"><span>Artikel Seri</span><b>{personalBests.articleMaxStreak}</b></div>
+            <div className="best-tile"><span>Kahve Molası</span><b>{personalBests.sprintBest}</b></div>
+            <div className="best-tile"><span>Fiil Düellosu</span><b>{personalBests.verbDuelBest}</b></div>
+            <div className="best-tile"><span>Edat + Hâl</span><b>{personalBests.prepBest}</b></div>
+            <div className="best-tile"><span>Satzbau</span><b>{personalBests.satzbauBest}</b></div>
           </div>
         </div>
 

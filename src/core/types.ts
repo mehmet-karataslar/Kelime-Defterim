@@ -89,10 +89,41 @@ export interface Word {
   related: string[];
   tags: string[];
   notes?: string;
+  mnemonic?: string;
+  mnemonicAudio?: string;
   favorite: boolean;
   createdAt: number;
   srs: SrsData;
   stats: WordStats;
+}
+
+export interface PersonalBests {
+  articleSwipe60: number;
+  articleMaxStreak: number;
+  verbDuelBest: number;
+  sprintBest: number;
+  prepBest: number;
+  satzbauBest: number;
+}
+
+export interface JournalEntry {
+  id: string;
+  dateKey: string;
+  ts: number;
+  text: string;
+  targetWordIds: string[];
+  usedWordIds: string[];
+  score: number;
+  issueCount: number;
+  estimatedLevel: Level;
+}
+
+export interface ConfusionRecord {
+  pairKey: string;
+  wordA: string;
+  wordB: string;
+  count: number;
+  lastTs: number;
 }
 
 export interface Collection {
