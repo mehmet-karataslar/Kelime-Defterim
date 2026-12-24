@@ -1,48 +1,33 @@
-import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import {
-  Search, X, SlidersHorizontal, ArrowUpDown, Volume2, Heart, Clock, Plus,
-  Sparkles, Baby, Zap, Flame, Droplets, Star, AlertTriangle, BookOpen, Trash2,
+  Search, X, SlidersHorizontal, ArrowUpDown, Clock, Plus,
+  Sparkles, Baby, Zap, Flame, Droplets, Star, AlertTriangle, BookOpen, Trash2, Play,
 } from 'lucide-react';
 import { useStore } from '../../core/store';
 import { useNav } from '../../app/navigation';
-import { useI18n, useMeaning } from '../../localization';
-import {
-  Article, LEARN_LEVELS, LEVELS, Level, WORD_TYPES,
-} from '../../core/types';
-import {
-  SearchDirection, SearchSort, buildSearchIndex, highlightMatches, runWordSearch,
-} from '../../core/searchEngine';
+import { useI18n } from '../../localization';
+import { Article, LEARN_LEVELS, LEVELS, Level, WORD_TYPES } from '../../core/types';
+import { isDue } from '../../core/srs';
+import { SearchDirection, SearchSort, buildSearchIndex, runWordSearch } from '../../core/searchEngine';
 import { useSearchStore } from './searchStore';
-import { ArticleBadge, EmptyState, Modal, StatusDot, TopBar } from '../../shared/ui';
+import { EmptyState, Modal, TopBar, statusOf } from '../../shared/ui';
+import { RichWordCard, getSenseTexts, wordAccentColor } from '../../shared/WordCard';
 import { speakGerman } from '../../core/audio';
 import { toast } from '../../shared/toastStore';
 
 const UMLAUTS = ['ä', 'ö', 'ü', 'ß'] as const;
 
-function HighlightText({ text, query }: { text: string; query: string }) {
-  const parts = useMemo(() => highlightMatches(text, query), [text, query]);
-  return (
-    <>
-      {parts.map((p, i) =>
-        p.hit ? (
-          <mark key={i} className="search-hl">{p.text}</mark>
-        ) : (
-          <span key={i}>{p.text}</span>
-        ),
-      )}
-    </>
-  );
-}
-
 export default function SearchScreen() {
   const { t } = useI18n();
-  const meaning = useMeaning();
   const { push } = useNav();
 
   const words = useStore((s) => s.words);
   const collections = useStore((s) => s.collections);
-  const settings = useStore((s) => s.settings);
+  const ttsRate = useStore((s) => s.settings.ttsRate);
+  const articleColors = useStore((s) => s.settings.articleColors);
+  const meaningLang = useStore((s) => s.settings.meaningLang);
   const toggleFavorite = useStore((s) => s.toggleFavorite);
+  const addToReviewList = useStore((s) => s.addToReviewList);
 
   const {
     query, direction, level, type, article, status, collectionId, favOnly, sort, recentSearches,
@@ -55,6 +40,7 @@ export default function SearchScreen() {
   const [filterOpen, setFilterOpen] = useState(false);
   const [visibleCount, setVisibleCount] = useState(50);
 
+  const now = useMemo(() => Date.now(), [words.length, status, sort]);
   const searchIndex = useMemo(() => buildSearchIndex(words, collections), [words, collections]);
 
   const filters = useMemo(
@@ -111,15 +97,30 @@ export default function SearchScreen() {
     });
   };
 
-  const openWord = (id: string) => {
+  const openWord = useCallback((id: string) => {
     if (query.trim().length >= 2) {
       pushRecent(query);
     }
     push({ name: 'wordDetail', id });
-  };
+  }, [query, pushRecent, push]);
 
-  const speak = (text: string) =>
-    speakGerman(text, settings.ttsRate, () => toast(t('learn.ttsMissing'), 'err'));
+  const handleSpeak = useCallback((text: string) => {
+    speakGerman(text, ttsRate, () => toast(t('learn.ttsMissing'), 'err'));
+  }, [ttsRate, t]);
+
+  const handleAddToReview = useCallback((id: string) => {
+    addToReviewList([id]);
+    toast(t('detail.addedToReview'));
+  }, [addToReviewList, t]);
+
+  const startStudyResults = () => {
+    if (results.length === 0) return;
+    push({
+      name: 'session',
+      mode: 'flashcard',
+      wordIds: results.slice(0, 20).map((r) => r.word.id),
+    });
+  };
 
   const activeCollectionName = collectionId
     ? collections.find((c) => c.id === collectionId)?.name
@@ -206,12 +207,12 @@ export default function SearchScreen() {
         onClick: () => setFilters({ level: 'B2' }),
       },
       {
-        id: 'disc-all',
-        title: t('learn.allWords'),
-        sub: `${words.length} ${t('common.words')}`,
-        tone: 'indigo',
+        id: 'disc-new',
+        title: t('learn.newOnly'),
+        sub: `${words.filter((w) => w.srs.state === 'new').length} ${t('common.words')}`,
+        tone: 'green',
         icon: Sparkles,
-        onClick: () => setFilters({ level: 'A1' }),
+        onClick: () => setFilters({ status: 'new' }),
       },
     );
     return cards;
@@ -224,11 +225,14 @@ export default function SearchScreen() {
     newest: t('search.sortNewest'),
   };
 
+  const playLabel = t('learn.playAudio');
+  const favLabel = t('common.favorites');
+
   return (
     <div className="screen">
       <TopBar title={t('tabs.search')} icon={<Search size={19} />} solidProfile />
       <div className="screen-body">
-        <div className="search-sticky anim-in">
+        <div className="sr-sticky anim-in">
           <div className="search-bar search-hero">
             <Search size={18} />
             <input
@@ -236,8 +240,12 @@ export default function SearchScreen() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === 'Enter' && query.trim().length >= 2) {
-                  pushRecent(query);
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  if (e.nativeEvent.isComposing || e.keyCode === 229) return;
+                  if (query.trim().length >= 2) {
+                    pushRecent(query);
+                  }
                   inputRef.current?.blur();
                 }
               }}
@@ -247,11 +255,12 @@ export default function SearchScreen() {
               spellCheck={false}
             />
             {query ? (
-              <button className="search-clear" onClick={() => setQuery('')} aria-label={t('common.close')}>
+              <button type="button" className="search-clear" onClick={() => setQuery('')} aria-label={t('common.close')}>
                 <X size={16} />
               </button>
             ) : null}
             <button
+              type="button"
               className={`search-filter-trigger ${activeFilterCount > 0 ? 'on' : ''}`}
               onClick={() => setFilterOpen(true)}
               aria-label={t('search.filters')}
@@ -264,12 +273,7 @@ export default function SearchScreen() {
           <div className="search-controls-row">
             <div className="search-umlaut-row" aria-label="Almanca özel karakterler">
               {UMLAUTS.map((ch) => (
-                <button
-                  key={ch}
-                  type="button"
-                  className="umlaut-pill"
-                  onClick={() => insertChar(ch)}
-                >
+                <button key={ch} type="button" className="umlaut-pill" onClick={() => insertChar(ch)}>
                   {ch}
                 </button>
               ))}
@@ -282,6 +286,7 @@ export default function SearchScreen() {
               ] as [SearchDirection, string][]).map(([dir, label]) => (
                 <button
                   key={dir}
+                  type="button"
                   className={`dir-pill ${direction === dir ? 'active' : ''}`}
                   onClick={() => setDirection(dir)}
                 >
@@ -290,63 +295,66 @@ export default function SearchScreen() {
               ))}
             </div>
           </div>
-
-          <div className="filter-row" style={{ margin: '0.5rem 0 0' }}>
-            <button
-              className={`filter-chip ${favOnly ? 'active' : ''}`}
-              onClick={() => setFilters({ favOnly: !favOnly })}
-            >
-              ★ {t('common.favorites')}
-            </button>
-            {(['der', 'die', 'das'] as Article[]).map((art) => (
-              <button
-                key={art}
-                className={`filter-chip ${article === art ? 'active' : ''}`}
-                onClick={() => setFilters({ article: article === art ? null : art })}
-              >
-                {art}
-              </button>
-            ))}
-            {LEARN_LEVELS.map((lvl) => (
-              <button
-                key={lvl}
-                className={`filter-chip ${level === lvl ? 'active' : ''}`}
-                onClick={() => setFilters({ level: level === lvl ? null : lvl })}
-              >
-                {lvl}
-              </button>
-            ))}
-          </div>
-
-          {(activeFilterCount > 0 || activeCollectionName) ? (
-            <div className="active-filters-strip">
-              {activeCollectionName ? (
-                <button className="active-filter-pill" onClick={() => setFilters({ collectionId: null })}>
-                  {activeCollectionName} <X size={12} />
-                </button>
-              ) : null}
-              {type ? (
-                <button className="active-filter-pill" onClick={() => setFilters({ type: null })}>
-                  {t(`common.${type}`)} <X size={12} />
-                </button>
-              ) : null}
-              {status ? (
-                <button className="active-filter-pill" onClick={() => setFilters({ status: null })}>
-                  {t(`common.${status}`)} <X size={12} />
-                </button>
-              ) : null}
-              <button className="link-btn" style={{ fontSize: '0.72rem', marginLeft: 'auto' }} onClick={clearFilters}>
-                {t('search.clearFilters')}
-              </button>
-            </div>
-          ) : null}
         </div>
+
+        <div className="filter-row sr-quick-strip anim-in">
+          <button
+            className={`filter-chip ${favOnly ? 'active' : ''}`}
+            onClick={() => setFilters({ favOnly: !favOnly })}
+          >
+            ★ {t('common.favorites')}
+          </button>
+          {(['der', 'die', 'das'] as Article[]).map((art) => (
+            <button
+              key={art}
+              className={`filter-chip ${article === art ? 'active' : ''}`}
+              onClick={() => setFilters({ article: article === art ? null : art })}
+            >
+              {art}
+            </button>
+          ))}
+          {LEARN_LEVELS.map((lvl) => (
+            <button
+              key={lvl}
+              className={`filter-chip ${level === lvl ? 'active' : ''}`}
+              onClick={() => setFilters({ level: level === lvl ? null : lvl })}
+            >
+              {lvl}
+            </button>
+          ))}
+        </div>
+
+        {(activeFilterCount > 0 || activeCollectionName) ? (
+          <div className="active-filters-strip" style={{ marginTop: '0.2rem' }}>
+            {activeCollectionName ? (
+              <button className="active-filter-pill" onClick={() => setFilters({ collectionId: null })}>
+                {activeCollectionName} <X size={12} />
+              </button>
+            ) : null}
+            {type ? (
+              <button className="active-filter-pill" onClick={() => setFilters({ type: null })}>
+                {t(`common.${type}`)} <X size={12} />
+              </button>
+            ) : null}
+            {status ? (
+              <button className="active-filter-pill" onClick={() => setFilters({ status: null })}>
+                {t(`common.${status}`)} <X size={12} />
+              </button>
+            ) : null}
+            <button className="link-btn" style={{ fontSize: '0.72rem', marginLeft: 'auto' }} onClick={clearFilters}>
+              {t('search.clearFilters')}
+            </button>
+          </div>
+        ) : null}
 
         {!isSearching ? (
           <div className="anim-in-1">
-            <div className="search-info-banner">
-              <Sparkles size={15} />
-              <span>{t('search.searchableCount', { n: words.length, c: collections.length })}</span>
+            <div className="search-info-banner sr-tip">
+              <Sparkles size={15} style={{ flexShrink: 0 }} />
+              <div>
+                <div>{t('search.searchableCount', { n: words.length, c: collections.length })}</div>
+                <div className="sr-tip-sub">ör. gehen, gitmek, gegangen, B2</div>
+              </div>
             </div>
 
             {recentSearches.length > 0 ? (
@@ -361,18 +369,11 @@ export default function SearchScreen() {
                 <div className="recent-chips-wrap">
                   {recentSearches.map((rq) => (
                     <div key={rq} className="recent-chip">
-                      <button
-                        className="recent-chip-main"
-                        onClick={() => setQuery(rq)}
-                      >
+                      <button className="recent-chip-main" onClick={() => setQuery(rq)}>
                         <Clock size={13} />
                         <span>{rq}</span>
                       </button>
-                      <button
-                        className="recent-chip-x"
-                        onClick={() => removeRecent(rq)}
-                        aria-label={t('common.delete')}
-                      >
+                      <button className="recent-chip-x" onClick={() => removeRecent(rq)} aria-label={t('common.delete')}>
                         <X size={12} />
                       </button>
                     </div>
@@ -389,7 +390,7 @@ export default function SearchScreen() {
                 const Icon = c.icon;
                 return (
                   <button key={c.id} className="card discover-card" onClick={c.onClick}>
-                    <span className={`mode-icon ${c.tone}`} style={{ width: '2.2rem', height: '2.2rem' }}>
+                    <span className={`mode-icon ${c.tone}`} style={{ width: '2.2rem', height: '2.2rem', flexShrink: 0 }}>
                       <Icon size={16} />
                     </span>
                     <div className="discover-body">
@@ -403,12 +404,19 @@ export default function SearchScreen() {
           </div>
         ) : (
           <div className="anim-in-1">
-            <div className="sort-row" style={{ marginTop: '0.85rem' }}>
-              <span className="muted" style={{ fontSize: '0.8rem', fontWeight: 700 }}>
-                {t('search.resultsCount', { n: results.length })}
-              </span>
-              <div className="sort-select-wrap" style={{ marginLeft: 'auto' }}>
-                <span className="sort-icon"><ArrowUpDown size={14} /></span>
+            <div className="sr-results-bar">
+              <div className="vc-toolbar-left">
+                <span className="muted" style={{ fontSize: '0.8rem', fontWeight: 700 }}>
+                  {t('search.resultsCount', { n: results.length })}
+                </span>
+                {results.length > 0 ? (
+                  <button type="button" className="vc-study-btn" onClick={startStudyResults}>
+                    <Play size={11} fill="currentColor" /> Çalış
+                  </button>
+                ) : null}
+              </div>
+              <div className="sort-select-wrap">
+                <span className="sort-icon"><ArrowUpDown size={13} /></span>
                 <select
                   className="sort-select"
                   value={sort}
@@ -439,64 +447,39 @@ export default function SearchScreen() {
               </div>
             ) : (
               <>
-                <div>
-                  {visibleResults.map(({ word: w, matchKind, matchHint }) => {
-                    const accent = w.article ? settings.articleColors[w.article] : 'transparent';
-                    const primaryMeaning = meaning(w);
+                <div className="wc-list">
+                  {visibleResults.map(({ word: w, matchKind, matchHint }, idx) => {
+                    const st = statusOf(w);
+                    const senses = getSenseTexts(w, meaningLang);
+                    const matchBadge = matchHint && matchKind !== 'german' && matchKind !== 'meaning'
+                      ? `${matchKind === 'form' ? t('search.matchForm')
+                        : matchKind === 'relation' ? t('search.matchRelation')
+                        : matchKind === 'tag' ? t('search.matchTag')
+                        : t('search.matchExample')}: ${matchHint}`
+                      : undefined;
+
                     return (
-                      <div
+                      <RichWordCard
                         key={w.id}
-                        className="card word-card search-result-card"
-                        style={{ ['--accent' as string]: accent }}
-                        role="button"
-                        tabIndex={0}
-                        onClick={() => openWord(w.id)}
-                        onKeyDown={(e) => e.key === 'Enter' && openWord(w.id)}
-                      >
-                        <div className="word-main">
-                          <div className="word-top">
-                            <ArticleBadge article={w.article} />
-                            <span className="word-german">
-                              <HighlightText text={w.german} query={deferredQuery} />
-                            </span>
-                            <StatusDot word={w} />
-                          </div>
-                          <div className="word-meaning">
-                            <HighlightText text={primaryMeaning} query={deferredQuery} />
-                            {w.senses.length > 1 ? (
-                              <span className="sense-more-pill">+{w.senses.length - 1}</span>
-                            ) : null}
-                          </div>
-                          <div className="word-meta">
-                            {t(`common.${w.type}`)}
-                            {w.level ? <> · <span className="level-chip">{w.level}</span></> : null}
-                            {matchHint && matchKind !== 'german' && matchKind !== 'meaning' ? (
-                              <span className="search-match-pill">
-                                {matchKind === 'form' ? t('search.matchForm')
-                                  : matchKind === 'relation' ? t('search.matchRelation')
-                                  : matchKind === 'tag' ? t('search.matchTag')
-                                  : t('search.matchExample')}: {matchHint}
-                              </span>
-                            ) : null}
-                          </div>
-                        </div>
-                        <div className="word-actions">
-                          <button
-                            className="icon-btn sm"
-                            onClick={(e) => { e.stopPropagation(); speak(w.german); }}
-                            aria-label={t('learn.playAudio')}
-                          >
-                            <Volume2 size={15} />
-                          </button>
-                          <button
-                            className={`icon-btn sm ${w.favorite ? 'fav' : 'fav-off'}`}
-                            onClick={(e) => { e.stopPropagation(); toggleFavorite(w.id); }}
-                            aria-label={t('common.favorites')}
-                          >
-                            <Heart size={15} fill={w.favorite ? 'currentColor' : 'none'} />
-                          </button>
-                        </div>
-                      </div>
+                        word={w}
+                        meaningText={senses.primary}
+                        secondaryMeaning={senses.secondary}
+                        extraSenseCount={senses.extraCount}
+                        typeLabel={t(`common.${w.type}`)}
+                        statusLabel={t(`common.${st}`)}
+                        statusKey={st}
+                        accentColor={wordAccentColor(w, articleColors)}
+                        isDueNow={isDue(w, now)}
+                        deferRender={idx >= 8}
+                        highlightQuery={deferredQuery}
+                        matchBadge={matchBadge}
+                        playLabel={playLabel}
+                        favLabel={favLabel}
+                        onOpen={openWord}
+                        onToggleFavorite={toggleFavorite}
+                        onSpeak={handleSpeak}
+                        onAddToReview={handleAddToReview}
+                      />
                     );
                   })}
                 </div>

@@ -1,8 +1,8 @@
 import { useMemo, useState } from 'react';
 import {
   BookOpen, GraduationCap, Flame, Bell, Pencil, Sparkles, Volume2, Heart,
-  ChevronRight, Clock, PlusCircle, ClipboardList, Bookmark, ArrowDownRight,
-  Coffee, ShieldAlert,
+  ChevronRight, Play, PlusCircle, ClipboardList, Bookmark, Zap,
+  Coffee, ShieldAlert, Search,
 } from 'lucide-react';
 import { useStore } from '../../core/store';
 import { useNav } from '../../app/navigation';
@@ -11,14 +11,16 @@ import { dueWords, overdueWords, recallRate, isStruggling } from '../../core/srs
 import { todayProgress, computeStreak, wordOfDay } from '../../core/selectors';
 import { rescueQueue } from '../../core/smartMemory';
 import { ArticleBadge, ProgressRing, TopBar, Modal, Stepper } from '../../shared/ui';
+import { formatGrammarSummary, speakWordText } from '../../shared/WordCard';
 import { speakGerman } from '../../core/audio';
 import { toast } from '../../shared/toastStore';
-import { DAY, startOfDay } from '../../core/types';
+import { startOfDay } from '../../core/types';
 
 export default function HomeScreen() {
   const { t, lang } = useI18n();
   const meaning = useMeaning();
   const words = useStore((s) => s.words);
+  const collections = useStore((s) => s.collections);
   const logs = useStore((s) => s.reviewLogs);
   const settings = useStore((s) => s.settings);
   const updateSettings = useStore((s) => s.updateSettings);
@@ -31,12 +33,14 @@ export default function HomeScreen() {
   const today = startOfDay(now);
   const done = todayProgress(logs, now);
   const goalPct = settings.dailyGoal > 0 ? Math.min(100, Math.round((done / settings.dailyGoal) * 100)) : 0;
-  const due = dueWords(words, now);
-  const overdue = overdueWords(words, today);
-  const dueToday = due.length - overdue.length;
+  const due = useMemo(() => dueWords(words, now), [words, today]);
+  const overdue = useMemo(() => overdueWords(words, today), [words, today]);
+  const dueToday = Math.max(0, due.length - overdue.length);
   const streak = computeStreak(logs, now);
   const wod = useMemo(() => wordOfDay(words, now), [words, today]);
-  const learned = words.filter((w) => w.srs.state === 'learned').length;
+  const wodGrammar = useMemo(() => (wod ? formatGrammarSummary(wod) : null), [wod]);
+  const learned = useMemo(() => words.filter((w) => w.srs.state === 'learned').length, [words]);
+  const hardList = useMemo(() => words.filter(isStruggling), [words]);
   const recent = useMemo(() => [...words].sort((a, b) => b.createdAt - a.createdAt).slice(0, 3), [words]);
   const rescue = useMemo(() => rescueQueue(words, now, 15), [words, today]);
 
@@ -58,13 +62,19 @@ export default function HomeScreen() {
     push({ name: 'session', mode: 'flashcard', wordIds: pool.slice(0, 20).map((w) => w.id) });
   };
 
+  const heroStatusLine = done >= settings.dailyGoal
+    ? t('home.goalDone')
+    : due.length > 0
+      ? t('home.overdueToday', { o: overdue.length, t: dueToday })
+      : t('home.remaining', { n: Math.max(0, settings.dailyGoal - done) });
+
   return (
     <div className="screen">
       <TopBar title={t('tabs.home')} icon={<BookOpen size={19} />} />
       <div className="screen-body">
         <div className="greet-row anim-in">
           <div className="greet-avatar"><GraduationCap size={24} /></div>
-          <div>
+          <div style={{ minWidth: 0 }}>
             <div className="greet-date">{formatLocaleDate(now, lang)}</div>
             <div className="greet-title">{greeting}</div>
           </div>
@@ -76,36 +86,96 @@ export default function HomeScreen() {
             </button>
           </div>
         </div>
-        <p className="home-subtitle anim-in">{t('home.subtitle')}</p>
 
-        <div className="card goal-card anim-in-1">
-          <div className="goal-left">
-            <div className="goal-head">
-              {t('home.dailyGoal')}
-              <button className="goal-edit" onClick={() => { setGoalDraft(settings.dailyGoal); setGoalModal(true); }} aria-label={t('home.editGoal')}>
-                <Pencil size={12} />
-              </button>
+        <section className="card hm-hero anim-in-1" aria-label={t('home.dailyGoal')}>
+          <div className="lh-hero-top">
+            <div className="lh-hero-info">
+              <div className="hm-hero-eyebrow-row">
+                <span className="eyebrow">{t('home.dailyGoal')}</span>
+                <button
+                  type="button"
+                  className="goal-edit"
+                  onClick={() => { setGoalDraft(settings.dailyGoal); setGoalModal(true); }}
+                  aria-label={t('home.editGoal')}
+                >
+                  <Pencil size={12} />
+                </button>
+              </div>
+              <div className="hm-hero-num">
+                {done}<span> {t('home.ofWords', { n: settings.dailyGoal })}</span>
+              </div>
+              <p className="hm-hero-sub">{heroStatusLine}</p>
             </div>
-            <div className="goal-num">{done}<span> {t('home.ofWords', { n: settings.dailyGoal })}</span></div>
-            <div className="goal-meta">
-              <span className="chip">{t('home.completedPct', { n: goalPct })}</span>
-              <span className="remaining">
-                {done >= settings.dailyGoal ? t('home.goalDone') : t('home.remaining', { n: settings.dailyGoal - done })}
-              </span>
-            </div>
+            <ProgressRing pct={goalPct} size={62} stroke={6} small />
           </div>
-          <ProgressRing pct={goalPct} />
-        </div>
+
+          {due.length > 0 ? (
+            <button type="button" className="btn gradient block lg lh-primary-cta" onClick={startSmartReview}>
+              <span className="lh-cta-main">
+                <Play size={17} fill="currentColor" />
+                <span>{t('home.startReview')}</span>
+              </span>
+              <span className="lh-cta-badge">{due.length} {t('common.words')}</span>
+            </button>
+          ) : words.length > 0 ? (
+            <button type="button" className="btn gradient block lg lh-primary-cta" onClick={() => setTab('learn')}>
+              <span className="lh-cta-main">
+                <Sparkles size={17} />
+                <span>{t('tabs.learn')}</span>
+              </span>
+              <span className="lh-cta-badge">Hazır</span>
+            </button>
+          ) : (
+            <button type="button" className="btn gradient block lg lh-primary-cta" onClick={() => push({ name: 'wordEditor' })}>
+              <span className="lh-cta-main">
+                <PlusCircle size={17} />
+                <span>{t('home.addWord')}</span>
+              </span>
+            </button>
+          )}
+
+          <div className="lh-tool-strip">
+            <button type="button" className="lh-tool-pill" onClick={() => push({ name: 'microSprint' })}>
+              <Coffee size={13} />
+              <span>Kahve Molası · 90 sn</span>
+            </button>
+            <button
+              type="button"
+              className={`lh-tool-pill ${rescue.length > 0 ? 'amber' : ''}`}
+              onClick={() => {
+                if (rescue.length === 0) {
+                  toast('Hafıza güçlü — unutma riski yok!', 'ok');
+                  return;
+                }
+                push({ name: 'session', mode: 'flashcard', wordIds: rescue.map((w) => w.id) });
+              }}
+            >
+              <ShieldAlert size={13} />
+              <span>Kurtarma ({rescue.length})</span>
+            </button>
+            <button type="button" className="lh-tool-pill" onClick={() => setTab('search')}>
+              <Search size={13} />
+              <span>{t('common.search')}</span>
+            </button>
+          </div>
+        </section>
 
         {wod ? (
-          <div className="card wod-card anim-in-2">
+          <section className="card hm-wod anim-in-2" aria-label={t('home.wordOfDay')}>
             <div className="wod-head">
-              <Sparkles size={15} /> {t('home.wordOfDay')}
+              <Sparkles size={14} /> {t('home.wordOfDay')}
+              {wod.level ? <span className="level-chip" style={{ marginLeft: '0.2rem' }}>{wod.level}</span> : null}
               <div className="wod-actions">
-                <button className="icon-btn" onClick={() => speak(wod.german)} aria-label={t('learn.playAudio')}>
+                <button
+                  type="button"
+                  className="icon-btn"
+                  onClick={() => speak(speakWordText(wod))}
+                  aria-label={t('learn.playAudio')}
+                >
                   <Volume2 size={16} />
                 </button>
                 <button
+                  type="button"
                   className={`icon-btn ${wod.favorite ? 'fav' : ''}`}
                   onClick={() => toggleFavorite(wod.id)}
                   aria-label={t('common.favorites')}
@@ -114,123 +184,143 @@ export default function HomeScreen() {
                 </button>
               </div>
             </div>
-            <button style={{ width: '100%', textAlign: 'left' }} onClick={() => push({ name: 'wordDetail', id: wod.id })}>
+            <button
+              type="button"
+              style={{ width: '100%', textAlign: 'left' }}
+              onClick={() => push({ name: 'wordDetail', id: wod.id })}
+            >
               <div className="wod-word-row">
                 <ArticleBadge article={wod.article} solid lg />
                 <span className="wod-word">{wod.german}</span>
               </div>
               <div className="wod-meaning-row">
-                <div>
+                <div style={{ minWidth: 0 }}>
                   <div className="wod-meaning">{meaning(wod)}</div>
-                  <div className="wod-type">{t(`common.${wod.type}`)}{wod.level ? ` · ${wod.level}` : ''}</div>
+                  <div className="wod-type">
+                    {t(`common.${wod.type}`)}
+                    {wodGrammar?.text ? ` · ${wodGrammar.text}` : ''}
+                  </div>
                 </div>
                 <ChevronRight size={19} className="wod-chevron" />
               </div>
-              {wod.examples[0] ? <div className="wod-example">“{wod.examples[0].de}”</div> : null}
             </button>
-          </div>
-        ) : null}
-
-        {due.length > 0 ? (
-          <div className="review-banner anim-in-3">
-            <div>
-              <div className="review-banner-title"><Clock size={17} /> {t('home.reviewTime')}</div>
-              <div className="review-banner-sub">{t('home.waitingWords', { n: due.length })}</div>
-              <div className="review-banner-meta">{t('home.overdueToday', { o: overdue.length, t: dueToday })}</div>
-            </div>
-            <button className="btn white" onClick={startSmartReview}>{t('home.startReview')}</button>
-          </div>
-        ) : words.length > 0 ? (
-          <div className="review-banner anim-in-3">
-            <div>
-              <div className="review-banner-title"><Sparkles size={17} /> {t('home.noReview')}</div>
-            </div>
-            <button className="btn white" onClick={() => setTab('learn')}>{t('tabs.learn')}</button>
-          </div>
-        ) : null}
-
-        <div className="quick-grid anim-in-4" style={{ marginBottom: '0.7rem' }}>
-          <button className="quick-card amber" onClick={() => push({ name: 'microSprint' })}>
-            <span className="quick-icon"><Coffee size={19} /></span>
-            <div>
-              <div>Kahve Molası</div>
-              <div style={{ fontSize: '0.68rem', opacity: 0.78, fontWeight: 600 }}>90 sn hızlı tekrar</div>
-            </div>
-          </button>
-          <button
-            className="quick-card violet"
-            onClick={() => {
-              if (rescue.length === 0) {
-                toast('Unutma riski taşıyan kelime yok — harika!', 'ok');
-                return;
-              }
-              push({ name: 'session', mode: 'flashcard', wordIds: rescue.map((w) => w.id) });
-            }}
-          >
-            <span className="quick-icon"><ShieldAlert size={19} /></span>
-            <div>
-              <div>Kurtarma Tekrarı</div>
-              <div style={{ fontSize: '0.68rem', opacity: 0.78, fontWeight: 600 }}>
-                {rescue.length > 0 ? `${rescue.length} kelime bekliyor` : 'Hafıza güçlü ✓'}
+            {wod.examples[0] ? (
+              <div className="hm-wod-ex">
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <div className="hm-wod-ex-de">“{wod.examples[0].de}”</div>
+                  {wod.examples[0].tr ? <div className="hm-wod-ex-tr">{wod.examples[0].tr}</div> : null}
+                </div>
+                <button
+                  type="button"
+                  className="icon-btn sm"
+                  onClick={() => speak(wod.examples[0].de)}
+                  aria-label={t('learn.playAudio')}
+                >
+                  <Volume2 size={14} />
+                </button>
               </div>
-            </div>
-          </button>
-        </div>
+            ) : null}
+          </section>
+        ) : null}
 
-        <div className="quick-grid anim-in-4">
-          <button className="quick-card indigo" onClick={() => push({ name: 'wordEditor' })}>
-            <span className="quick-icon"><PlusCircle size={19} /></span> {t('home.addWord')}
+        <div className="hm-quick-grid anim-in-3">
+          <button type="button" className="hm-quick-card indigo" onClick={() => push({ name: 'wordEditor' })}>
+            <span className="quick-icon"><PlusCircle size={18} /></span>
+            <span className="hm-quick-text">
+              <b>{t('home.addWord')}</b>
+              <small>Yeni kayıt</small>
+            </span>
           </button>
-          <button className="quick-card violet" onClick={() => push({ name: 'sessionSetup', mode: 'meaning' })}>
-            <span className="quick-icon"><ClipboardList size={19} /></span> {t('home.solveTest')}
+          <button type="button" className="hm-quick-card violet" onClick={() => push({ name: 'sessionSetup', mode: 'meaning' })}>
+            <span className="quick-icon"><ClipboardList size={18} /></span>
+            <span className="hm-quick-text">
+              <b>{t('home.solveTest')}</b>
+              <small>Anlam testi</small>
+            </span>
           </button>
-          <button className="quick-card green" onClick={() => push({ name: 'collections' })}>
-            <span className="quick-icon"><Bookmark size={19} /></span> {t('home.myCollections')}
+          <button type="button" className="hm-quick-card green" onClick={() => push({ name: 'collections' })}>
+            <span className="quick-icon"><Bookmark size={18} /></span>
+            <span className="hm-quick-text">
+              <b>{t('home.myCollections')}</b>
+              <small>{collections.length} liste</small>
+            </span>
           </button>
           <button
-            className="quick-card rose"
+            type="button"
+            className="hm-quick-card rose"
             onClick={() => {
-              const hard = words.filter(isStruggling);
-              if (hard.length === 0) { toast(t('learn.noHard'), 'info'); return; }
-              push({ name: 'session', mode: 'flashcard', wordIds: hard.map((w) => w.id) });
+              if (hardList.length === 0) { toast(t('learn.noHard'), 'info'); return; }
+              push({ name: 'session', mode: 'hard', wordIds: hardList.slice(0, 20).map((w) => w.id) });
             }}
           >
-            <span className="quick-icon"><ArrowDownRight size={19} /></span> {t('home.hardWords')}
+            <span className="quick-icon"><Zap size={18} /></span>
+            <span className="hm-quick-text">
+              <b>{t('home.hardWords')}</b>
+              <small>{hardList.length} {t('common.words')}</small>
+            </span>
           </button>
         </div>
 
         <div className="section-head">
           <span className="section-title">{t('home.summary')}</span>
-          <button className="link-btn" onClick={() => setTab('stats')}>{t('tabs.stats')}</button>
+          <button type="button" className="link-btn" onClick={() => setTab('stats')}>{t('tabs.stats')}</button>
         </div>
-        <div className="summary-grid">
-          <div className="card summary-card"><div className="summary-num indigo">{words.length}</div><div className="summary-label">{t('home.totalWords')}</div></div>
-          <div className="card summary-card"><div className="summary-num green">{learned}</div><div className="summary-label">{t('home.learnedWords')}</div></div>
-          <div className="card summary-card"><div className="summary-num violet">{t('home.streakPill', { n: streak })}</div><div className="summary-label">{t('home.streak')}</div></div>
-          <div className="card summary-card"><div className="summary-num indigo">%{recallRate(words)}</div><div className="summary-label">{t('home.recall')}</div></div>
+        <div className="card hm-metrics anim-in-4">
+          <div className="hm-metric-cell">
+            <b className="indigo">{words.length}</b>
+            <span>Toplam</span>
+          </div>
+          <div className="hm-metric-cell">
+            <b className="green">{learned}</b>
+            <span>Öğrenilen</span>
+          </div>
+          <div className="hm-metric-cell">
+            <b className="indigo">%{recallRate(words)}</b>
+            <span>Hatırlama</span>
+          </div>
+          <div className="hm-metric-cell">
+            <b className="violet">{streak}g</b>
+            <span>Seri</span>
+          </div>
         </div>
 
         <div className="section-head">
           <span className="section-title">{t('home.recent')}</span>
-          <button className="link-btn" onClick={() => setTab('words')}>{t('common.seeAll')}</button>
+          <button type="button" className="link-btn" onClick={() => setTab('words')}>{t('common.seeAll')}</button>
         </div>
-        {recent.map((w) => (
-          <button key={w.id} className="card recent-row" onClick={() => push({ name: 'wordDetail', id: w.id })}>
-            <ArticleBadge article={w.article} solid />
-            <div>
-              <div className="recent-word">{w.german}</div>
-              <div className="recent-meaning">{meaning(w)}</div>
-            </div>
-            <span
-              className="icon-btn"
-              role="button"
-              onClick={(e) => { e.stopPropagation(); speak(w.german); }}
-              aria-label={t('learn.playAudio')}
-            >
-              <Volume2 size={15} />
-            </span>
-          </button>
-        ))}
+        {recent.map((w) => {
+          const gram = formatGrammarSummary(w);
+          return (
+            <button key={w.id} type="button" className="card hm-recent-row" onClick={() => push({ name: 'wordDetail', id: w.id })}>
+              <ArticleBadge article={w.article} solid />
+              <div className="hm-recent-body">
+                <div className="hm-recent-top">
+                  <span className="recent-word">{w.german}</span>
+                  {w.level ? <span className="level-chip">{w.level}</span> : null}
+                </div>
+                <div className="recent-meaning">
+                  {meaning(w)}
+                  {gram?.text ? <span className="hm-recent-gram"> · {gram.text}</span> : null}
+                </div>
+              </div>
+              <span
+                className="icon-btn sm"
+                role="button"
+                tabIndex={0}
+                onClick={(e) => { e.stopPropagation(); speak(speakWordText(w)); }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.stopPropagation();
+                    speak(speakWordText(w));
+                  }
+                }}
+                aria-label={t('learn.playAudio')}
+              >
+                <Volume2 size={15} />
+              </span>
+            </button>
+          );
+        })}
       </div>
 
       {goalModal ? (
