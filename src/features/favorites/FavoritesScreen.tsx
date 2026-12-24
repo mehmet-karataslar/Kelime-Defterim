@@ -30,6 +30,7 @@ import {
 
 const SOURCES: { id: QueueSource; label: string }[] = [
   { id: 'favorites', label: 'Favoriler' },
+  { id: 'focus5', label: 'Günün 5\'lisi' },
   { id: 'favHard', label: 'Zor Favoriler' },
   { id: 'favRecent', label: 'Son Eklenen' },
   { id: 'favRescue', label: 'Unutma Riski' },

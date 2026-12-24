@@ -1,6 +1,7 @@
 import { Collection, MeaningLang, Word } from '../../core/types';
 import { isStruggling } from '../../core/srs';
 import { rescueQueue } from '../../core/smartMemory';
+import { getDailyFocus } from '../../core/dailyFocus';
 import { AudioStep, PodcastSettings } from './types';
 
 function seededRand(seed: number): () => number {
@@ -56,6 +57,9 @@ export function buildQueueWords(
   switch (settings.source) {
     case 'favorites':
       pool = [...favs];
+      break;
+    case 'focus5':
+      pool = getDailyFocus(words).words;
       break;
     case 'favHard':
       pool = favs.filter((w) => isStruggling(w) || w.stats.wrong > 0);

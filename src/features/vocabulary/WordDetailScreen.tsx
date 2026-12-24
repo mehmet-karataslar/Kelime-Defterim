@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   BookOpen, Volume2, Heart, Pencil, Trash2, Share2, Clock, Bookmark,
-  ChevronRight, CheckCircle2, Lightbulb, Mic, Square, Play, Network,
+  ChevronRight, CheckCircle2, Lightbulb, Mic, Square, Play, Network, BookType, Sparkles,
 } from 'lucide-react';
+import { buildNounDeclension, buildVerbConjugation, detectArticleRule } from '../../core/germanGrammar';
 import { useStore } from '../../core/store';
 import { useNav } from '../../app/navigation';
 import { useI18n, useMeaning } from '../../localization';
@@ -28,6 +29,7 @@ export default function WordDetailScreen({ id }: { id: string }) {
   const { push, back } = useNav();
   const [confirmDel, setConfirmDel] = useState(false);
   const [colPicker, setColPicker] = useState(false);
+  const [showFullGrammar, setShowFullGrammar] = useState(false);
 
   const w = words.find((x) => x.id === id);
   const [mnemonicDraft, setMnemonicDraft] = useState(w?.mnemonic ?? '');
@@ -215,6 +217,65 @@ export default function WordDetailScreen({ id }: { id: string }) {
             </table>
           </div>
         ) : null}
+
+        {(w.type === 'noun' && w.article) || w.type === 'verb' ? (() => {
+          const rule = w.type === 'noun' ? detectArticleRule(w.german) : null;
+          return (
+            <div className="card detail-section anim-in-2">
+              <button
+                type="button"
+                style={{ width: '100%', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}
+                onClick={() => setShowFullGrammar((v) => !v)}
+              >
+                <span className="detail-section-title" style={{ margin: 0, display: 'inline-flex', alignItems: 'center', gap: 6 }}>
+                  <BookType size={13} style={{ color: 'var(--primary)' }} />
+                  {w.type === 'noun' ? 'Artikel Kuralı & 4 Hâl Tablosu' : 'Tam Fiil Çekim Tablosu (4 Zaman)'}
+                </span>
+                <span className="link-btn" style={{ fontSize: '0.72rem' }}>{showFullGrammar ? 'Gizle' : 'Göster'}</span>
+              </button>
+              {rule ? (
+                <div className="grammar-rule-banner" style={{ marginTop: '0.55rem' }}>
+                  <Sparkles size={13} />
+                  <span><strong>{rule.suffix}</strong> → <strong>{rule.article}</strong> ({rule.confidence}) · {rule.ruleTr}</span>
+                </div>
+              ) : null}
+              {showFullGrammar ? (
+                <div className="grammar-table-scroll" style={{ marginTop: '0.55rem' }}>
+                  {w.type === 'noun' && w.article ? (
+                    <table className="grammar-table">
+                      <thead><tr><th>Hâl</th><th>Belirli</th><th>Belirsiz</th><th>Çoğul</th></tr></thead>
+                      <tbody>
+                        {buildNounDeclension(w.german, w.article, w.noun?.plural, w.noun?.nDeclension).map((r) => (
+                          <tr key={r.caseName}>
+                            <td><strong>{r.caseName}</strong></td>
+                            <td>{r.singularDef}</td>
+                            <td>{r.singularIndef}</td>
+                            <td>{r.pluralDef}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  ) : (
+                    <table className="grammar-table">
+                      <thead><tr><th>Şahıs</th><th>Präsens</th><th>Präteritum</th><th>Perfekt</th><th>Konj. II</th></tr></thead>
+                      <tbody>
+                        {buildVerbConjugation(w.german, w.verb).map((r) => (
+                          <tr key={r.pronoun}>
+                            <td><strong>{r.pronoun}</strong></td>
+                            <td>{r.praesens}</td>
+                            <td>{r.praeteritum}</td>
+                            <td>{r.perfekt}</td>
+                            <td>{r.konjunktiv2}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  )}
+                </div>
+              ) : null}
+            </div>
+          );
+        })() : null}
 
         {w.examples.length > 0 ? (
           <div className="card detail-section anim-in-2">

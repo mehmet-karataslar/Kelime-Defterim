@@ -1,6 +1,6 @@
 export type PlaybackPresetId = 'activeRecall' | 'classic' | 'reverse' | 'quickScan' | 'immersion';
 export type PlaybackViewMode = 'slide' | 'car';
-export type QueueSource = 'favorites' | 'favHard' | 'favRecent' | 'favRescue' | 'rescue' | 'collection';
+export type QueueSource = 'favorites' | 'focus5' | 'favHard' | 'favRecent' | 'favRescue' | 'rescue' | 'collection';
 export type QueueSort = 'recent' | 'hardest' | 'shuffle' | 'alpha';
 export type SleepTimerMinutes = 0 | 5 | 10 | 15 | 30;
 export type ExampleCount = 0 | 1 | 2;

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { Capacitor } from '@capacitor/core';
-import { Home, Heart, Search, BookOpen, GraduationCap } from 'lucide-react';
+import { Home, Heart, Search, BookOpen, GraduationCap, FolderOpen } from 'lucide-react';
 import { useStore } from '../core/store';
 import { useNav, NavTab, Route } from './navigation';
 import { useI18n } from '../localization';
@@ -34,6 +34,15 @@ import RoleplayScreen from '../features/practice/RoleplayScreen';
 import WordFamilyScreen from '../features/vocabulary/WordFamilyScreen';
 import MicroJournalScreen from '../features/practice/MicroJournalScreen';
 import DebateDefenseScreen from '../features/practice/DebateDefenseScreen';
+import CheatSheetsScreen from '../features/practice/CheatSheetsScreen';
+import CustomScriptsScreen from '../features/practice/CustomScriptsScreen';
+import SmartExtractScreen from '../features/tools/SmartExtractScreen';
+import QuickInboxScreen from '../features/tools/QuickInboxScreen';
+import GrammarCheatScreen from '../features/tools/GrammarCheatScreen';
+import BlindSpotScreen from '../features/tools/BlindSpotScreen';
+import ClozeListeningScreen from '../features/learning/ClozeListeningScreen';
+import { initShareInboxListener } from '../features/tools/inboxStore';
+import { initNotificationQuizListener } from '../features/notifications/service';
 import Onboarding from '../features/onboarding/Onboarding';
 import { syncNotificationSchedule, notifyOnOpen } from '../features/notifications/service';
 import { syncWidgetSnapshot } from '../features/widgets/service';
@@ -44,7 +53,7 @@ function RouteView({ route }: { route: Route }) {
     case 'collections': return <CollectionsScreen />;
     case 'collectionDetail': return <CollectionDetailScreen id={route.id} />;
     case 'wordDetail': return <WordDetailScreen id={route.id} />;
-    case 'wordEditor': return <WordEditorScreen id={route.id} />;
+    case 'wordEditor': return <WordEditorScreen id={route.id} prefillGerman={route.prefillGerman} />;
     case 'sessionSetup': return <SessionSetupScreen mode={route.mode} collectionId={route.collectionId} />;
     case 'session': return <SessionScreen mode={route.mode} wordIds={route.wordIds} collectionId={route.collectionId} level={route.level} />;
     case 'doctorDialogues': return <DoctorDialoguesScreen />;
@@ -62,16 +71,24 @@ function RouteView({ route }: { route: Route }) {
     case 'wordFamily': return <WordFamilyScreen wordId={route.wordId} />;
     case 'microJournal': return <MicroJournalScreen />;
     case 'debateDefense': return <DebateDefenseScreen />;
+    case 'smartExtract': return <SmartExtractScreen initialText={route.initialText} />;
+    case 'cheatSheets': return <CheatSheetsScreen />;
+    case 'customScripts': return <CustomScriptsScreen />;
+    case 'grammarCheat': return <GrammarCheatScreen />;
+    case 'blindSpots': return <BlindSpotScreen />;
+    case 'quickInbox': return <QuickInboxScreen />;
+    case 'clozeListening': return <ClozeListeningScreen />;
   }
 }
 
-const NAV_TABS: NavTab[] = ['home', 'favorites', 'search', 'words', 'learn'];
+const NAV_TABS: NavTab[] = ['home', 'words', 'search', 'collections', 'favorites', 'learn'];
 
 const TAB_ICONS: Record<NavTab, typeof Home> = {
   home: Home,
-  favorites: Heart,
-  search: Search,
   words: BookOpen,
+  search: Search,
+  collections: FolderOpen,
+  favorites: Heart,
   learn: GraduationCap,
 };
 
@@ -133,6 +150,15 @@ export default function App() {
       settings.quietStart, settings.quietEnd]);
 
   useEffect(() => {
+    const cleanShare = initShareInboxListener();
+    const cleanQuiz = initNotificationQuizListener();
+    return () => {
+      cleanShare();
+      cleanQuiz();
+    };
+  }, []);
+
+  useEffect(() => {
     if (settings.onboarded && !openNotified) {
       openNotified = true;
       void notifyOnOpen();
@@ -180,13 +206,15 @@ export default function App() {
     || top?.name === 'articleSwipe'
     || top?.name === 'satzbau'
     || top?.name === 'verbDuel'
-    || top?.name === 'prepTrainer';
+    || top?.name === 'prepTrainer'
+    || top?.name === 'clozeListening';
 
   const tabScreen =
     tab === 'home' ? <HomeScreen /> :
-    tab === 'favorites' ? <FavoritesScreen /> :
-    tab === 'search' ? <SearchScreen /> :
     tab === 'words' ? <VocabularyScreen /> :
+    tab === 'search' ? <SearchScreen /> :
+    tab === 'collections' ? <CollectionsScreen asTab /> :
+    tab === 'favorites' ? <FavoritesScreen /> :
     tab === 'learn' ? <LearnScreen /> :
     tab === 'stats' ? <StatsScreen /> :
     <SettingsScreen />;

@@ -13,7 +13,7 @@ import { Settings, UiLang, WidgetConfig, uid } from '../../core/types';
 import { TopBar, Switch, Stepper, Modal, ConfirmModal } from '../../shared/ui';
 import { toast } from '../../shared/toastStore';
 import { downloadJson, downloadCsv } from '../backup/exporters';
-import { enableNotifications, sendTestNotification, syncNotificationSchedule } from '../notifications/service';
+import { enableNotifications, sendTestNotification, sendInteractiveQuizNotification, syncNotificationSchedule } from '../notifications/service';
 import { speakGerman } from '../../core/audio';
 import WidgetPreview from '../widgets/WidgetPreview';
 import { pinWidget, syncWidgetSnapshot } from '../widgets/service';
@@ -157,6 +157,65 @@ export default function SettingsScreen() {
       />
       <div className="screen-body">
         <p className="muted anim-in" style={{ fontSize: '0.85rem', margin: '0.9rem 0 0' }}>{t('settings.subtitle')}</p>
+
+        <div className="settings-group anim-in-1">
+          <div className="settings-group-title">{t('settings.update')}</div>
+          <div className="card settings-card" style={{ padding: '1rem' }}>
+            <div className="upd-current">
+              <span className="setting-icon" style={{ background: 'var(--green-tint)', color: 'var(--green)' }}><RefreshCw size={16} /></span>
+              <span className="setting-label">{t('settings.updateCurrent')}</span>
+              <span className="setting-value">v{APP_VERSION}</span>
+            </div>
+            <button className="btn primary block" style={{ marginTop: '0.8rem' }} onClick={() => void checkUpdate()} disabled={updPhase === 'checking' || updPhase === 'downloading' || updPhase === 'verifying'}>
+              <RefreshCw size={16} className={updPhase === 'checking' ? 'spin' : ''} />
+              {updPhase === 'checking' ? t('settings.updateChecking') : t('settings.updateCheck')}
+            </button>
+
+            {updPhase === 'uptodate' ? (
+              <div className="upd-status ok"><CheckCircle2 size={16} /> {t('settings.updateUpToDate')}</div>
+            ) : null}
+            {updPhase === 'found' && release ? (
+              <div className="upd-release">
+                <div className="upd-release-head">
+                  <span className="upd-tag">{release.tag}</span>
+                  <b>{t('settings.updateFound')}</b>
+                </div>
+                <div className="upd-size">{t('settings.updateSize')}: {formatBytes(release.apkSize)}</div>
+                {release.notes ? (
+                  <>
+                    <div className="field-label" style={{ marginTop: '0.6rem' }}>{t('settings.updateNotes')}</div>
+                    <pre className="upd-notes">{release.notes}</pre>
+                  </>
+                ) : null}
+                {!Capacitor.isNativePlatform() ? (
+                  <p className="muted-3" style={{ fontSize: '0.7rem', margin: '0.5rem 0' }}>{t('settings.updateWebNote')}</p>
+                ) : null}
+                <button className="btn gradient block" onClick={startDownload}>{t('settings.updateDownload')}</button>
+              </div>
+            ) : null}
+            {updPhase === 'downloading' ? (
+              <div className="upd-status">
+                <div className="upd-progress-head"><span>{t('settings.updateDownloading')}</span><b>{updProgress}%</b></div>
+                <div className="upd-track"><div className="upd-fill" style={{ width: `${updProgress}%` }} /></div>
+              </div>
+            ) : null}
+            {updPhase === 'verifying' ? <div className="upd-status">{t('settings.updateVerifying')}</div> : null}
+            {updPhase === 'installing' ? <div className="upd-status ok"><CheckCircle2 size={16} /> {t('settings.updateInstalling')}</div> : null}
+            {updPhase === 'permission' ? (
+              <div className="upd-status warn">
+                <AlertCircle size={16} /> {t('settings.updatePermission')}
+                <button className="btn outline" style={{ marginTop: '0.5rem', padding: '0.5rem 0.9rem', fontSize: '0.78rem' }}
+                  onClick={async () => { const ok = await retryInstall(); if (ok) setUpdPhase('installing'); }}>{t('settings.updateRetry')}</button>
+              </div>
+            ) : null}
+            {updPhase === 'failed' ? (
+              <div className="upd-status err">
+                <AlertCircle size={16} /> {t('settings.updateFailed')}{updError ? ` — ${updError}` : ''}
+                <button className="btn outline" style={{ marginTop: '0.5rem', padding: '0.5rem 0.9rem', fontSize: '0.78rem' }} onClick={() => void checkUpdate()}>{t('settings.updateRetry')}</button>
+              </div>
+            ) : null}
+          </div>
+        </div>
 
         <div className="settings-group anim-in-1">
           <div className="settings-group-title">{t('settings.langLearning')}</div>
@@ -385,6 +444,13 @@ export default function SettingsScreen() {
                   <span className="setting-label" style={{ paddingLeft: '2.95rem', color: 'var(--primary)' }}>{t('settings.notifTest')}</span>
                   <ChevronRight size={16} style={{ color: 'var(--text-3)' }} />
                 </button>
+                <button className="setting-row" onClick={async () => {
+                  const ok = await sendInteractiveQuizNotification();
+                  toast(ok ? 'İnteraktif quiz bildirimi gönderildi!' : t('settings.notifPermission'), ok ? 'ok' : 'err');
+                }}>
+                  <span className="setting-label" style={{ paddingLeft: '2.95rem', color: 'var(--violet)' }}>İnteraktif Quiz Bildirimi Test Et (der/die/das)</span>
+                  <ChevronRight size={16} style={{ color: 'var(--text-3)' }} />
+                </button>
               </>
             ) : null}
           </div>
@@ -550,65 +616,6 @@ export default function SettingsScreen() {
                   </button>
                 ) : null}
               </>
-            ) : null}
-          </div>
-        </div>
-
-        <div className="settings-group">
-          <div className="settings-group-title">{t('settings.update')}</div>
-          <div className="card settings-card" style={{ padding: '1rem' }}>
-            <div className="upd-current">
-              <span className="setting-icon" style={{ background: 'var(--green-tint)', color: 'var(--green)' }}><RefreshCw size={16} /></span>
-              <span className="setting-label">{t('settings.updateCurrent')}</span>
-              <span className="setting-value">v{APP_VERSION}</span>
-            </div>
-            <button className="btn primary block" style={{ marginTop: '0.8rem' }} onClick={() => void checkUpdate()} disabled={updPhase === 'checking' || updPhase === 'downloading' || updPhase === 'verifying'}>
-              <RefreshCw size={16} className={updPhase === 'checking' ? 'spin' : ''} />
-              {updPhase === 'checking' ? t('settings.updateChecking') : t('settings.updateCheck')}
-            </button>
-
-            {updPhase === 'uptodate' ? (
-              <div className="upd-status ok"><CheckCircle2 size={16} /> {t('settings.updateUpToDate')}</div>
-            ) : null}
-            {updPhase === 'found' && release ? (
-              <div className="upd-release">
-                <div className="upd-release-head">
-                  <span className="upd-tag">{release.tag}</span>
-                  <b>{t('settings.updateFound')}</b>
-                </div>
-                <div className="upd-size">{t('settings.updateSize')}: {formatBytes(release.apkSize)}</div>
-                {release.notes ? (
-                  <>
-                    <div className="field-label" style={{ marginTop: '0.6rem' }}>{t('settings.updateNotes')}</div>
-                    <pre className="upd-notes">{release.notes}</pre>
-                  </>
-                ) : null}
-                {!Capacitor.isNativePlatform() ? (
-                  <p className="muted-3" style={{ fontSize: '0.7rem', margin: '0.5rem 0' }}>{t('settings.updateWebNote')}</p>
-                ) : null}
-                <button className="btn gradient block" onClick={startDownload}>{t('settings.updateDownload')}</button>
-              </div>
-            ) : null}
-            {updPhase === 'downloading' ? (
-              <div className="upd-status">
-                <div className="upd-progress-head"><span>{t('settings.updateDownloading')}</span><b>{updProgress}%</b></div>
-                <div className="upd-track"><div className="upd-fill" style={{ width: `${updProgress}%` }} /></div>
-              </div>
-            ) : null}
-            {updPhase === 'verifying' ? <div className="upd-status">{t('settings.updateVerifying')}</div> : null}
-            {updPhase === 'installing' ? <div className="upd-status ok"><CheckCircle2 size={16} /> {t('settings.updateInstalling')}</div> : null}
-            {updPhase === 'permission' ? (
-              <div className="upd-status warn">
-                <AlertCircle size={16} /> {t('settings.updatePermission')}
-                <button className="btn outline" style={{ marginTop: '0.5rem', padding: '0.5rem 0.9rem', fontSize: '0.78rem' }}
-                  onClick={async () => { const ok = await retryInstall(); if (ok) setUpdPhase('installing'); }}>{t('settings.updateRetry')}</button>
-              </div>
-            ) : null}
-            {updPhase === 'failed' ? (
-              <div className="upd-status err">
-                <AlertCircle size={16} /> {t('settings.updateFailed')}{updError ? ` — ${updError}` : ''}
-                <button className="btn outline" style={{ marginTop: '0.5rem', padding: '0.5rem 0.9rem', fontSize: '0.78rem' }} onClick={() => void checkUpdate()}>{t('settings.updateRetry')}</button>
-              </div>
             ) : null}
           </div>
         </div>

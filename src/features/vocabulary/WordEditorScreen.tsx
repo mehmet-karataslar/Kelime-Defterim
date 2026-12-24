@@ -11,8 +11,9 @@ import {
 } from '../../core/types';
 import { TopBar, Modal, Switch } from '../../shared/ui';
 import { toast } from '../../shared/toastStore';
+import { detectArticleRule } from '../../core/germanGrammar';
 
-export default function WordEditorScreen({ id }: { id?: string }) {
+export default function WordEditorScreen({ id, prefillGerman }: { id?: string; prefillGerman?: string }) {
   const { t } = useI18n();
   const words = useStore((s) => s.words);
   const collections = useStore((s) => s.collections);
@@ -23,7 +24,18 @@ export default function WordEditorScreen({ id }: { id?: string }) {
   const { back, push } = useNav();
 
   const existing = id ? words.find((w) => w.id === id) : undefined;
-  const [draft, setDraft] = useState<Word>(() => existing ? structuredClone(existing) : newWord());
+  const [draft, setDraft] = useState<Word>(() => {
+    if (existing) return structuredClone(existing);
+    const base = newWord();
+    if (prefillGerman) {
+      base.german = prefillGerman;
+      const rule = detectArticleRule(prefillGerman);
+      if (rule && /^[A-ZÄÖÜ]/.test(prefillGerman.trim())) {
+        base.article = rule.article;
+      }
+    }
+    return base;
+  });
   const [mode, setMode] = useState<'quick' | 'detailed'>('quick');
   const [dirty, setDirty] = useState(false);
   const [discardOpen, setDiscardOpen] = useState(false);

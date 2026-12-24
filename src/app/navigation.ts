@@ -1,16 +1,16 @@
 import { create } from 'zustand';
 import { StudyMode, Level } from '../core/types';
 
-export type Tab = 'home' | 'favorites' | 'search' | 'words' | 'learn' | 'stats' | 'settings';
+export type Tab = 'home' | 'words' | 'search' | 'collections' | 'favorites' | 'learn' | 'stats' | 'settings';
 export type NavTab = Exclude<Tab, 'stats' | 'settings'>;
-export type LearnSection = 'overview' | 'modes' | 'reflex' | 'practice';
+export type LearnSection = 'overview' | 'modes' | 'reflex' | 'practice' | 'tools';
 export type FavSection = 'queue' | 'flow' | 'audio';
 
 export type Route =
   | { name: 'collections' }
   | { name: 'collectionDetail'; id: string }
   | { name: 'wordDetail'; id: string }
-  | { name: 'wordEditor'; id?: string }
+  | { name: 'wordEditor'; id?: string; prefillGerman?: string }
   | { name: 'sessionSetup'; mode?: StudyMode; collectionId?: string }
   | { name: 'session'; mode: StudyMode; wordIds: string[]; collectionId?: string; level?: Level | null }
   | { name: 'doctorDialogues' }
@@ -27,7 +27,14 @@ export type Route =
   | { name: 'roleplay' }
   | { name: 'wordFamily'; wordId?: string }
   | { name: 'microJournal' }
-  | { name: 'debateDefense' };
+  | { name: 'debateDefense' }
+  | { name: 'smartExtract'; initialText?: string }
+  | { name: 'cheatSheets' }
+  | { name: 'customScripts' }
+  | { name: 'grammarCheat' }
+  | { name: 'blindSpots' }
+  | { name: 'quickInbox' }
+  | { name: 'clozeListening' };
 
 interface NavState {
   tab: Tab;

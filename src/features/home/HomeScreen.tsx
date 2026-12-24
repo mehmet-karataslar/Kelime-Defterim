@@ -2,8 +2,11 @@ import { useMemo, useState } from 'react';
 import {
   BookOpen, GraduationCap, Flame, Bell, Pencil, Sparkles, Volume2, Heart,
   ChevronRight, Play, PlusCircle, ClipboardList, Bookmark, Zap,
-  Coffee, ShieldAlert, Search,
+  Coffee, ShieldAlert, Search, RefreshCw, Check, Headphones, Inbox, FileSearch, Crosshair,
 } from 'lucide-react';
+import { getDailyFocus, toggleFocusChecked } from '../../core/dailyFocus';
+import { useInboxStore } from '../tools/inboxStore';
+import { startPodcast } from '../favorites/podcastEngine';
 import { useStore } from '../../core/store';
 import { useNav } from '../../app/navigation';
 import { useI18n, useMeaning, formatLocaleDate } from '../../localization';
@@ -43,6 +46,15 @@ export default function HomeScreen() {
   const hardList = useMemo(() => words.filter(isStruggling), [words]);
   const recent = useMemo(() => [...words].sort((a, b) => b.createdAt - a.createdAt).slice(0, 3), [words]);
   const rescue = useMemo(() => rescueQueue(words, now, 15), [words, today]);
+  const inboxCount = useInboxStore((s) => s.items.length);
+  const [focusRefresh, setFocusRefresh] = useState(0);
+  const [focusChecked, setFocusChecked] = useState<string[]>(() => getDailyFocus(words).checkedIds);
+  const focusData = useMemo(() => getDailyFocus(words, focusRefresh > 0), [words, today, focusRefresh]);
+  const focusWords = focusData.words;
+
+  const onToggleFocus = (id: string) => {
+    setFocusChecked(toggleFocusChecked(id));
+  };
 
   const hour = new Date(now).getHours();
   const greeting =
@@ -222,6 +234,93 @@ export default function HomeScreen() {
             ) : null}
           </section>
         ) : null}
+
+        {focusWords.length > 0 ? (
+          <section className="card focus5-card anim-in-2" aria-label="Günün Odak 5'lisi">
+            <div className="focus5-head">
+              <div>
+                <div className="focus5-eyebrow">GÜNÜN ODAK 5'LİSİ</div>
+                <div className="focus5-sub">{focusChecked.length}/5 tamamlandı · Bugün sadece bunlara odaklan</div>
+              </div>
+              <div style={{ display: 'flex', gap: '0.35rem' }}>
+                <button
+                  type="button"
+                  className="icon-btn sm"
+                  onClick={() => startPodcast({ queueIds: focusWords.map((w) => w.id) })}
+                  aria-label="5'liyi podcast dinle"
+                >
+                  <Headphones size={14} />
+                </button>
+                <button
+                  type="button"
+                  className="icon-btn sm ghost"
+                  onClick={() => { setFocusRefresh((n) => n + 1); setFocusChecked([]); }}
+                  aria-label="Yenile"
+                >
+                  <RefreshCw size={13} />
+                </button>
+              </div>
+            </div>
+            <div className="focus5-list">
+              {focusWords.map((fw) => {
+                const checked = focusChecked.includes(fw.id);
+                return (
+                  <div key={fw.id} className={`focus5-row ${checked ? 'done' : ''}`}>
+                    <button
+                      type="button"
+                      className={`focus5-check ${checked ? 'on' : ''}`}
+                      onClick={() => onToggleFocus(fw.id)}
+                      aria-label="Tamamlandı"
+                    >
+                      {checked ? <Check size={12} strokeWidth={3} /> : null}
+                    </button>
+                    <button
+                      type="button"
+                      className="focus5-main"
+                      onClick={() => push({ name: 'wordDetail', id: fw.id })}
+                    >
+                      <ArticleBadge article={fw.article} />
+                      <span className="focus5-de">{fw.german}</span>
+                      <span className="focus5-tr">{meaning(fw)}</span>
+                    </button>
+                    <button
+                      type="button"
+                      className="icon-btn sm ghost"
+                      onClick={() => speak(speakWordText(fw))}
+                      aria-label="Dinle"
+                    >
+                      <Volume2 size={13} />
+                    </button>
+                  </div>
+                );
+              })}
+            </div>
+            <button
+              type="button"
+              className="btn outline block"
+              style={{ marginTop: '0.6rem', padding: '0.5rem', fontSize: '0.78rem' }}
+              onClick={() => push({ name: 'session', mode: 'meaning', wordIds: focusWords.map((w) => w.id) })}
+            >
+              <Play size={13} fill="currentColor" /> 5'liyi 1 dk Kontrol Et
+            </button>
+          </section>
+        ) : null}
+
+        <div className="hm-tool-pills anim-in-3">
+          <button type="button" className="hm-tool-pill" onClick={() => push({ name: 'cheatSheets' })}>
+            <Zap size={14} style={{ color: 'var(--rose)' }} /> Acil Kartlar
+          </button>
+          <button type="button" className="hm-tool-pill" onClick={() => push({ name: 'quickInbox' })}>
+            <Inbox size={14} style={{ color: 'var(--primary)' }} /> Hızlı Kutu
+            {inboxCount > 0 ? <span className="hm-pill-badge">{inboxCount}</span> : null}
+          </button>
+          <button type="button" className="hm-tool-pill" onClick={() => push({ name: 'smartExtract' })}>
+            <FileSearch size={14} style={{ color: 'var(--green)' }} /> Metin Ayıkla
+          </button>
+          <button type="button" className="hm-tool-pill" onClick={() => push({ name: 'blindSpots' })}>
+            <Crosshair size={14} style={{ color: 'var(--violet)' }} /> Kör Nokta
+          </button>
+        </div>
 
         <div className="hm-quick-grid anim-in-3">
           <button type="button" className="hm-quick-card indigo" onClick={() => push({ name: 'wordEditor' })}>

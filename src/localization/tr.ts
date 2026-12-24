@@ -1,6 +1,6 @@
 export const tr = {
   appName: 'Kelime Defterim',
-  tabs: { home: 'Ana Sayfa', favorites: 'Favorilerim', words: 'Kelimelerim', search: 'Ara', learn: 'Öğren', stats: 'İstatistikler', settings: 'Ayarlar' },
+  tabs: { home: 'Ana Sayfa', favorites: 'Favori', words: 'Kelimeler', search: 'Ara', collections: 'Koleksiyon', learn: 'Öğren', stats: 'İstatistikler', settings: 'Ayarlar' },
   common: {
     save: 'Kaydet', cancel: 'Vazgeç', delete: 'Sil', edit: 'Düzenle', close: 'Kapat',
     back: 'Geri', all: 'Tümü', favorites: 'Favoriler', search: 'Ara', add: 'Ekle',

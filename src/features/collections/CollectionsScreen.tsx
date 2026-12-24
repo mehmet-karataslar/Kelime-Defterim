@@ -79,7 +79,7 @@ function CollectionEditor({ existing, onClose }: { existing?: Collection; onClos
   );
 }
 
-export function CollectionsScreen() {
+export function CollectionsScreen({ asTab }: { asTab?: boolean } = {}) {
   const { t } = useI18n();
   const collections = useStore((s) => s.collections);
   const words = useStore((s) => s.words);
@@ -89,8 +89,8 @@ export function CollectionsScreen() {
 
   return (
     <div className="screen">
-      <TopBar title={t('collections.title')} icon={<FolderOpen size={18} />} onBack={back} />
-      <div className="screen-body no-nav">
+      <TopBar title={t('collections.title')} icon={<FolderOpen size={18} />} onBack={asTab ? undefined : back} />
+      <div className={asTab ? 'screen-body' : 'screen-body no-nav'}>
         <p className="muted anim-in" style={{ fontSize: '0.85rem', margin: '0.9rem 0' }}>{t('collections.subtitle')}</p>
         {collections.length === 0 ? (
           <EmptyState icon={<FolderOpen size={28} />} title={t('collections.empty')} desc={t('collections.emptyDesc')}

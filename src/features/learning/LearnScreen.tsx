@@ -5,6 +5,7 @@ import {
   Stethoscope, Building2, FileCheck2, Check, Baby, Settings,
   Coffee, Layers, Shuffle, Swords, Compass, GitBranch, Mic, MessageSquare,
   BookMarked, Network, ShieldAlert, BarChart3, Scale, Filter, Clock, Trophy,
+  FileSearch, Inbox, Crosshair, BookType, FileText, Wrench,
 } from 'lucide-react';
 import { useStore } from '../../core/store';
 import { LearnSection, Route, useNav } from '../../app/navigation';
@@ -96,7 +97,23 @@ const PRACTICE_GROUPS: { title: string; items: PracticeItem[] }[] = [
         color: 'rose',
         title: 'Tartışma & Kendini Savunma',
         chip: 'A2–B2',
-        desc: 'Siyaset, doktor, iş yeri, ev sahibi, avukat ve mahkemede savunma adımları & 180 kelime',
+        desc: 'Siyaset, doktor, iş, ev sahibi, kurum, tüketici, avukat ve mahkeme: 90 kalıp, 8 diyalog, 8 prova, 320 kelime',
+      },
+      {
+        route: { name: 'cheatSheets' },
+        icon: Zap,
+        color: 'amber',
+        title: '30 Sn Acil Durum Kartları',
+        chip: '48 Cümle',
+        desc: '112, kaza, şantiye, doktor, telefon ve resmî kurum için büyük ekranlı anında sesli kartlar',
+      },
+      {
+        route: { name: 'customScripts' },
+        icon: FileText,
+        color: 'violet',
+        title: 'Kendi Görüşme Senaryon',
+        chip: 'Podcast+Prova',
+        desc: 'Kendi konuşma metnini yaz, Podcast gibi dinle ve Gölgeleme ile sesli prova et',
       },
       {
         route: { name: 'roleplay' },
@@ -150,8 +167,9 @@ const PRACTICE_GROUPS: { title: string; items: PracticeItem[] }[] = [
 const TABS: { id: LearnSection; label: string; icon: typeof Compass; count?: number }[] = [
   { id: 'overview', label: 'Özet', icon: Compass },
   { id: 'modes', label: 'Modlar', icon: Layers, count: ALL_MODES.length },
-  { id: 'reflex', label: 'Refleks', icon: Zap, count: 6 },
-  { id: 'practice', label: 'Pratik', icon: MessageSquare, count: 9 },
+  { id: 'reflex', label: 'Refleks', icon: Zap, count: 7 },
+  { id: 'practice', label: 'Pratik', icon: MessageSquare, count: 11 },
+  { id: 'tools', label: 'Araçlar', icon: Wrench, count: 4 },
 ];
 
 export default function LearnScreen() {
@@ -171,6 +189,7 @@ export default function LearnScreen() {
     modes: null,
     reflex: null,
     practice: null,
+    tools: null,
   });
 
   const selectedLevels: Level[] = settings.learnLevels ?? [];
@@ -757,6 +776,20 @@ export default function LearnScreen() {
                 })}
               </div>
 
+              <button type="button" className="card lh-wide-drill" onClick={() => push({ name: 'clozeListening' })}>
+                <span className="mode-icon blue lh-area-icon"><Headphones size={20} /></span>
+                <div className="lh-area-body">
+                  <div className="lh-area-head">
+                    <span className="lh-area-title">Cümle İçi Dinleme & Boşluk</span>
+                    <span className="chip">0.85x–1.15x</span>
+                  </div>
+                  <p className="lh-area-desc">
+                    Gerçek cümleyi kademeli hızda dinle, gizlenen kelimeyi seç veya yaz
+                  </p>
+                </div>
+                <ChevronRight size={18} className="lh-area-chev" />
+              </button>
+
               <button type="button" className="card lh-wide-drill" onClick={() => push({ name: 'confusionPairs' })}>
                 <span className="mode-icon magenta lh-area-icon"><GitBranch size={20} /></span>
                 <div className="lh-area-body">
@@ -770,6 +803,70 @@ export default function LearnScreen() {
                 </div>
                 <ChevronRight size={18} className="lh-area-chev" />
               </button>
+            </>
+          ) : null}
+
+          {learnSection === 'tools' ? (
+            <>
+              <div className="lh-tab-intro">
+                <p>Akıllı metin ayıklama, paylaşım kutusu, kör nokta teşhisi ve çevrimdışı gramer asistanı.</p>
+              </div>
+              <div className="lh-practice-list">
+                {[
+                  {
+                    route: { name: 'smartExtract' } as Route,
+                    icon: FileSearch,
+                    color: 'green',
+                    title: 'Metinden Kelime Yakala',
+                    chip: 'Smart Paste',
+                    desc: 'Mektup/WhatsApp metnini yapıştır; bilmediğin kelimeleri anında ayıkla',
+                  },
+                  {
+                    route: { name: 'quickInbox' } as Route,
+                    icon: Inbox,
+                    color: 'indigo',
+                    title: 'Hızlı Yakalama Kutusu',
+                    chip: 'Paylaş→App',
+                    desc: 'Android Paylaş menüsünden veya hızlıca attığın kelimeleri akşam deftere al',
+                  },
+                  {
+                    route: { name: 'blindSpots' } as Route,
+                    icon: Crosshair,
+                    color: 'rose',
+                    title: 'Kişisel Kör Nokta Radarı',
+                    chip: '14 Gün',
+                    desc: 'En çok takıldığın artikel/seviyeyi tespit edip 3 dk özel reçete başlatır',
+                  },
+                  {
+                    route: { name: 'grammarCheat' } as Route,
+                    icon: BookType,
+                    color: 'violet',
+                    title: 'Gramer & Çekim Asistanı',
+                    chip: 'Çevrimdışı',
+                    desc: 'Son ek artikel kuralları, 4 hâl isim ve 4 zaman fiil çekim tablosu',
+                  },
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <button
+                      key={item.title}
+                      type="button"
+                      className="card lh-practice-card"
+                      onClick={() => push(item.route)}
+                    >
+                      <span className={`mode-icon ${item.color} lh-practice-icon`}><Icon size={19} /></span>
+                      <div className="lh-practice-body">
+                        <div className="lh-practice-title">
+                          <span>{item.title}</span>
+                          <span className="level-chip">{item.chip}</span>
+                        </div>
+                        <div className="lh-practice-desc">{item.desc}</div>
+                      </div>
+                      <ChevronRight size={18} className="lh-area-chev" />
+                    </button>
+                  );
+                })}
+              </div>
             </>
           ) : null}
 
