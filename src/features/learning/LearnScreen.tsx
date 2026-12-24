@@ -2,7 +2,7 @@ import {
   BookOpen, ArrowLeft, Flame, Play, ArrowRight, ChevronRight, SlidersHorizontal,
   Copy, Tag, ClipboardList, PenLine, Headphones, CircleDot, AlignLeft, Zap,
   Stethoscope, Building2, FileCheck2, Check, Baby, Settings,
-  Coffee, Layers, Shuffle, Swords, Compass, GitBranch, Mic, MessageSquare, BookMarked, Network, ShieldAlert, BarChart3,
+  Coffee, Layers, Shuffle, Swords, Compass, GitBranch, Mic, MessageSquare, BookMarked, Network, ShieldAlert, BarChart3, Scale,
 } from 'lucide-react';
 import { useStore } from '../../core/store';
 import { useNav } from '../../app/navigation';
@@ -217,6 +217,14 @@ export default function LearnScreen() {
           <span className="chip">A1 – B2</span>
         </div>
         <div className="practice-hub anim-in-1">
+          <button className="card practice-card" onClick={() => push({ name: 'debateDefense' })}>
+            <span className="mode-icon rose"><Scale size={20} /></span>
+            <div className="practice-card-body">
+              <div className="practice-card-title">Tartışma & Kendini Savunma <span className="level-chip">A2–B2</span></div>
+              <div className="practice-card-desc">Siyaset, doktor, iş yeri, ev sahibi, avukat ve mahkemede savunma adımları, diyaloglar, prova ve 180 kelime</div>
+            </div>
+            <ChevronRight size={18} className="muted-3" />
+          </button>
           <button className="card practice-card" onClick={() => push({ name: 'shadowing' })}>
             <span className="mode-icon magenta"><Mic size={20} /></span>
             <div className="practice-card-body">

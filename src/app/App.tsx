@@ -33,6 +33,7 @@ import ShadowingScreen from '../features/practice/ShadowingScreen';
 import RoleplayScreen from '../features/practice/RoleplayScreen';
 import WordFamilyScreen from '../features/vocabulary/WordFamilyScreen';
 import MicroJournalScreen from '../features/practice/MicroJournalScreen';
+import DebateDefenseScreen from '../features/practice/DebateDefenseScreen';
 import Onboarding from '../features/onboarding/Onboarding';
 import { syncNotificationSchedule, notifyOnOpen } from '../features/notifications/service';
 import { syncWidgetSnapshot } from '../features/widgets/service';
@@ -60,6 +61,7 @@ function RouteView({ route }: { route: Route }) {
     case 'roleplay': return <RoleplayScreen />;
     case 'wordFamily': return <WordFamilyScreen wordId={route.wordId} />;
     case 'microJournal': return <MicroJournalScreen />;
+    case 'debateDefense': return <DebateDefenseScreen />;
   }
 }
 

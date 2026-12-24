@@ -24,7 +24,8 @@ export type Route =
   | { name: 'shadowing' }
   | { name: 'roleplay' }
   | { name: 'wordFamily'; wordId?: string }
-  | { name: 'microJournal' };
+  | { name: 'microJournal' }
+  | { name: 'debateDefense' };
 
 interface NavState {
   tab: Tab;
