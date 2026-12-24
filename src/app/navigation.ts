@@ -3,6 +3,7 @@ import { StudyMode, Level } from '../core/types';
 
 export type Tab = 'home' | 'favorites' | 'search' | 'words' | 'learn' | 'stats' | 'settings';
 export type NavTab = Exclude<Tab, 'stats' | 'settings'>;
+export type LearnSection = 'overview' | 'modes' | 'reflex' | 'practice';
 
 export type Route =
   | { name: 'collections' }
@@ -30,8 +31,10 @@ export type Route =
 interface NavState {
   tab: Tab;
   prevTab: NavTab;
+  learnSection: LearnSection;
   stack: Route[];
   setTab: (t: Tab) => void;
+  setLearnSection: (section: LearnSection) => void;
   push: (r: Route) => void;
   back: () => void;
   reset: () => void;
@@ -40,6 +43,7 @@ interface NavState {
 export const useNav = create<NavState>((set) => ({
   tab: 'home',
   prevTab: 'home',
+  learnSection: 'overview',
   stack: [],
   setTab: (t) =>
     set((s) => ({
@@ -50,6 +54,7 @@ export const useNav = create<NavState>((set) => ({
           : t,
       stack: [],
     })),
+  setLearnSection: (learnSection) => set({ learnSection }),
   push: (r) => set((s) => ({ stack: [...s.stack, r] })),
   back: () => set((s) => ({ stack: s.stack.slice(0, -1) })),
   reset: () => set({ stack: [] }),

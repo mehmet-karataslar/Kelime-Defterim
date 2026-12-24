@@ -1,11 +1,13 @@
+import { KeyboardEvent, useMemo, useRef, useState } from 'react';
 import {
-  BookOpen, ArrowLeft, Flame, Play, ArrowRight, ChevronRight, SlidersHorizontal,
+  BookOpen, ArrowLeft, Flame, Play, ChevronRight, ChevronDown, SlidersHorizontal,
   Copy, Tag, ClipboardList, PenLine, Headphones, CircleDot, AlignLeft, Zap,
   Stethoscope, Building2, FileCheck2, Check, Baby, Settings,
-  Coffee, Layers, Shuffle, Swords, Compass, GitBranch, Mic, MessageSquare, BookMarked, Network, ShieldAlert, BarChart3, Scale,
+  Coffee, Layers, Shuffle, Swords, Compass, GitBranch, Mic, MessageSquare,
+  BookMarked, Network, ShieldAlert, BarChart3, Scale, Filter, Clock, Trophy,
 } from 'lucide-react';
 import { useStore } from '../../core/store';
-import { useNav } from '../../app/navigation';
+import { LearnSection, Route, useNav } from '../../app/navigation';
 import { useI18n } from '../../localization';
 import {
   StudyMode, DAY, LEARN_LEVELS, Level, matchesSelectedLevels, startOfDay,
@@ -16,15 +18,140 @@ import { rescueQueue } from '../../core/smartMemory';
 import { ProgressRing } from '../../shared/ui';
 import { toast } from '../../shared/toastStore';
 
-const MODES: { mode: StudyMode; icon: typeof Copy; color: string }[] = [
-  { mode: 'flashcard', icon: Copy, color: 'indigo' },
-  { mode: 'article', icon: Tag, color: 'violet' },
-  { mode: 'meaning', icon: ClipboardList, color: 'green' },
-  { mode: 'writing', icon: PenLine, color: 'blue' },
-  { mode: 'listening', icon: Headphones, color: 'magenta' },
-  { mode: 'matching', icon: CircleDot, color: 'green' },
-  { mode: 'sentence', icon: AlignLeft, color: 'blue' },
-  { mode: 'hard', icon: Zap, color: 'rose' },
+interface ModeMeta {
+  mode: StudyMode;
+  icon: typeof Copy;
+  color: string;
+  tag: string;
+}
+
+const MODE_GROUPS: { title: string; items: ModeMeta[] }[] = [
+  {
+    title: 'Hatırlama & Anlam',
+    items: [
+      { mode: 'flashcard', icon: Copy, color: 'indigo', tag: 'Kart' },
+      { mode: 'meaning', icon: ClipboardList, color: 'green', tag: 'Çoktan Seçmeli' },
+      { mode: 'matching', icon: CircleDot, color: 'green', tag: 'Eşle' },
+      { mode: 'hard', icon: Zap, color: 'rose', tag: 'Zor' },
+    ],
+  },
+  {
+    title: 'Dilbilgisi, Yazma & Dinleme',
+    items: [
+      { mode: 'article', icon: Tag, color: 'violet', tag: 'der/die/das' },
+      { mode: 'writing', icon: PenLine, color: 'blue', tag: 'Klavye' },
+      { mode: 'listening', icon: Headphones, color: 'magenta', tag: 'Sesli' },
+      { mode: 'sentence', icon: AlignLeft, color: 'blue', tag: 'Bağlam' },
+    ],
+  },
+];
+
+const ALL_MODES: ModeMeta[] = MODE_GROUPS.flatMap((g) => g.items);
+
+interface PracticeItem {
+  route: Route;
+  icon: typeof Mic;
+  color: string;
+  title: string;
+  chip: string;
+  desc: string;
+}
+
+const PRACTICE_GROUPS: { title: string; items: PracticeItem[] }[] = [
+  {
+    title: 'Konuşma & Aktif Yazma',
+    items: [
+      {
+        route: { name: 'shadowing' },
+        icon: Mic,
+        color: 'magenta',
+        title: 'Sesli Telaffuz & Gölgeleme',
+        chip: 'Konuşma',
+        desc: 'Dinle, Almanca söyle ve konuşma tanıma ile telaffuzunu anında ölç',
+      },
+      {
+        route: { name: 'microJournal' },
+        icon: BookMarked,
+        color: 'blue',
+        title: 'Tek Cümlelik Günlük',
+        chip: 'Aktif Yazım',
+        desc: 'Günün hedef kelimeleriyle 1–3 cümle yaz, anında gramer puanı al',
+      },
+      {
+        route: { name: 'writingReview' },
+        icon: FileCheck2,
+        color: 'green',
+        title: 'Metin Yazma & Gramer İnceleme',
+        chip: 'Gramer',
+        desc: 'Almanca metin yaz, hatalarını gör, kişiselleştirilmiş gramer testi çöz',
+      },
+    ],
+  },
+  {
+    title: 'Gerçek Hayat Senaryoları',
+    items: [
+      {
+        route: { name: 'debateDefense' },
+        icon: Scale,
+        color: 'rose',
+        title: 'Tartışma & Kendini Savunma',
+        chip: 'A2–B2',
+        desc: 'Siyaset, doktor, iş yeri, ev sahibi, avukat ve mahkemede savunma adımları & 180 kelime',
+      },
+      {
+        route: { name: 'roleplay' },
+        icon: MessageSquare,
+        color: 'indigo',
+        title: 'İnteraktif Rol Yapma',
+        chip: 'B1.2–B2',
+        desc: 'Müşteri, usta, Bürgeramt ve doktor senaryolarında yanıt seçerek ilerle',
+      },
+      {
+        route: { name: 'officialComms' },
+        icon: Building2,
+        color: 'blue',
+        title: 'Resmî Kurumlarla İletişim',
+        chip: 'B1.2',
+        desc: 'Bürgeramt, Ausländerbehörde, Jobcenter, Finanzamt & e-posta rehberi',
+      },
+      {
+        route: { name: 'doctorDialogues' },
+        icon: Stethoscope,
+        color: 'rose',
+        title: 'Hasta–Doktor Diyalogları',
+        chip: 'B2',
+        desc: 'Randevu, şikâyet, muayene, teşhis, ilaç ve kontrol testleri',
+      },
+      {
+        route: { name: 'u9Prep' },
+        icon: Baby,
+        color: 'green',
+        title: 'U9 Muayenesi Hazırlık',
+        chip: 'A1–B2',
+        desc: 'Almanya 5 yaş gelişim kontrolü: doktor soruları, diyaloglar ve kelimeler',
+      },
+    ],
+  },
+  {
+    title: 'Kelime Bağlantıları',
+    items: [
+      {
+        route: { name: 'wordFamily' },
+        icon: Network,
+        color: 'violet',
+        title: 'Kelime Ailesi Haritası',
+        chip: 'Görsel Ağ',
+        desc: 'Akraba, eş/zıt anlamlı ve kök bağlantılı kelimeleri ağ haritasıyla öğren',
+      },
+    ],
+  },
+];
+
+const TABS: { id: LearnSection; label: string; icon: typeof Compass; count?: number }[] = [
+  { id: 'overview', label: 'Özet', icon: Compass },
+  { id: 'modes', label: 'Modlar', icon: Layers, count: ALL_MODES.length },
+  { id: 'reflex', label: 'Refleks', icon: Zap, count: 6 },
+  { id: 'practice', label: 'Pratik', icon: MessageSquare, count: 9 },
 ];
 
 export default function LearnScreen() {
@@ -35,7 +162,16 @@ export default function LearnScreen() {
   const settings = useStore((s) => s.settings);
   const personalBests = useStore((s) => s.personalBests);
   const updateSettings = useStore((s) => s.updateSettings);
-  const { push, back, stack } = useNav();
+  const { push, back, stack, learnSection, setLearnSection } = useNav();
+
+  const [levelsOpen, setLevelsOpen] = useState(false);
+  const [showAllSessions, setShowAllSessions] = useState(false);
+  const tabRefs = useRef<Record<LearnSection, HTMLButtonElement | null>>({
+    overview: null,
+    modes: null,
+    reflex: null,
+    practice: null,
+  });
 
   const selectedLevels: Level[] = settings.learnLevels ?? [];
   const toggleLevel = (lvl: Level) => {
@@ -46,25 +182,104 @@ export default function LearnScreen() {
   };
   const clearLevels = () => updateSettings({ learnLevels: [] });
 
-  const scopedWords = words.filter((w) => matchesSelectedLevels(w.level, selectedLevels));
   const now = Date.now();
-  const due = dueWords(scopedWords, now);
-  const newWords = scopedWords.filter((w) => w.srs.state === 'new');
-  const hard = scopedWords.filter(isStruggling);
+  const scopedWords = useMemo(
+    () => words.filter((w) => matchesSelectedLevels(w.level, selectedLevels)),
+    [words, selectedLevels],
+  );
+  const due = useMemo(() => dueWords(scopedWords, now), [scopedWords, now]);
+  const newWords = useMemo(() => scopedWords.filter((w) => w.srs.state === 'new'), [scopedWords]);
+  const hard = useMemo(() => scopedWords.filter(isStruggling), [scopedWords]);
   const done = todayProgress(logs, now);
   const goalPct = settings.dailyGoal > 0 ? Math.min(100, Math.round((done / settings.dailyGoal) * 100)) : 0;
   const streak = computeStreak(logs, now);
-  const rescue = rescueQueue(scopedWords, now, 15);
+  const rescue = useMemo(() => rescueQueue(scopedWords, now, 15), [scopedWords, now]);
+  const smartPool = useMemo(() => [...due, ...newWords].slice(0, 20), [due, newWords]);
+
+  const levelCounts = useMemo(() => {
+    const map = {} as Record<Level, number>;
+    for (const lvl of LEARN_LEVELS) {
+      map[lvl] = words.filter((w) => matchesSelectedLevels(w.level, [lvl])).length;
+    }
+    return map;
+  }, [words]);
+
+  const recordCount = useMemo(
+    () => [
+      personalBests.sprintBest,
+      personalBests.articleSwipe60,
+      personalBests.verbDuelBest,
+      personalBests.satzbauBest,
+      personalBests.prepBest,
+    ].filter((v) => v > 0).length,
+    [personalBests],
+  );
+
+  const heroTitle = done >= settings.dailyGoal
+    ? 'Bugünkü Hedef Tamamlandı'
+    : due.length > 0
+      ? t('learn.goalReady')
+      : 'Yeni Kelimeler Seni Bekliyor';
+
+  const heroSub = `${done} / ${settings.dailyGoal} kelime · ${
+    selectedLevels.length > 0 ? selectedLevels.join(', ') : `Tüm seviyeler (${scopedWords.length})`
+  }`;
 
   const smartStart = () => {
-    const pool = [...due, ...newWords].slice(0, 20);
-    if (pool.length === 0) { toast(t('learn.notEnough'), 'info'); return; }
+    if (smartPool.length === 0) {
+      toast(t('learn.notEnough'), 'info');
+      return;
+    }
     push({
       name: 'session',
       mode: 'flashcard',
-      wordIds: pool.map((w) => w.id),
+      wordIds: smartPool.map((w) => w.id),
       level: selectedLevels.length === 1 ? selectedLevels[0] : null,
     });
+  };
+
+  const startDue = () => {
+    if (due.length === 0) {
+      toast('Şu an tekrar bekleyen kelime yok.', 'info');
+      return;
+    }
+    push({
+      name: 'session',
+      mode: 'flashcard',
+      wordIds: due.slice(0, 20).map((w) => w.id),
+      level: selectedLevels.length === 1 ? selectedLevels[0] : null,
+    });
+  };
+
+  const startNew = () => {
+    if (newWords.length === 0) {
+      toast('Bu seviyede yeni kelime kalmadı!', 'info');
+      return;
+    }
+    push({
+      name: 'session',
+      mode: 'flashcard',
+      wordIds: newWords.slice(0, 20).map((w) => w.id),
+      level: selectedLevels.length === 1 ? selectedLevels[0] : null,
+    });
+  };
+
+  const startHard = () => {
+    if (hard.length === 0) {
+      toast(t('learn.noHard'), 'info');
+      return;
+    }
+    push({
+      name: 'session',
+      mode: 'hard',
+      wordIds: hard.slice(0, 20).map((w) => w.id),
+      level: selectedLevels.length === 1 ? selectedLevels[0] : null,
+    });
+  };
+
+  const startRescue = () => {
+    if (rescue.length === 0) return;
+    push({ name: 'session', mode: 'flashcard', wordIds: rescue.map((w) => w.id) });
   };
 
   const relTime = (ts: number): string => {
@@ -74,13 +289,74 @@ export default function LearnScreen() {
     return t('common.daysAgo', { n: Math.round((today - startOfDay(ts)) / DAY) });
   };
 
+  const onTabKeyDown = (e: KeyboardEvent<HTMLButtonElement>, idx: number) => {
+    let nextIdx: number | null = null;
+    if (e.key === 'ArrowRight') nextIdx = (idx + 1) % TABS.length;
+    else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + TABS.length) % TABS.length;
+    else if (e.key === 'Home') nextIdx = 0;
+    else if (e.key === 'End') nextIdx = TABS.length - 1;
+    if (nextIdx === null) return;
+    e.preventDefault();
+    const target = TABS[nextIdx];
+    setLearnSection(target.id);
+    const el = tabRefs.current[target.id];
+    el?.focus();
+    el?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
+
+  const scoredDrills = [
+    {
+      route: { name: 'articleSwipe' } as Route,
+      icon: Layers,
+      color: 'rose',
+      tag: 'Tek El',
+      title: 'Artikel Refleksi',
+      desc: 'Sola/sağa kaydır: der / die / das',
+      best: personalBests.articleSwipe60,
+    },
+    {
+      route: { name: 'verbDuel' } as Route,
+      icon: Swords,
+      color: 'violet',
+      tag: 'Perfekt',
+      title: 'Fiil Düellosu',
+      desc: 'haben / sein ve Präteritum çekimleri',
+      best: personalBests.verbDuelBest,
+    },
+    {
+      route: { name: 'satzbau' } as Route,
+      icon: Shuffle,
+      color: 'blue',
+      tag: 'Satzbau',
+      title: 'Cümle İnşa',
+      desc: 'Kelimeleri doğru Almanca sıraya diz',
+      best: personalBests.satzbauBest,
+    },
+    {
+      route: { name: 'prepTrainer' } as Route,
+      icon: Compass,
+      color: 'green',
+      tag: 'Dativ / Akk.',
+      title: 'Edat + Hâl',
+      desc: 'Verben mit Präpositionen pratiği',
+      best: personalBests.prepBest,
+    },
+  ];
+
+  const visibleSessions = sessions.slice(0, showAllSessions ? 5 : 3);
+
   return (
     <div className="screen">
       <header className="topbar">
         {stack.length > 0 ? (
-          <button className="topbar-back" onClick={back} aria-label={t('common.back')}><ArrowLeft size={21} /></button>
+          <button className="topbar-back" onClick={back} aria-label={t('common.back')}>
+            <ArrowLeft size={21} />
+          </button>
         ) : null}
-        <div className="topbar-title"><span className="topbar-tile"><BookOpen size={19} /></span>{t('learn.title')}</div>
+        <div className="topbar-title">
+          <span className="topbar-tile"><BookOpen size={19} /></span>
+          {t('learn.title')}
+        </div>
         <div className="topbar-actions">
           <button className="topbar-btn" onClick={() => useNav.getState().setTab('stats')} aria-label={t('tabs.stats')}>
             <BarChart3 size={17} />
@@ -90,253 +366,453 @@ export default function LearnScreen() {
           </button>
         </div>
       </header>
+
       <div className="screen-body">
-        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '0.9rem' }} className="anim-in">
-          <p className="muted" style={{ fontSize: '0.85rem' }}>{t('learn.subtitle')}</p>
-          <span className="streak-pill"><Flame size={14} /> {t('home.streakPill', { n: streak })}</span>
+        <section className="card lh-hero anim-in" aria-label={t('learn.dailySummary')}>
+          <div className="lh-hero-top">
+            <div className="lh-hero-info">
+              <div className="lh-hero-badges">
+                <span className="eyebrow">{t('learn.dailySummary')}</span>
+                <span className="lh-streak-chip">
+                  <Flame size={12} /> {t('home.streakPill', { n: streak })}
+                </span>
+              </div>
+              <h1 className="lh-hero-title">{heroTitle}</h1>
+              <p className="lh-hero-sub">{heroSub}</p>
+            </div>
+            <ProgressRing pct={goalPct} size={56} stroke={6} small />
+          </div>
+
+          <div className="lh-kpi-row">
+            <button type="button" className="lh-kpi indigo" onClick={startDue}>
+              <div className="lh-kpi-top">
+                <span className="n">{due.length}</span>
+                {due.length > 0 ? <Play size={11} fill="currentColor" className="lh-kpi-play" /> : null}
+              </div>
+              <span className="l">{t('learn.dueCount')}</span>
+            </button>
+            <button type="button" className="lh-kpi green" onClick={startNew}>
+              <div className="lh-kpi-top">
+                <span className="n">{newWords.length}</span>
+                {newWords.length > 0 ? <Play size={11} fill="currentColor" className="lh-kpi-play" /> : null}
+              </div>
+              <span className="l">{t('learn.newCount')}</span>
+            </button>
+            <button type="button" className="lh-kpi rose" onClick={startHard}>
+              <div className="lh-kpi-top">
+                <span className="n">{hard.length}</span>
+                {hard.length > 0 ? <Play size={11} fill="currentColor" className="lh-kpi-play" /> : null}
+              </div>
+              <span className="l">{t('learn.hardCount')}</span>
+            </button>
+          </div>
+
+          <button type="button" className="btn gradient block lg lh-primary-cta" onClick={smartStart}>
+            <span className="lh-cta-main">
+              <Play size={17} fill="currentColor" />
+              <span>{t('learn.smartReview')}</span>
+            </span>
+            {smartPool.length > 0 ? (
+              <span className="lh-cta-badge">{smartPool.length} kelime</span>
+            ) : null}
+          </button>
+
+          <div className="lh-tool-strip">
+            <button
+              type="button"
+              className={`lh-tool-pill ${selectedLevels.length > 0 || levelsOpen ? 'on' : ''}`}
+              aria-expanded={levelsOpen}
+              onClick={() => setLevelsOpen((v) => !v)}
+            >
+              <Filter size={13} />
+              <span>{selectedLevels.length > 0 ? `Seviye: ${selectedLevels.join(', ')}` : 'Seviye: Tümü'}</span>
+              <ChevronDown size={13} className={`lh-chev ${levelsOpen ? 'lh-rot' : ''}`} />
+            </button>
+
+            {rescue.length > 0 ? (
+              <button type="button" className="lh-tool-pill amber" onClick={startRescue}>
+                <ShieldAlert size={13} />
+                <span>Kurtarma ({rescue.length})</span>
+              </button>
+            ) : null}
+
+            <button type="button" className="lh-tool-pill" onClick={() => push({ name: 'sessionSetup' })}>
+              <SlidersHorizontal size={13} />
+              <span>Özel Kur</span>
+            </button>
+          </div>
+
+          {levelsOpen ? (
+            <div className="lh-level-drawer anim-in">
+              <div className="lh-level-head">
+                <span>Hangi seviyeler çalışılsın?</span>
+                {selectedLevels.length > 0 ? (
+                  <button type="button" className="link-btn" style={{ fontSize: '0.72rem' }} onClick={clearLevels}>
+                    Tümü ({words.length})
+                  </button>
+                ) : (
+                  <span className="muted-3" style={{ fontSize: '0.71rem', fontWeight: 600 }}>Tümü aktif</span>
+                )}
+              </div>
+              <div className="lh-level-grid">
+                {LEARN_LEVELS.map((lvl) => {
+                  const checked = selectedLevels.includes(lvl);
+                  return (
+                    <button
+                      key={lvl}
+                      type="button"
+                      role="checkbox"
+                      aria-checked={checked}
+                      className={`lh-level-pill ${checked ? 'on' : ''}`}
+                      onClick={() => toggleLevel(lvl)}
+                    >
+                      <span className={`mini-cb ${checked ? 'on' : ''}`}>
+                        {checked ? <Check size={10} strokeWidth={3.2} /> : null}
+                      </span>
+                      <span className="lh-level-name">{lvl}</span>
+                      <span className="lh-level-cnt">{levelCounts[lvl]}</span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ) : null}
+        </section>
+
+        <div className="lh-tablist" role="tablist" aria-label="Öğrenme kategorileri">
+          {TABS.map((tab, idx) => {
+            const Icon = tab.icon;
+            const active = learnSection === tab.id;
+            return (
+              <button
+                key={tab.id}
+                ref={(el) => { tabRefs.current[tab.id] = el; }}
+                type="button"
+                role="tab"
+                id={`lh-tab-${tab.id}`}
+                className="lh-tab"
+                aria-selected={active}
+                tabIndex={active ? 0 : -1}
+                onClick={() => setLearnSection(tab.id)}
+                onKeyDown={(e) => onTabKeyDown(e, idx)}
+              >
+                <Icon size={15} />
+                <span>{tab.label}</span>
+                {typeof tab.count === 'number' ? <span className="lh-tab-count">{tab.count}</span> : null}
+              </button>
+            );
+          })}
         </div>
 
-        <div className="card learn-summary anim-in-1">
-          <div className="learn-summary-head">
-            <div>
-              <div className="eyebrow">{t('learn.dailySummary')}</div>
-              <div className="learn-summary-title">{t('learn.goalReady')}</div>
-            </div>
-            <ProgressRing pct={goalPct} size={62} stroke={7} small />
-          </div>
-
-          <div className="level-check-section">
-            <div className="level-check-head">
-              <span className="eyebrow" style={{ margin: 0 }}>SEVİYE SEÇİMİ</span>
-              {selectedLevels.length > 0 ? (
-                <button className="link-btn" style={{ fontSize: '0.72rem' }} onClick={clearLevels}>
-                  Tümü ({words.length})
+        <div
+          role="tabpanel"
+          aria-labelledby={`lh-tab-${learnSection}`}
+          key={learnSection}
+          className="lh-panel anim-in"
+        >
+          {learnSection === 'overview' ? (
+            <>
+              <div className="lh-spot-grid">
+                <button type="button" className="card lh-spot-card" onClick={() => push({ name: 'microSprint' })}>
+                  <div className="lh-spot-top">
+                    <span className="mode-icon indigo lh-icon-sm"><Coffee size={17} /></span>
+                    <span className="chip">{personalBests.sprintBest > 0 ? `Rekor ${personalBests.sprintBest}` : '90 sn'}</span>
+                  </div>
+                  <div className="lh-spot-title">Kahve Molası</div>
+                  <div className="lh-spot-desc">Hızlı karma refleks ısınması</div>
                 </button>
-              ) : (
-                <span className="muted-3" style={{ fontSize: '0.72rem', fontWeight: 600 }}>Tümü aktif</span>
-              )}
-            </div>
-            <div className="level-check-grid">
-              {LEARN_LEVELS.map((lvl) => {
-                const checked = selectedLevels.includes(lvl);
-                return (
-                  <button
-                    key={lvl}
-                    type="button"
-                    role="checkbox"
-                    aria-checked={checked}
-                    className={`level-check-pill ${checked ? 'on' : ''}`}
-                    onClick={() => toggleLevel(lvl)}
-                  >
-                    <span className={`mini-cb ${checked ? 'on' : ''}`}>
-                      {checked ? <Check size={11} strokeWidth={3.2} /> : null}
-                    </span>
-                    <span>{lvl}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
 
-          <div className="learn-stats">
-            <div className="learn-stat indigo"><div className="n">{due.length}</div><div className="l">{t('learn.dueCount')}</div></div>
-            <div className="learn-stat green"><div className="n">{newWords.length}</div><div className="l">{t('learn.newCount')}</div></div>
-            <div className="learn-stat rose"><div className="n">{hard.length}</div><div className="l">{t('learn.hardCount')}</div></div>
-          </div>
-          <button className="btn gradient block lg" onClick={smartStart}>
-            <Play size={17} fill="currentColor" /> {t('learn.smartReview')}
-            {selectedLevels.length > 0 ? ` (${selectedLevels.join(', ')})` : ''}
-          </button>
-          {rescue.length > 0 ? (
-            <button
-              className="btn outline block"
-              style={{ marginTop: '0.55rem', borderColor: 'var(--amber-border)', color: 'var(--amber)' }}
-              onClick={() => push({ name: 'session', mode: 'flashcard', wordIds: rescue.map((w) => w.id) })}
-            >
-              <ShieldAlert size={16} /> Unutulmak Üzere Olanlar: Kurtarma Tekrarı ({rescue.length})
-            </button>
+                <button type="button" className="card lh-spot-card" onClick={() => push({ name: 'sessionSetup' })}>
+                  <div className="lh-spot-top">
+                    <span className="mode-icon violet lh-icon-sm"><SlidersHorizontal size={17} /></span>
+                    <span className="chip violet">Özel</span>
+                  </div>
+                  <div className="lh-spot-title">Özel Çalışma</div>
+                  <div className="lh-spot-desc">Mod, adet, koleksiyon ve seviye seç</div>
+                </button>
+              </div>
+
+              <div className="section-head lh-section-head">
+                <span className="section-title">Ne Çalışmak İstersin?</span>
+                <span className="chip gray">3 Alan</span>
+              </div>
+
+              <div className="lh-area-list">
+                <button type="button" className="card lh-area-card" onClick={() => setLearnSection('modes')}>
+                  <span className="mode-icon indigo lh-area-icon"><BookOpen size={21} /></span>
+                  <div className="lh-area-body">
+                    <div className="lh-area-head">
+                      <span className="lh-area-title">Kelime & Test Modları</span>
+                      <span className="chip">8 mod</span>
+                    </div>
+                    <p className="lh-area-desc">
+                      Hafıza kartı, artikel, anlam, yazma, dinleme, eşleştirme ve cümle tamamlama
+                    </p>
+                    <div className="lh-tag-row">
+                      <span className="lh-micro-tag">Kart</span>
+                      <span className="lh-micro-tag">Artikel</span>
+                      <span className="lh-micro-tag">Yazma</span>
+                    </div>
+                  </div>
+                  <ChevronRight size={18} className="lh-area-chev" />
+                </button>
+
+                <button type="button" className="card lh-area-card" onClick={() => setLearnSection('reflex')}>
+                  <span className="mode-icon rose lh-area-icon"><Swords size={21} /></span>
+                  <div className="lh-area-body">
+                    <div className="lh-area-head">
+                      <span className="lh-area-title">Refleks Oyunları & Rekorlar</span>
+                      <span className="chip rose">6 oyun</span>
+                    </div>
+                    <p className="lh-area-desc">
+                      Süreye karşı hızlı tekrar: artikel kaydır, fiil düellosu, cümle kur, edat çalış
+                    </p>
+                    <div className="lh-tag-row">
+                      <span className="lh-micro-tag">90 sn</span>
+                      <span className="lh-micro-tag">der/die/das</span>
+                      <span className="lh-micro-tag">Perfekt</span>
+                      {recordCount > 0 ? <span className="lh-micro-tag accent">{recordCount} rekor</span> : null}
+                    </div>
+                  </div>
+                  <ChevronRight size={18} className="lh-area-chev" />
+                </button>
+
+                <button type="button" className="card lh-area-card" onClick={() => setLearnSection('practice')}>
+                  <span className="mode-icon green lh-area-icon"><MessageSquare size={21} /></span>
+                  <div className="lh-area-body">
+                    <div className="lh-area-head">
+                      <span className="lh-area-title">Konuşma & Gerçek Hayat</span>
+                      <span className="chip green">9 stüdyo</span>
+                    </div>
+                    <p className="lh-area-desc">
+                      Telaffuz, rol yapma, günlük, kendini savunma, doktor ve resmî kurum diyalogları
+                    </p>
+                    <div className="lh-tag-row">
+                      <span className="lh-micro-tag">Telaffuz</span>
+                      <span className="lh-micro-tag">Savunma</span>
+                      <span className="lh-micro-tag">Doktor</span>
+                    </div>
+                  </div>
+                  <ChevronRight size={18} className="lh-area-chev" />
+                </button>
+              </div>
+
+              <details className="card lh-history" open={sessions.length > 0}>
+                <summary className="lh-history-sum">
+                  <ChevronRight size={15} className="lh-sum-chev" />
+                  <Clock size={15} className="lh-sum-clock" />
+                  <span className="lh-sum-title">{t('learn.recentSessions')}</span>
+                  <span className="chip gray lh-sum-pill">
+                    {sessions.length > 0 ? `${sessions.length} kayıt` : 'Henüz yok'}
+                  </span>
+                </summary>
+                <div className="lh-history-body">
+                  {sessions.length === 0 ? (
+                    <p className="muted lh-history-empty">{t('learn.noSessionsDesc')}</p>
+                  ) : (
+                    <>
+                      <div className="lh-session-list">
+                        {visibleSessions.map((s) => {
+                          const pct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
+                          const meta = ALL_MODES.find((m) => m.mode === s.mode) ?? ALL_MODES[0];
+                          const Icon = meta.icon;
+                          return (
+                            <button
+                              key={s.id}
+                              type="button"
+                              className="lh-session-item"
+                              onClick={() => push({ name: 'sessionSetup', mode: s.mode })}
+                            >
+                              <span className={`mode-icon ${meta.color} lh-session-icon`}>
+                                <Icon size={15} />
+                              </span>
+                              <div className="lh-session-info">
+                                <div className="session-title">{t(`learn.${s.mode}`)} · %{pct}</div>
+                                <div className="session-meta">
+                                  {t('collections.wordsCount', { n: s.total })} · {relTime(s.ts)}
+                                </div>
+                              </div>
+                              {pct >= 85 ? (
+                                <span className="chip green">{t('learn.great')}</span>
+                              ) : s.level ? (
+                                <span className="chip">{s.level}</span>
+                              ) : (
+                                <span className="chip gray">{t('learn.completed')}</span>
+                              )}
+                            </button>
+                          );
+                        })}
+                      </div>
+                      {sessions.length > 3 ? (
+                        <button
+                          type="button"
+                          className="lh-history-toggle"
+                          onClick={() => setShowAllSessions((v) => !v)}
+                        >
+                          {showAllSessions ? 'Daha az göster' : `Daha fazla göster (${Math.min(5, sessions.length)})`}
+                        </button>
+                      ) : null}
+                    </>
+                  )}
+                </div>
+              </details>
+            </>
+          ) : null}
+
+          {learnSection === 'modes' ? (
+            <>
+              <div className="lh-tab-intro">
+                <p>Defterindeki kelimeleri seçtiğin yöntemle çalış. Dokunarak adet ve kaynağı ayarla.</p>
+              </div>
+
+              {MODE_GROUPS.map((group) => (
+                <div key={group.title} className="lh-group">
+                  <div className="lh-group-head">
+                    <span>{group.title}</span>
+                    <span className="lh-group-count">{group.items.length}</span>
+                  </div>
+                  <div className="lh-mode-grid">
+                    {group.items.map(({ mode, icon: Icon, color, tag }) => (
+                      <button
+                        key={mode}
+                        type="button"
+                        className="card lh-mode-card"
+                        onClick={() => push({ name: 'sessionSetup', mode })}
+                      >
+                        <div className="lh-mode-top">
+                          <span className={`mode-icon ${color} lh-icon-sm`}><Icon size={17} /></span>
+                          <span className="lh-micro-tag">{mode === 'hard' ? `${hard.length} kelime` : tag}</span>
+                        </div>
+                        <div className="lh-mode-title">{t(`learn.${mode}`)}</div>
+                        <div className="lh-mode-desc">{t(`learn.${mode}Desc`)}</div>
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              ))}
+
+              <button type="button" className="custom-banner lh-custom-banner" onClick={() => push({ name: 'sessionSetup' })}>
+                <span className="custom-icon"><SlidersHorizontal size={19} /></span>
+                <span>
+                  <span className="custom-title">{t('learn.custom')}</span>
+                  <div className="custom-desc">{t('learn.customDesc')}</div>
+                </span>
+                <ChevronRight size={19} />
+              </button>
+            </>
+          ) : null}
+
+          {learnSection === 'reflex' ? (
+            <>
+              <div className="lh-tab-intro row">
+                <p>Kısa süreli refleks oyunlarıyla hızlan ve kendi rekorlarını kır.</p>
+                {recordCount > 0 ? (
+                  <span className="chip lh-record-summary">
+                    <Trophy size={12} /> {recordCount}/5
+                  </span>
+                ) : null}
+              </div>
+
+              <button type="button" className="card lh-featured-game" onClick={() => push({ name: 'microSprint' })}>
+                <span className="mode-icon indigo lh-area-icon"><Coffee size={21} /></span>
+                <div className="lh-area-body">
+                  <div className="lh-area-head">
+                    <span className="lh-area-title">Kahve Molası</span>
+                    <span className="chip">90 sn · Karma</span>
+                  </div>
+                  <p className="lh-area-desc">
+                    90 saniyede karışık hızlı refleks tekrarı — kısa molalar için ideal.
+                  </p>
+                  {personalBests.sprintBest > 0 ? (
+                    <div className="lh-game-rec active" style={{ marginTop: '0.45rem' }}>
+                      <Trophy size={12} /> Rekor: {personalBests.sprintBest}
+                    </div>
+                  ) : null}
+                </div>
+                <ChevronRight size={18} className="lh-area-chev" />
+              </button>
+
+              <div className="lh-game-grid">
+                {scoredDrills.map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <button
+                      key={item.title}
+                      type="button"
+                      className="card lh-game-card"
+                      onClick={() => push(item.route)}
+                    >
+                      <div className="lh-mode-top">
+                        <span className={`mode-icon ${item.color} lh-icon-sm`}><Icon size={17} /></span>
+                        <span className="lh-micro-tag">{item.tag}</span>
+                      </div>
+                      <div className="lh-mode-title">{item.title}</div>
+                      <div className="lh-mode-desc">{item.desc}</div>
+                      <div className={`lh-game-rec ${item.best > 0 ? 'active' : ''}`}>
+                        <Trophy size={11} />
+                        <span>{item.best > 0 ? `Rekor ${item.best}` : 'İlk rekorunu kır'}</span>
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
+
+              <button type="button" className="card lh-wide-drill" onClick={() => push({ name: 'confusionPairs' })}>
+                <span className="mode-icon magenta lh-area-icon"><GitBranch size={20} /></span>
+                <div className="lh-area-body">
+                  <div className="lh-area-head">
+                    <span className="lh-area-title">Karıştırılan Çiftler</span>
+                    <span className="chip violet">Kıyasla</span>
+                  </div>
+                  <p className="lh-area-desc">
+                    Benzer ve zıt ön ekli kelimeleri yan yana görerek ayırt et
+                  </p>
+                </div>
+                <ChevronRight size={18} className="lh-area-chev" />
+              </button>
+            </>
+          ) : null}
+
+          {learnSection === 'practice' ? (
+            <>
+              <div className="lh-tab-intro">
+                <p>Gerçek Almanca senaryolarında konuş, yaz ve kendini akıcı şekilde ifade et.</p>
+              </div>
+
+              {PRACTICE_GROUPS.map((group) => (
+                <div key={group.title} className="lh-group">
+                  <div className="lh-group-head">
+                    <span>{group.title}</span>
+                    <span className="lh-group-count">{group.items.length}</span>
+                  </div>
+                  <div className="lh-practice-list">
+                    {group.items.map((item) => {
+                      const Icon = item.icon;
+                      return (
+                        <button
+                          key={item.title}
+                          type="button"
+                          className="card lh-practice-card"
+                          onClick={() => push(item.route)}
+                        >
+                          <span className={`mode-icon ${item.color} lh-practice-icon`}><Icon size={19} /></span>
+                          <div className="lh-practice-body">
+                            <div className="lh-practice-title">
+                              <span>{item.title}</span>
+                              <span className="level-chip">{item.chip}</span>
+                            </div>
+                            <div className="lh-practice-desc">{item.desc}</div>
+                          </div>
+                          <ChevronRight size={18} className="lh-area-chev" />
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </>
           ) : null}
         </div>
-
-        <div className="section-head">
-          <span className="section-title">Etkileşimli Antrenman & Rekorlar</span>
-          <span className="chip">Hızlı</span>
-        </div>
-        <div className="challenge-grid anim-in-1">
-          <button className="card challenge-card" onClick={() => push({ name: 'microSprint' })}>
-            <div className="challenge-top">
-              <span className="mode-icon indigo"><Coffee size={18} /></span>
-              {personalBests.sprintBest > 0 ? <span className="chip">Rekor {personalBests.sprintBest}</span> : null}
-            </div>
-            <div className="mode-title">Kahve Molası</div>
-            <div className="mode-desc">90 sn karma refleks tekrarı</div>
-          </button>
-          <button className="card challenge-card" onClick={() => push({ name: 'articleSwipe' })}>
-            <div className="challenge-top">
-              <span className="mode-icon rose"><Layers size={18} /></span>
-              {personalBests.articleSwipe60 > 0 ? <span className="chip">Rekor {personalBests.articleSwipe60}</span> : null}
-            </div>
-            <div className="mode-title">Artikel Refleksi</div>
-            <div className="mode-desc">Tek el kaydır: der / die / das</div>
-          </button>
-          <button className="card challenge-card" onClick={() => push({ name: 'verbDuel' })}>
-            <div className="challenge-top">
-              <span className="mode-icon violet"><Swords size={18} /></span>
-              {personalBests.verbDuelBest > 0 ? <span className="chip">Rekor {personalBests.verbDuelBest}</span> : null}
-            </div>
-            <div className="mode-title">Fiil Düellosu</div>
-            <div className="mode-desc">Perfekt (haben/sein) & Präteritum</div>
-          </button>
-          <button className="card challenge-card" onClick={() => push({ name: 'satzbau' })}>
-            <div className="challenge-top">
-              <span className="mode-icon blue"><Shuffle size={18} /></span>
-              {personalBests.satzbauBest > 0 ? <span className="chip">Rekor {personalBests.satzbauBest}</span> : null}
-            </div>
-            <div className="mode-title">Cümle İnşa (Satzbau)</div>
-            <div className="mode-desc">Kelimeleri doğru sıraya diz</div>
-          </button>
-          <button className="card challenge-card" onClick={() => push({ name: 'prepTrainer' })}>
-            <div className="challenge-top">
-              <span className="mode-icon green"><Compass size={18} /></span>
-              {personalBests.prepBest > 0 ? <span className="chip">Rekor {personalBests.prepBest}</span> : null}
-            </div>
-            <div className="mode-title">Edat + Hâl</div>
-            <div className="mode-desc">Verben mit Präpositionen</div>
-          </button>
-          <button className="card challenge-card" onClick={() => push({ name: 'confusionPairs' })}>
-            <div className="challenge-top">
-              <span className="mode-icon magenta"><GitBranch size={18} /></span>
-            </div>
-            <div className="mode-title">Karıştırılan Çiftler</div>
-            <div className="mode-desc">Benzer/zıt ön ekleri kıyasla</div>
-          </button>
-        </div>
-
-        <div className="section-head">
-          <span className="section-title">Pratik & İletişim</span>
-          <span className="chip">A1 – B2</span>
-        </div>
-        <div className="practice-hub anim-in-1">
-          <button className="card practice-card" onClick={() => push({ name: 'debateDefense' })}>
-            <span className="mode-icon rose"><Scale size={20} /></span>
-            <div className="practice-card-body">
-              <div className="practice-card-title">Tartışma & Kendini Savunma <span className="level-chip">A2–B2</span></div>
-              <div className="practice-card-desc">Siyaset, doktor, iş yeri, ev sahibi, kurum, tüketici, avukat ve mahkeme: 90 kalıp, 8 uzun diyalog, 8 bağlantılı prova ve 320 kelime</div>
-            </div>
-            <ChevronRight size={18} className="muted-3" />
-          </button>
-          <button className="card practice-card" onClick={() => push({ name: 'shadowing' })}>
-            <span className="mode-icon magenta"><Mic size={20} /></span>
-            <div className="practice-card-body">
-              <div className="practice-card-title">Sesli Telaffuz & Gölgeleme <span className="level-chip">Konuşma</span></div>
-              <div className="practice-card-desc">Dinle, Almanca söyle ve konuşma tanıma ile telaffuzunu anında ölç</div>
-            </div>
-            <ChevronRight size={18} className="muted-3" />
-          </button>
-          <button className="card practice-card" onClick={() => push({ name: 'roleplay' })}>
-            <span className="mode-icon indigo"><MessageSquare size={20} /></span>
-            <div className="practice-card-body">
-              <div className="practice-card-title">İnteraktif Rol Yapma <span className="level-chip">B1.2–B2</span></div>
-              <div className="practice-card-desc">Müşteri, usta, Bürgeramt ve doktor senaryolarında yanıt seçerek ilerle</div>
-            </div>
-            <ChevronRight size={18} className="muted-3" />
-          </button>
-          <button className="card practice-card" onClick={() => push({ name: 'microJournal' })}>
-            <span className="mode-icon blue"><BookMarked size={20} /></span>
-            <div className="practice-card-body">
-              <div className="practice-card-title">Tek Cümlelik Günlük <span className="level-chip">Aktif Yazım</span></div>
-              <div className="practice-card-desc">Günün hedef kelimeleriyle 1–3 cümle yaz, anında gramer puanı al</div>
-            </div>
-            <ChevronRight size={18} className="muted-3" />
-          </button>
-          <button className="card practice-card" onClick={() => push({ name: 'wordFamily' })}>
-            <span className="mode-icon violet"><Network size={20} /></span>
-            <div className="practice-card-body">
-              <div className="practice-card-title">Kelime Ailesi Haritası</div>
-              <div className="practice-card-desc">Akraba, eş/zıt anlamlı ve kök bağlantılı kelimeleri ağ haritasıyla öğren</div>
-            </div>
-            <ChevronRight size={18} className="muted-3" />
-          </button>
-          <button className="card practice-card" onClick={() => push({ name: 'u9Prep' })}>
-            <span className="mode-icon green"><Baby size={20} /></span>
-            <div className="practice-card-body">
-              <div className="practice-card-title">U9 Muayenesi Hazırlık <span className="level-chip">A1–B2</span></div>
-              <div className="practice-card-desc">Almanya 5 yaş gelişim kontrolü: doktor soruları, çocuk–doktor diyalogları ve kelimeler</div>
-            </div>
-            <ChevronRight size={18} className="muted-3" />
-          </button>
-          <button className="card practice-card" onClick={() => push({ name: 'doctorDialogues' })}>
-            <span className="mode-icon rose"><Stethoscope size={20} /></span>
-            <div className="practice-card-body">
-              <div className="practice-card-title">Hasta–Doktor Diyalogları <span className="level-chip">B2</span></div>
-              <div className="practice-card-desc">Randevu, şikâyet, muayene, teşhis, ilaç ve kontrol testleri</div>
-            </div>
-            <ChevronRight size={18} className="muted-3" />
-          </button>
-          <button className="card practice-card" onClick={() => push({ name: 'officialComms' })}>
-            <span className="mode-icon blue"><Building2 size={20} /></span>
-            <div className="practice-card-body">
-              <div className="practice-card-title">Resmî Kurumlarla İletişim <span className="level-chip">B1.2</span></div>
-              <div className="practice-card-desc">Bürgeramt, Ausländerbehörde, Jobcenter, Finanzamt & e-posta rehberi</div>
-            </div>
-            <ChevronRight size={18} className="muted-3" />
-          </button>
-          <button className="card practice-card" onClick={() => push({ name: 'writingReview' })}>
-            <span className="mode-icon green"><FileCheck2 size={20} /></span>
-            <div className="practice-card-body">
-              <div className="practice-card-title">Metin Yazma & Gramer İnceleme</div>
-              <div className="practice-card-desc">Almanca metin yaz, hatalarını gör, kişiselleştirilmiş gramer testi çöz</div>
-            </div>
-            <ChevronRight size={18} className="muted-3" />
-          </button>
-        </div>
-
-        <div className="section-head">
-          <span className="section-title">{t('learn.modes')}</span>
-          <span className="chip gray">{t('learn.modesCount', { n: MODES.length })}</span>
-        </div>
-        <div className="mode-grid anim-in-2">
-          {MODES.map(({ mode, icon: Icon, color }) => (
-            <button key={mode} className="card mode-card" onClick={() => push({ name: 'sessionSetup', mode })}>
-              <span className={`mode-icon ${color}`}><Icon size={19} /></span>
-              <ArrowRight size={16} className="mode-arrow" />
-              <div className="mode-title">{t(`learn.${mode}`)}</div>
-              <div className="mode-desc">{t(`learn.${mode}Desc`)}</div>
-            </button>
-          ))}
-        </div>
-
-        <button className="custom-banner anim-in-3" onClick={() => push({ name: 'sessionSetup' })}>
-          <span className="custom-icon"><SlidersHorizontal size={19} /></span>
-          <span>
-            <span className="custom-title">{t('learn.custom')}</span>
-            <div className="custom-desc">{t('learn.customDesc')}</div>
-          </span>
-          <ChevronRight size={19} />
-        </button>
-
-        <div className="section-head"><span className="section-title">{t('learn.recentSessions')}</span></div>
-        {sessions.length === 0 ? (
-          <div className="card" style={{ padding: '1.2rem', textAlign: 'center' }}>
-            <p className="muted" style={{ fontSize: '0.85rem' }}>{t('learn.noSessionsDesc')}</p>
-          </div>
-        ) : sessions.slice(0, 5).map((s) => {
-          const pct = s.total > 0 ? Math.round((s.correct / s.total) * 100) : 0;
-          const meta = MODES.find((m) => m.mode === s.mode) ?? MODES[0];
-          const Icon = meta.icon;
-          return (
-            <div key={s.id} className="card session-row">
-              <span className={`mode-icon ${meta.color}`} style={{ width: '2.3rem', height: '2.3rem' }}><Icon size={16} /></span>
-              <div>
-                <div className="session-title">{t(`learn.${s.mode}`)} · %{pct}</div>
-                <div className="session-meta">{t('collections.wordsCount', { n: s.total })} · {relTime(s.ts)}</div>
-              </div>
-              {pct >= 85 ? <span className="chip green">{t('learn.great')}</span>
-                : s.level ? <span className="chip">{s.level}</span>
-                : <span className="chip green">{t('learn.completed')}</span>}
-            </div>
-          );
-        })}
       </div>
     </div>
   );
