@@ -221,7 +221,7 @@ export default function LearnScreen() {
             <span className="mode-icon rose"><Scale size={20} /></span>
             <div className="practice-card-body">
               <div className="practice-card-title">Tartışma & Kendini Savunma <span className="level-chip">A2–B2</span></div>
-              <div className="practice-card-desc">Siyaset, doktor, iş yeri, ev sahibi, avukat ve mahkemede savunma adımları, diyaloglar, prova ve 180 kelime</div>
+              <div className="practice-card-desc">Siyaset, doktor, iş yeri, ev sahibi, kurum, tüketici, avukat ve mahkeme: 90 kalıp, 8 uzun diyalog, 8 bağlantılı prova ve 320 kelime</div>
             </div>
             <ChevronRight size={18} className="muted-3" />
           </button>

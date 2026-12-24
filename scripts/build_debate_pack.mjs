@@ -6,6 +6,8 @@ const PART_FILES = [
   path.join(ROOT, 'data', 'packs', 'debate-part1-opinion.json'),
   path.join(ROOT, 'data', 'packs', 'debate-part2-defense.json'),
   path.join(ROOT, 'data', 'packs', 'debate-part3-legal.json'),
+  path.join(ROOT, 'data', 'packs', 'debate-part4-everyday.json'),
+  path.join(ROOT, 'data', 'packs', 'debate-part5-scenarios.json'),
 ];
 const SHK_PATH = path.join(ROOT, 'public', 'datasets', 'shk-2000-v1.json');
 const B12_PATH = path.join(ROOT, 'public', 'datasets', 'b12-verbs-500-v1.json');
@@ -68,9 +70,16 @@ const DEBATE_COLLECTIONS = [
     icon: 'message',
   },
   {
+    id: 'col-debate-everyday',
+    name: 'Günlük Sık Tekrar Eden Yapılar',
+    description: 'Konuşma akışını yöneten bağlaçlar, günlük kalıplar, iletişim fiilleri ve sınır cümleleri (A2–B2)',
+    color: '#059669',
+    icon: 'sparkles',
+  },
+  {
     id: 'col-debate-defense',
     name: 'Kendini Savunma, Hak Arama & Hukuk',
-    description: 'Doktor, iş yeri, ev sahibi, resmî kurum, avukat ve mahkeme önünde kendini savunma kelimeleri (A2–B2)',
+    description: 'Doktor, iş yeri, ev sahibi, resmî kurum, tüketici, avukat ve mahkeme savunma kelimeleri (A2–B2)',
     color: '#E11D48',
     icon: 'shield',
   },
@@ -205,6 +214,8 @@ function run() {
     colMap.get('col-debate-all').push(id);
     if (item.category === 'opinion') {
       colMap.get('col-debate-opinion').push(id);
+    } else if (item.category === 'everyday') {
+      colMap.get('col-debate-everyday').push(id);
     } else if (item.category === 'defense' || item.category === 'legal') {
       colMap.get('col-debate-defense').push(id);
     } else {

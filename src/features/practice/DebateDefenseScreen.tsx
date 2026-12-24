@@ -15,6 +15,7 @@ import {
   DebateDialogue,
   DebateVocabRef,
   RehearsalCase,
+  RehearsalChoice,
 } from '../../data/debateDefense';
 import { useNav } from '../../app/navigation';
 import { useStore } from '../../core/store';
@@ -27,6 +28,18 @@ import { toast } from '../../shared/toastStore';
 import { startPodcast } from '../favorites/podcastEngine';
 
 type SubTab = 'guide' | 'phrases' | 'dialogues' | 'rehearsal' | 'words';
+
+interface ThreadEntry {
+  stageLabel: string;
+  opponentName: string;
+  opponentDe: string;
+  opponentTr: string;
+  choiceDe: string;
+  choiceTr: string;
+  quality: RehearsalChoice['quality'];
+  replyDe: string;
+  replyTr: string;
+}
 
 export default function DebateDefenseScreen() {
   const { push, back } = useNav();
@@ -43,6 +56,7 @@ export default function DebateDefenseScreen() {
 
   // Phrases state
   const [phraseCat, setPhraseCat] = useState<'all' | PhraseCategory>('all');
+  const [phraseQuery, setPhraseQuery] = useState('');
 
   // Dialogue state
   const [activeDiaId, setActiveDiaId] = useState<string | null>(null);
@@ -59,9 +73,12 @@ export default function DebateDefenseScreen() {
   const [totalScore, setTotalScore] = useState(0);
   const [bestCount, setBestCount] = useState(0);
   const [rehearsalDone, setRehearsalDone] = useState(false);
+  const [chatHistory, setChatHistory] = useState<ThreadEntry[]>([]);
+  const [showThread, setShowThread] = useState(true);
+  const replyEndRef = useRef<HTMLDivElement | null>(null);
 
   // Words state
-  const [wordScope, setWordScope] = useState<'all' | 'opinion' | 'defense'>('all');
+  const [wordScope, setWordScope] = useState<'all' | 'opinion' | 'everyday' | 'defense'>('all');
   const [levelFilter, setLevelFilter] = useState<'all' | 'A2' | 'B1.1' | 'B1.2' | 'B2'>('all');
   const [wordQuery, setWordQuery] = useState('');
 
@@ -81,6 +98,12 @@ export default function DebateDefenseScreen() {
       void stopAllSpeech();
     };
   }, []);
+
+  useEffect(() => {
+    if (pickedChoiceId && replyEndRef.current) {
+      replyEndRef.current.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }, [pickedChoiceId]);
 
   const speak = (text: string) =>
     speakGerman(text, ttsRate, () => toast('Almanca ses motoru bulunamadı.', 'err'));
@@ -158,9 +181,8 @@ export default function DebateDefenseScreen() {
       toast('Favorilere eklendi.', 'ok');
       return;
     }
-    const newId = uid();
     addWord({
-      id: newId,
+      id: uid(),
       german: de,
       article: null,
       type: 'phrase',
@@ -179,14 +201,28 @@ export default function DebateDefenseScreen() {
     toast('Kalıp deftere ve favorilere eklendi.', 'ok');
   };
 
-  const filteredPhrases = useMemo(
-    () => (phraseCat === 'all' ? KEY_PHRASES : KEY_PHRASES.filter((p) => p.category === phraseCat)),
-    [phraseCat],
-  );
+  const filteredPhrases = useMemo(() => {
+    const base = phraseCat === 'all' ? KEY_PHRASES : KEY_PHRASES.filter((p) => p.category === phraseCat);
+    const q = phraseQuery.trim() ? foldForSearch(phraseQuery) : '';
+    if (!q) return base;
+    return base.filter((p) => foldForSearch(`${p.de} ${p.tr} ${p.tip} ${p.tone}`).includes(q));
+  }, [phraseCat, phraseQuery]);
+
+  const scopeCounts = useMemo(() => {
+    const countOf = (id: string) => collections.find((c) => c.id === id)?.wordIds.length ?? 0;
+    const all = countOf('col-debate-all') || words.filter((w) => w.tags.includes('debate')).length;
+    return {
+      all,
+      opinion: countOf('col-debate-opinion'),
+      everyday: countOf('col-debate-everyday'),
+      defense: countOf('col-debate-defense'),
+    };
+  }, [collections, words]);
 
   const debateWords = useMemo(() => {
     const colId =
       wordScope === 'opinion' ? 'col-debate-opinion'
+      : wordScope === 'everyday' ? 'col-debate-everyday'
       : wordScope === 'defense' ? 'col-debate-defense'
       : 'col-debate-all';
     const col = collections.find((c) => c.id === colId);
@@ -220,6 +256,8 @@ export default function DebateDefenseScreen() {
     setTotalScore(0);
     setBestCount(0);
     setRehearsalDone(false);
+    setChatHistory([]);
+    setShowThread(true);
     speak(c.rounds[0].opponentDe);
   };
 
@@ -248,7 +286,6 @@ export default function DebateDefenseScreen() {
       />
 
       <div className="screen-body">
-        {/* Sub-tab bar when not inside a specific dialogue/case */}
         {!activeDia && !activeCase ? (
           <div className="debate-tabs anim-in">
             {([
@@ -282,14 +319,15 @@ export default function DebateDefenseScreen() {
               </div>
               <div className="debate-hero-title">Sakin, Net & Güçlü Savunma</div>
               <div className="debate-hero-sub">
-                Siyasetten doktora, iş yerinden avukat ve mahkemeye kadar günlük hayatta
-                kendini savunma adımları, Almanca kuralları ve canlı prova stüdyosu.
+                Siyasetten doktora, iş yerinden ev sahibine, tüketici hakkından avukat ve mahkemeye kadar
+                günlük hayatta kendini savunma adımları, Almanca kuralları ve canlı prova stüdyosu.
               </div>
               <div className="debate-hero-stats">
                 <span>6 Altın Adım</span>
-                <span>36 Kalıp</span>
-                <span>6 Diyalog</span>
-                <span>180 Kelime</span>
+                <span>{KEY_PHRASES.length} Kalıp</span>
+                <span>{DEBATE_DIALOGUES.length} Diyalog</span>
+                <span>{REHEARSAL_CASES.length} Prova</span>
+                <span>{scopeCounts.all} Kelime</span>
               </div>
               <button className="btn white" style={{ width: '100%', marginTop: '0.85rem' }} onClick={() => setTab('rehearsal')}>
                 <Swords size={16} /> Canlı Savunma Provasına Başla
@@ -351,22 +389,43 @@ export default function DebateDefenseScreen() {
           </div>
         ) : null}
 
-        {/* ==================== 2. PHRASES TAB ==================== */}
+        {/* ==================== 2. PHRASES TAB (90) ==================== */}
         {tab === 'phrases' && !activeDia && !activeCase ? (
           <div className="anim-in-1">
-            <div className="filter-row" style={{ marginTop: '0.7rem' }}>
-              {PHRASE_CATEGORIES.map((c) => (
-                <button
-                  key={c.id}
-                  className={`filter-chip ${phraseCat === c.id ? 'active' : ''}`}
-                  onClick={() => setPhraseCat(c.id)}
-                >
-                  {c.label}
-                </button>
-              ))}
+            <div className="search-bar" style={{ marginTop: '0.75rem' }}>
+              <Search size={17} />
+              <input
+                value={phraseQuery}
+                onChange={(e) => setPhraseQuery(e.target.value)}
+                placeholder={`${KEY_PHRASES.length} kalıp içinde ara (DE / TR)…`}
+              />
+              {phraseQuery ? (
+                <button className="search-clear" onClick={() => setPhraseQuery('')}><X size={15} /></button>
+              ) : null}
             </div>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem', marginTop: '0.5rem' }}>
+            <div className="filter-row" style={{ marginTop: '0.55rem' }}>
+              {PHRASE_CATEGORIES.map((c) => {
+                const count = c.id === 'all'
+                  ? KEY_PHRASES.length
+                  : KEY_PHRASES.filter((p) => p.category === c.id).length;
+                return (
+                  <button
+                    key={c.id}
+                    className={`filter-chip ${phraseCat === c.id ? 'active' : ''}`}
+                    onClick={() => setPhraseCat(c.id)}
+                  >
+                    {c.label} ({count})
+                  </button>
+                );
+              })}
+            </div>
+
+            <div style={{ fontSize: '0.74rem', color: 'var(--text-2)', fontWeight: 700, margin: '0.35rem 0 0.5rem' }}>
+              {filteredPhrases.length} kalıp gösteriliyor
+            </div>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
               {filteredPhrases.map((p) => {
                 const saved = words.find((w) => w.german.toLocaleLowerCase('de-DE') === p.de.toLocaleLowerCase('de-DE'));
                 return (
@@ -396,7 +455,7 @@ export default function DebateDefenseScreen() {
           </div>
         ) : null}
 
-        {/* ==================== 3. DIALOGUES LIST ==================== */}
+        {/* ==================== 3. DIALOGUES LIST (8) ==================== */}
         {tab === 'dialogues' && !activeDia && !activeCase ? (
           <div className="anim-in-1" style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', marginTop: '0.75rem' }}>
             {DEBATE_DIALOGUES.map((d) => (
@@ -411,9 +470,10 @@ export default function DebateDefenseScreen() {
                     {d.title} <span className="level-chip">{d.level}</span>
                   </div>
                   <div className="practice-card-desc">{d.summary}</div>
-                  <div style={{ marginTop: '0.3rem', display: 'flex', gap: '0.35rem' }}>
+                  <div style={{ marginTop: '0.3rem', display: 'flex', gap: '0.35rem', flexWrap: 'wrap' }}>
                     <span className="chip gray">{d.tag}</span>
                     <span className="chip">{d.lines.length} replik</span>
+                    <span className="chip green">{d.quiz.length} soru</span>
                   </div>
                 </div>
                 <ChevronRight size={18} className="muted-3" />
@@ -527,13 +587,15 @@ export default function DebateDefenseScreen() {
           </div>
         ) : null}
 
-        {/* ==================== 4. REHEARSAL LIST ==================== */}
+        {/* ==================== 4. REHEARSAL LIST (8) ==================== */}
         {tab === 'rehearsal' && !activeDia && !activeCase ? (
           <div className="anim-in-1" style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', marginTop: '0.75rem' }}>
             <div className="card" style={{ padding: '0.95rem', background: 'var(--tint)', borderColor: 'var(--primary-soft)' }}>
-              <div style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--primary)' }}>Canlı Tartışma Provası</div>
+              <div style={{ fontWeight: 800, fontSize: '0.9rem', color: 'var(--primary)' }}>
+                {REHEARSAL_CASES.length} Bağlantılı Canlı Prova Senaryosu
+              </div>
               <div className="muted" style={{ fontSize: '0.78rem', marginTop: 3 }}>
-                Karşı tarafın baskı/suçlama cümlesini dinle, 3 Almanca yanıttan en sakin ve ikna edici olanı seç, anında gramer ve strateji yorumu al.
+                Her seçimde karşı taraf senin cümlene özel canlı tepki verir; önceki turlar sohbet geçmişi olarak üstte akar.
               </div>
             </div>
             {REHEARSAL_CASES.map((c) => (
@@ -545,7 +607,7 @@ export default function DebateDefenseScreen() {
                   </div>
                   <div className="practice-card-desc">{c.subtitle}</div>
                   <div style={{ marginTop: '0.28rem' }}>
-                    <span className="chip">{c.rounds.length} Tur · 100 Puan</span>
+                    <span className="chip">{c.rounds.length} Bağlantılı Tur · {c.rounds.length * 25} Puan</span>
                   </div>
                 </div>
                 <ChevronRight size={18} className="muted-3" />
@@ -581,13 +643,47 @@ export default function DebateDefenseScreen() {
             const round = activeCase.rounds[roundIdx];
             const picked = round.choices.find((c) => c.id === pickedChoiceId) ?? null;
             const bestChoice = round.choices.find((c) => c.quality === 'best');
+            const maxScore = activeCase.rounds.length * 25;
+            const pct = Math.round(((roundIdx + (picked ? 1 : 0)) / activeCase.rounds.length) * 100);
+
             return (
               <div className="anim-in">
                 <div className="rehearsal-progress-row">
                   <span className="chip">{round.stageLabel}</span>
-                  <span className="chip green">Puan: {totalScore}</span>
+                  <span className="chip green">Puan: {totalScore} / {maxScore}</span>
+                </div>
+                <div className="podcast-progress-track" style={{ borderRadius: 999, marginBottom: '0.7rem' }}>
+                  <div className="podcast-progress-fill" style={{ width: `${pct}%`, borderRadius: 999 }} />
                 </div>
 
+                {/* Unfolding Connected Chat History */}
+                {chatHistory.length > 0 ? (
+                  <div className="rehearsal-thread-wrap">
+                    <button className="thread-toggle" onClick={() => setShowThread((v) => !v)}>
+                      <span>Sohbet Akışı ({chatHistory.length} önceki tur)</span>
+                      <span>{showThread ? 'Gizle' : 'Göster'}</span>
+                    </button>
+                    {showThread ? (
+                      <div className="rehearsal-thread">
+                        {chatHistory.map((h, i) => (
+                          <div key={i} className="thread-turn">
+                            <div className="thread-msg other">
+                              <strong>{h.opponentName}:</strong> {h.opponentDe}
+                            </div>
+                            <div className={`thread-msg self ${h.quality}`}>
+                              <strong>Sen:</strong> {h.choiceDe}
+                            </div>
+                            <div className="thread-msg reply">
+                              <strong>↳ Tepki:</strong> {h.replyDe}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    ) : null}
+                  </div>
+                ) : null}
+
+                {/* Current Opponent Line */}
                 <div className="card opponent-card">
                   <div className="opponent-head">
                     <span>{round.opponentName}</span>
@@ -599,11 +695,11 @@ export default function DebateDefenseScreen() {
                   {showTr ? <div className="opponent-tr">{round.opponentTr}</div> : null}
                 </div>
 
-                <div className="section-head" style={{ marginTop: '1rem', marginBottom: '0.5rem' }}>
-                  <span className="section-title" style={{ fontSize: '0.95rem' }}>Nasıl karşılık verirsin?</span>
+                <div className="section-head" style={{ marginTop: '0.9rem', marginBottom: '0.45rem' }}>
+                  <span className="section-title" style={{ fontSize: '0.93rem' }}>Nasıl karşılık verirsin?</span>
                 </div>
 
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                   {round.choices.map((ch) => {
                     const isPicked = pickedChoiceId === ch.id;
                     const revealClass = pickedChoiceId
@@ -622,7 +718,7 @@ export default function DebateDefenseScreen() {
                           setPickedChoiceId(ch.id);
                           setTotalScore((s) => s + ch.points);
                           if (ch.quality === 'best') setBestCount((c) => c + 1);
-                          speak(ch.de);
+                          speak(ch.replyDe);
                         }}
                       >
                         <div className="rehearsal-choice-de">{ch.de}</div>
@@ -637,47 +733,75 @@ export default function DebateDefenseScreen() {
                   })}
                 </div>
 
+                {/* Live Opponent Reaction & Strategic Feedback */}
                 {picked ? (
-                  <div className={`card rehearsal-feedback ${picked.quality}`}>
-                    <div style={{ fontWeight: 800, fontSize: '0.86rem' }}>{picked.feedbackTr}</div>
-                    {bestChoice?.grammarTip ? (
-                      <div className="rehearsal-grammar">
-                        <Sparkles size={13} /> {bestChoice.grammarTip}
-                      </div>
-                    ) : null}
-                    <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.7rem' }}>
-                      {bestChoice ? (
-                        <button className="btn outline" style={{ flex: 1 }} onClick={() => speak(bestChoice.de)}>
-                          <Volume2 size={15} /> İdeal Yanıtı Dinle
+                  <div ref={replyEndRef} className="anim-in" style={{ marginTop: '0.7rem' }}>
+                    <div className="card opponent-reply-card">
+                      <div className="opponent-head" style={{ color: 'var(--primary)' }}>
+                        <span>{round.opponentName} · Canlı Tepki</span>
+                        <button className="icon-btn sm" onClick={() => speak(picked.replyDe)} aria-label="Tepkiyi dinle">
+                          <Volume2 size={14} />
                         </button>
+                      </div>
+                      <div style={{ fontSize: '0.88rem', fontWeight: 800 }}>“{picked.replyDe}”</div>
+                      {showTr ? <div className="opponent-tr">{picked.replyTr}</div> : null}
+                    </div>
+
+                    <div className={`card rehearsal-feedback ${picked.quality}`}>
+                      <div style={{ fontWeight: 800, fontSize: '0.85rem' }}>{picked.feedbackTr}</div>
+                      {bestChoice?.grammarTip ? (
+                        <div className="rehearsal-grammar">
+                          <Sparkles size={13} /> {bestChoice.grammarTip}
+                        </div>
                       ) : null}
-                      <button
-                        className="btn primary"
-                        style={{ flex: 1 }}
-                        onClick={() => {
-                          if (roundIdx + 1 >= activeCase.rounds.length) {
-                            setRehearsalDone(true);
-                            addSession({
-                              id: uid(),
-                              ts: Date.now(),
-                              mode: 'sentence',
-                              total: activeCase.rounds.length,
-                              correct: bestCount,
-                              wrong: activeCase.rounds.length - bestCount,
-                              hard: 0,
-                              durationSec: activeCase.rounds.length * 25,
-                              level: activeCase.level,
-                            });
-                          } else {
-                            const nextIdx = roundIdx + 1;
-                            setRoundIdx(nextIdx);
-                            setPickedChoiceId(null);
-                            speak(activeCase.rounds[nextIdx].opponentDe);
-                          }
-                        }}
-                      >
-                        {roundIdx + 1 >= activeCase.rounds.length ? 'Sonucu Gör' : 'Sonraki Tur'}
-                      </button>
+                      <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.7rem' }}>
+                        {bestChoice ? (
+                          <button className="btn outline" style={{ flex: 1 }} onClick={() => speak(bestChoice.de)}>
+                            <Volume2 size={15} /> İdeal Yanıt
+                          </button>
+                        ) : null}
+                        <button
+                          className="btn primary"
+                          style={{ flex: 1 }}
+                          onClick={() => {
+                            setChatHistory((prev) => [
+                              ...prev,
+                              {
+                                stageLabel: round.stageLabel,
+                                opponentName: round.opponentName,
+                                opponentDe: round.opponentDe,
+                                opponentTr: round.opponentTr,
+                                choiceDe: picked.de,
+                                choiceTr: picked.tr,
+                                quality: picked.quality,
+                                replyDe: picked.replyDe,
+                                replyTr: picked.replyTr,
+                              },
+                            ]);
+                            if (roundIdx + 1 >= activeCase.rounds.length) {
+                              setRehearsalDone(true);
+                              addSession({
+                                id: uid(),
+                                ts: Date.now(),
+                                mode: 'sentence',
+                                total: activeCase.rounds.length,
+                                correct: bestCount,
+                                wrong: activeCase.rounds.length - bestCount,
+                                hard: 0,
+                                durationSec: activeCase.rounds.length * 25,
+                                level: activeCase.level,
+                              });
+                            } else {
+                              const nextIdx = roundIdx + 1;
+                              setRoundIdx(nextIdx);
+                              setPickedChoiceId(null);
+                              speak(activeCase.rounds[nextIdx].opponentDe);
+                            }
+                          }}
+                        >
+                          {roundIdx + 1 >= activeCase.rounds.length ? 'Sonucu Gör' : 'Sohbete Devam →'}
+                        </button>
+                      </div>
                     </div>
                   </div>
                 ) : null}
@@ -686,14 +810,15 @@ export default function DebateDefenseScreen() {
           })()
         ) : null}
 
-        {/* ==================== 5. WORDS TAB (180 B2-MAX) ==================== */}
+        {/* ==================== 5. WORDS TAB (320 B2-MAX) ==================== */}
         {tab === 'words' && !activeDia && !activeCase ? (
           <div className="anim-in-1">
             <div className="filter-row" style={{ marginTop: '0.7rem' }}>
               {([
-                { id: 'all', label: 'Tümü (180)' },
-                { id: 'opinion', label: 'Fikir & İkna' },
-                { id: 'defense', label: 'Savunma & Hukuk' },
+                { id: 'all', label: `Tümü (${scopeCounts.all})` },
+                { id: 'opinion', label: `Fikir & İkna (${scopeCounts.opinion})` },
+                { id: 'everyday', label: `Günlük Yapılar (${scopeCounts.everyday})` },
+                { id: 'defense', label: `Savunma & Hukuk (${scopeCounts.defense})` },
               ] as const).map((sc) => (
                 <button
                   key={sc.id}

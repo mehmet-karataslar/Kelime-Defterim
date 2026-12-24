@@ -3400,3 +3400,57 @@ input[type='range'] { width: 100%; accent-color: var(--primary); height: 1.4rem;
   font-weight: 700;
   color: var(--primary);
 }
+
+.rehearsal-thread-wrap {
+  margin-bottom: 0.7rem;
+  border-radius: 0.9rem;
+  border: 1px solid var(--border-soft);
+  background: var(--surface);
+  overflow: hidden;
+}
+.thread-toggle {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.55rem 0.8rem;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-2);
+  background: var(--surface-2);
+}
+.rehearsal-thread {
+  max-height: 11.5rem;
+  overflow-y: auto;
+  padding: 0.55rem 0.7rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.thread-turn {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-bottom: 0.45rem;
+  border-bottom: 1px dashed var(--border-soft);
+}
+.thread-turn:last-child { border-bottom: none; padding-bottom: 0; }
+.thread-msg {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  padding: 0.35rem 0.55rem;
+  border-radius: 0.55rem;
+}
+.thread-msg.other { background: var(--surface-2); color: var(--text-2); }
+.thread-msg.self { background: var(--tint); color: var(--text); }
+.thread-msg.self.best { background: var(--green-tint); color: var(--green-text); }
+.thread-msg.self.aggressive { background: var(--rose-tint); color: var(--rose-text); }
+.thread-msg.self.weak { background: var(--amber-tint); color: var(--amber); }
+.thread-msg.reply { background: transparent; color: var(--text-2); font-style: italic; padding-left: 0.9rem; }
+
+.opponent-reply-card {
+  padding: 0.85rem 0.95rem;
+  border-left: 4px solid var(--primary);
+  background: var(--tint);
+  margin-bottom: 0.55rem;
+}

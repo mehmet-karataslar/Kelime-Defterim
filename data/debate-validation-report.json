@@ -1,28 +1,32 @@
 {
-  "generatedAt": "2026-12-24T11:30:31.699Z",
-  "rawCount": 180,
-  "uniqueDebateWords": 180,
+  "generatedAt": "2026-12-24T11:37:04.382Z",
+  "rawCount": 320,
+  "uniqueDebateWords": 320,
   "levelCounts": {
-    "A2": 29,
-    "B1.1": 32,
-    "B1.2": 61,
-    "B2": 58
+    "A2": 61,
+    "B1.1": 59,
+    "B1.2": 100,
+    "B2": 100
   },
   "collections": [
     {
       "id": "col-debate-all",
-      "count": 180
+      "count": 320
     },
     {
       "id": "col-debate-opinion",
       "count": 65
     },
     {
+      "id": "col-debate-everyday",
+      "count": 75
+    },
+    {
       "id": "col-debate-defense",
-      "count": 115
+      "count": 180
     }
   ],
-  "overlapsWithExistingCount": 68,
+  "overlapsWithExistingCount": 133,
   "overlapsWithExisting": [
     "Vereinbarung (noun)",
     "Regel (noun)",
@@ -91,12 +95,77 @@
     "vermeiden (verb)",
     "übernehmen (verb)",
     "verursachen (verb)",
-    "vollständig (adjective)"
+    "vollständig (adjective)",
+    "obwohl (conjunction)",
+    "während (conjunction)",
+    "allerdings (adverb)",
+    "außerdem (adverb)",
+    "deutlich (adjective)",
+    "geduldig (adjective)",
+    "sicher (adjective)",
+    "wichtig (adjective)",
+    "dringend (adjective)",
+    "angemessen (adjective)",
+    "nachvollziehbar (adjective)",
+    "höflich (adjective)",
+    "missverstehen (verb)",
+    "zuhören (verb)",
+    "erklären (verb)",
+    "nachfragen (verb)",
+    "erwähnen (verb)",
+    "zusammenfassen (verb)",
+    "hinweisen (verb)",
+    "festhalten (verb)",
+    "berücksichtigen (verb)",
+    "versprechen (verb)",
+    "einsehen (verb)",
+    "abwarten (verb)",
+    "durchsetzen (verb)",
+    "sich einigen (verb)",
+    "Reihenfolge (noun)",
+    "Erfahrung (noun)",
+    "Entscheidung (noun)",
+    "Garantie (noun)",
+    "Kassenbon (noun)",
+    "Überstunde (noun)",
+    "Gehalt (noun)",
+    "Arbeitszeit (noun)",
+    "Krankmeldung (noun)",
+    "Lärm (noun)",
+    "Nachbar (noun)",
+    "Hausverwaltung (noun)",
+    "Heizung (noun)",
+    "Antrag (noun)",
+    "Formular (noun)",
+    "Ausweis (noun)",
+    "Kontrolle (noun)",
+    "Unfall (noun)",
+    "Datum (noun)",
+    "Uhrzeit (noun)",
+    "Name (noun)",
+    "Verzögerung (noun)",
+    "Verspätung (noun)",
+    "Reparatur (noun)",
+    "reklamieren (verb)",
+    "umtauschen (verb)",
+    "erstatten (verb)",
+    "stornieren (verb)",
+    "abbuchen (verb)",
+    "korrigieren (verb)",
+    "reparieren (verb)",
+    "beantragen (verb)",
+    "verlängern (verb)",
+    "begleiten (verb)",
+    "defekt (adjective)",
+    "zuständig (adjective)",
+    "verbindlich (adjective)",
+    "erreichbar (adjective)",
+    "beschädigt (adjective)"
   ],
   "warningsCount": 0,
   "warnings": [],
   "errorsCount": 0,
   "errors": [],
-  "packBytes": 152251,
-  "packKB": 149
+  "packBytes": 270601,
+  "packKB": 264
 }
