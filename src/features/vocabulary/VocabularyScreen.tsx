@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   BookOpen, Search, X, SlidersHorizontal, FolderOpen, ArrowUpDown,
-  List, LayoutGrid, Volume2, Heart, Plus, Trash2, Bookmark, Star, Clock, Download,
+  List, LayoutGrid, Volume2, Heart, Plus, Trash2, Bookmark, Star, Clock, Download, Headphones, ArrowRight,
 } from 'lucide-react';
 import { useStore } from '../../core/store';
 import { useNav } from '../../app/navigation';
@@ -93,7 +93,7 @@ export default function VocabularyScreen() {
   const setFavoriteBulk = useStore((s) => s.setFavoriteBulk);
   const assignToCollection = useStore((s) => s.assignToCollection);
   const addToReviewList = useStore((s) => s.addToReviewList);
-  const { push } = useNav();
+  const { push, setTab } = useNav();
 
   const [query, setQuery] = useState('');
   const [quick, setQuick] = useState<'all' | 'fav' | Level>('all');
@@ -250,6 +250,17 @@ export default function VocabularyScreen() {
             <button className={grid ? 'active' : ''} onClick={() => setGrid(true)} aria-label="grid"><LayoutGrid size={16} /></button>
           </div>
         </div>
+
+        {quick === 'fav' && filtered.length > 0 ? (
+          <button className="fav-vocab-cta anim-in-2" onClick={() => setTab('favorites')}>
+            <span className="fav-vocab-cta-icon"><Headphones size={18} /></span>
+            <div style={{ flex: 1, textAlign: 'left' }}>
+              <div style={{ fontWeight: 800, fontSize: '0.88rem' }}>Favorileri Podcast / Slayt Dinle</div>
+              <div style={{ fontSize: '0.72rem', opacity: 0.85 }}>{filtered.length} kelimeyi otomatik seslendir ve tekrarla</div>
+            </div>
+            <ArrowRight size={17} />
+          </button>
+        ) : null}
 
         {words.length === 0 ? (
           <EmptyState

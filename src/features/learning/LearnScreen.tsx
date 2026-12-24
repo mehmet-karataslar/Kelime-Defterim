@@ -2,7 +2,7 @@ import {
   BookOpen, ArrowLeft, Flame, Play, ArrowRight, ChevronRight, SlidersHorizontal,
   Copy, Tag, ClipboardList, PenLine, Headphones, CircleDot, AlignLeft, Zap,
   Stethoscope, Building2, FileCheck2, Check, Baby, Settings,
-  Coffee, Layers, Shuffle, Swords, Compass, GitBranch, Mic, MessageSquare, BookMarked, Network, ShieldAlert,
+  Coffee, Layers, Shuffle, Swords, Compass, GitBranch, Mic, MessageSquare, BookMarked, Network, ShieldAlert, BarChart3,
 } from 'lucide-react';
 import { useStore } from '../../core/store';
 import { useNav } from '../../app/navigation';
@@ -81,9 +81,14 @@ export default function LearnScreen() {
           <button className="topbar-back" onClick={back} aria-label={t('common.back')}><ArrowLeft size={21} /></button>
         ) : null}
         <div className="topbar-title"><span className="topbar-tile"><BookOpen size={19} /></span>{t('learn.title')}</div>
-        <button className="topbar-btn solid" onClick={() => useNav.getState().setTab('settings')} aria-label={t('tabs.settings')}>
-          <Settings size={17} />
-        </button>
+        <div className="topbar-actions">
+          <button className="topbar-btn" onClick={() => useNav.getState().setTab('stats')} aria-label={t('tabs.stats')}>
+            <BarChart3 size={17} />
+          </button>
+          <button className="topbar-btn solid" onClick={() => useNav.getState().setTab('settings')} aria-label={t('tabs.settings')}>
+            <Settings size={17} />
+          </button>
+        </div>
       </header>
       <div className="screen-body">
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginTop: '0.9rem' }} className="anim-in">

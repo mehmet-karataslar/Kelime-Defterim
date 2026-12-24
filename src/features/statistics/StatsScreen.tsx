@@ -53,7 +53,7 @@ export default function StatsScreen() {
   const allLogs = useStore((s) => s.reviewLogs);
   const sessions = useStore((s) => s.sessions);
   const personalBests = useStore((s) => s.personalBests);
-  const { push } = useNav();
+  const { push, setTab, prevTab } = useNav();
   const [period, setPeriod] = useState<Period>(7);
 
   const now = Date.now();
@@ -95,7 +95,7 @@ export default function StatsScreen() {
 
   return (
     <div className="screen">
-      <TopBar title={t('tabs.stats')} icon={<BookOpen size={19} />} solidProfile />
+      <TopBar title={t('tabs.stats')} icon={<BookOpen size={19} />} onBack={() => setTab(prevTab)} solidProfile />
       <div className="screen-body">
         <div className="words-head anim-in" style={{ paddingBottom: '0.4rem' }}>
           <div>

@@ -1,12 +1,15 @@
 import { useEffect } from 'react';
 import { Capacitor } from '@capacitor/core';
-import { Home, BookOpen, Search, GraduationCap, BarChart3 } from 'lucide-react';
+import { Home, Heart, Search, BookOpen, GraduationCap } from 'lucide-react';
 import { useStore } from '../core/store';
 import { useNav, NavTab, Route } from './navigation';
 import { useI18n } from '../localization';
 import { ToastHost } from '../shared/ui';
 import HomeScreen from '../features/home/HomeScreen';
 import VocabularyScreen from '../features/vocabulary/VocabularyScreen';
+import FavoritesScreen from '../features/favorites/FavoritesScreen';
+import PodcastPlayerOverlay from '../features/favorites/PodcastPlayerOverlay';
+import MiniPlayerBar from '../features/favorites/MiniPlayerBar';
 import SearchScreen from '../features/search/SearchScreen';
 import WordEditorScreen from '../features/vocabulary/WordEditorScreen';
 import WordDetailScreen from '../features/vocabulary/WordDetailScreen';
@@ -60,14 +63,14 @@ function RouteView({ route }: { route: Route }) {
   }
 }
 
-const NAV_TABS: NavTab[] = ['home', 'words', 'search', 'learn', 'stats'];
+const NAV_TABS: NavTab[] = ['home', 'favorites', 'search', 'words', 'learn'];
 
 const TAB_ICONS: Record<NavTab, typeof Home> = {
   home: Home,
-  words: BookOpen,
+  favorites: Heart,
   search: Search,
+  words: BookOpen,
   learn: GraduationCap,
-  stats: BarChart3,
 };
 
 let openNotified = false;
@@ -179,8 +182,9 @@ export default function App() {
 
   const tabScreen =
     tab === 'home' ? <HomeScreen /> :
-    tab === 'words' ? <VocabularyScreen /> :
+    tab === 'favorites' ? <FavoritesScreen /> :
     tab === 'search' ? <SearchScreen /> :
+    tab === 'words' ? <VocabularyScreen /> :
     tab === 'learn' ? <LearnScreen /> :
     tab === 'stats' ? <StatsScreen /> :
     <SettingsScreen />;
@@ -188,6 +192,7 @@ export default function App() {
   return (
     <div className="app-frame">
       {top ? <RouteView route={top} key={`${top.name}-${stack.length}`} /> : tabScreen}
+      {!fullscreen ? <MiniPlayerBar /> : null}
       {!fullscreen ? (
         <nav className="bottomnav">
           {NAV_TABS.map((tb) => {
@@ -214,6 +219,7 @@ export default function App() {
           })}
         </nav>
       ) : null}
+      <PodcastPlayerOverlay />
       <ToastHost />
     </div>
   );

@@ -13,3 +13,9 @@ Thumbs.db
 
 # Geçici dosyalar
 *.log
+
+# Android imzalama anahtarları
+*.keystore
+*.jks
+key.properties
+android/signing/

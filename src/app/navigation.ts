@@ -1,8 +1,8 @@
 import { create } from 'zustand';
 import { StudyMode, Level } from '../core/types';
 
-export type Tab = 'home' | 'words' | 'search' | 'learn' | 'stats' | 'settings';
-export type NavTab = Exclude<Tab, 'settings'>;
+export type Tab = 'home' | 'favorites' | 'search' | 'words' | 'learn' | 'stats' | 'settings';
+export type NavTab = Exclude<Tab, 'stats' | 'settings'>;
 
 export type Route =
   | { name: 'collections' }
@@ -43,7 +43,10 @@ export const useNav = create<NavState>((set) => ({
   setTab: (t) =>
     set((s) => ({
       tab: t,
-      prevTab: t === 'settings' ? (s.tab === 'settings' ? s.prevTab : s.tab) : t,
+      prevTab:
+        t === 'settings' || t === 'stats'
+          ? (s.tab === 'settings' || s.tab === 'stats' ? s.prevTab : s.tab)
+          : t,
       stack: [],
     })),
   push: (r) => set((s) => ({ stack: [...s.stack, r] })),

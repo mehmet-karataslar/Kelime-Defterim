@@ -2,7 +2,7 @@ import { Dict } from './tr';
 
 export const de: Dict = {
   appName: 'Kelime Defterim',
-  tabs: { home: 'Startseite', words: 'Meine Wörter', search: 'Suchen', learn: 'Lernen', stats: 'Statistiken', settings: 'Einstellungen' },
+  tabs: { home: 'Startseite', favorites: 'Favoriten', words: 'Meine Wörter', search: 'Suchen', learn: 'Lernen', stats: 'Statistiken', settings: 'Einstellungen' },
   common: {
     save: 'Speichern', cancel: 'Abbrechen', delete: 'Löschen', edit: 'Bearbeiten', close: 'Schließen',
     back: 'Zurück', all: 'Alle', favorites: 'Favoriten', search: 'Suchen', add: 'Hinzufügen',

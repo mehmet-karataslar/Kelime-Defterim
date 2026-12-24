@@ -1,6 +1,6 @@
 import { ReactNode, useEffect } from 'react';
 import {
-  ArrowLeft, Check, CheckCircle2, AlertCircle, Info, X, Minus, Plus, Settings,
+  ArrowLeft, Check, CheckCircle2, AlertCircle, Info, X, Minus, Plus, Settings, BarChart3,
 } from 'lucide-react';
 import { Article, SrsState, Word } from '../core/types';
 import { isStruggling } from '../core/srs';
@@ -67,13 +67,22 @@ export function TopBar({
         {title}
       </div>
       {right ?? (
-        <button
-          className={`topbar-btn ${solidProfile ? 'solid' : ''}`}
-          onClick={() => setTab('settings')}
-          aria-label={t('tabs.settings')}
-        >
-          <Settings size={17} />
-        </button>
+        <div className="topbar-actions">
+          <button
+            className="topbar-btn"
+            onClick={() => setTab('stats')}
+            aria-label={t('tabs.stats')}
+          >
+            <BarChart3 size={17} />
+          </button>
+          <button
+            className={`topbar-btn ${solidProfile ? 'solid' : ''}`}
+            onClick={() => setTab('settings')}
+            aria-label={t('tabs.settings')}
+          >
+            <Settings size={17} />
+          </button>
+        </div>
       )}
     </header>
   );

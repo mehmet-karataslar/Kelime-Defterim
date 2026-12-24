@@ -199,7 +199,10 @@ export default function HomeScreen() {
           </button>
         </div>
 
-        <div className="section-head"><span className="section-title">{t('home.summary')}</span></div>
+        <div className="section-head">
+          <span className="section-title">{t('home.summary')}</span>
+          <button className="link-btn" onClick={() => setTab('stats')}>{t('tabs.stats')}</button>
+        </div>
         <div className="summary-grid">
           <div className="card summary-card"><div className="summary-num indigo">{words.length}</div><div className="summary-label">{t('home.totalWords')}</div></div>
           <div className="card summary-card"><div className="summary-num green">{learned}</div><div className="summary-label">{t('home.learnedWords')}</div></div>
